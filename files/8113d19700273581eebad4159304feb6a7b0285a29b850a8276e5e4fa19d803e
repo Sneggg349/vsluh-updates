@@ -1,0 +1,581 @@
+export default String.raw`
+== home / Дом и вещи / Дім і речі
+
+# w-rooms free / Квартира / Квартира
+house / дом / будинок / a big house
+[apartment|flat] / квартира / квартира / a small apartment
+room / комната / кімната / a bright room
+kitchen / кухня / кухня / a clean kitchen
+bathroom / ванная / ванна кімната / Where is the bathroom?
+bedroom / спальня / спальня / two bedrooms
+living room / гостиная / вітальня / a cozy living room
+hall / прихожая / передпокій / a dark hall
+balcony / балкон / балкон / a room with a balcony
+floor / пол / підлога / sit on the floor
+ceiling / потолок / стеля / a high ceiling
+wall / стена / стіна / a white wall
+window / окно / вікно / open the window
+door / дверь / двері / close the door
+key / ключ / ключ / a house key
+stairs / лестница / сходи / take the stairs
+[elevator|lift] / лифт / ліфт / take the elevator
+roof / крыша / дах / a red roof
+yard / двор / двір / play in the yard
+rent / аренда / оренда / pay the rent
+
+# w-furn / Мебель / Меблі
+table / стол / стіл / a wooden table
+chair / стул / стілець / an old chair
+bed / кровать / ліжко / a soft bed
+[sofa|couch] / диван / диван / sit on the sofa
+armchair / кресло / крісло / a cozy armchair
+shelf / полка / полиця / a book shelf
+[closet|wardrobe] / шкаф для одежды / шафа для одягу / a full closet
+drawer / выдвижной ящик / шухляда / the top drawer
+desk / письменный стол / письмовий стіл / a messy desk
+lamp / лампа / лампа / a table lamp
+mirror / зеркало / дзеркало / look in the mirror
+carpet / ковёр / килим / a soft carpet
+curtain / занавеска / завіса / close the curtain
+pillow / подушка / подушка / a soft pillow
+blanket / одеяло / ковдра / a warm blanket
+sheet / простыня / простирадло / a clean sheet
+candle / свеча / свічка / light a candle
+clock / часы на стене / годинник на стіні / a wall clock
+picture / картина / картина / a picture on the wall
+furniture / мебель / меблі / new furniture
+
+# w-dish / На кухне / На кухні
+plate / тарелка / тарілка / a clean plate
+bowl / миска / миска / a bowl of soup
+cup / чашка / чашка / a cup of tea
+glass / стакан / склянка / a glass of water
+fork / вилка / виделка / a knife and fork
+spoon / ложка / ложка / a big spoon
+knife / нож / ніж / a sharp knife
+pan / сковорода / сковорідка / a hot pan
+pot / кастрюля / каструля / a pot of soup
+lid / крышка / кришка / Where is the lid?
+kettle / чайник / чайник / put the kettle on
+[fridge|refrigerator] / холодильник / холодильник / in the fridge
+freezer / морозилка / морозилка / in the freezer
+[stove|cooker] / плита / плита / on the stove
+oven / духовка / духовка / a hot oven
+sink / раковина / раковина / dishes in the sink
+dishwasher / посудомойка / посудомийка / empty the dishwasher
+microwave / микроволновка / мікрохвильовка / use the microwave
+bottle / бутылка / пляшка / a bottle of water
+napkin / салфетка / серветка / a paper napkin
+
+# w-clean / Ванная и уборка / Ванна й прибирання
+soap / мыло / мило / wash with soap
+towel / полотенце / рушник / a dry towel
+toothbrush / зубная щётка / зубна щітка / a new toothbrush
+toothpaste / зубная паста / зубна паста / buy toothpaste
+shampoo / шампунь / шампунь / a bottle of shampoo
+shower / душ / душ / take a shower
+bath / ванна / ванна / a hot bath
+toilet paper / туалетная бумага / туалетний папір / We need toilet paper
+comb / расчёска / гребінець / a small comb
+washing machine / стиральная машина / пральна машина / a new washing machine
+laundry / стирка / прання / do the laundry
+vacuum / пылесосить / пилососити / vacuum the carpet
+sweep / подметать / підмітати / sweep the floor
+mop / швабра / швабра / a wet mop
+bucket / ведро / відро / a bucket of water
+dust / пыль / пил / dust on the shelf
+[trash|garbage|rubbish] / мусор / сміття / take out the trash
+iron / утюг / праска / a hot iron
+sponge / губка / губка / a kitchen sponge
+tidy / аккуратный, убранный / охайний, прибраний / a tidy room
+
+# w-cloth free / Одежда / Одяг
+clothes / одежда / одяг / warm clothes
+shirt / рубашка / сорочка / a white shirt
+T-shirt / футболка / футболка / a black T-shirt
+[pants|trousers] / брюки / штани / new pants
+jeans / джинсы / джинси / blue jeans
+dress / платье / сукня / a summer dress
+skirt / юбка / спідниця / a short skirt
+sweater / свитер / светр / a warm sweater
+jacket / куртка / куртка / a leather jacket
+coat / пальто / пальто / a long coat
+suit / костюм / костюм / a business suit
+tie / галстук / краватка / a red tie
+socks / носки / шкарпетки / warm socks
+underwear / нижнее бельё / спідня білизна / clean underwear
+pajamas / пижама / піжама / soft pajamas
+shorts / шорты / шорти / wear shorts
+size / размер / розмір / What size are you?
+tight / тесный / тісний / too tight
+loose / свободный (об одежде) / вільний (про одяг) / a loose shirt
+wear / носить одежду / носити одяг / wear a hat
+
+# w-acc / Обувь и мелочи / Взуття й дрібниці
+shoes / туфли, обувь / туфлі, взуття / new shoes
+boots / сапоги / чоботи / winter boots
+sneakers / кроссовки / кросівки / white sneakers
+sandals / сандалии / сандалі / summer sandals
+hat / шляпа / капелюх / a warm hat
+cap / кепка / кепка / a baseball cap
+scarf / шарф / шарф / a wool scarf
+gloves / перчатки / рукавички / leather gloves
+belt / ремень / ремінь / a black belt
+bag / сумка / сумка / a heavy bag
+backpack / рюкзак / рюкзак / a school backpack
+wallet / кошелёк / гаманець / I lost my wallet
+umbrella / зонт / парасоля / take an umbrella
+watch / наручные часы / наручний годинник / a gold watch
+ring / кольцо / каблучка / a wedding ring
+earrings / серьги / сережки / silver earrings
+necklace / ожерелье / намисто / a gold necklace
+button / пуговица / ґудзик / a lost button
+pocket / карман / кишеня / in my pocket
+zipper / молния на одежде / блискавка на одязі / a broken zipper
+
+# w-tool / Ремонт и инструменты / Ремонт та інструменти
+tool / инструмент / інструмент / the right tool
+hammer / молоток / молоток / a heavy hammer
+nail / гвоздь / цвях / a long nail
+screw / шуруп / шуруп / a small screw
+screwdriver / отвёртка / викрутка / Pass me the screwdriver
+drill / дрель / дриль / an electric drill
+wrench / гаечный ключ / гайковий ключ / use a wrench
+saw / пила / пилка / a sharp saw
+paint / краска / фарба / white paint
+brush / кисть, щётка / пензель, щітка / a paint brush
+glue / клей / клей / strong glue
+tape / клейкая лента / клейка стрічка / a roll of tape
+ladder / стремянка / драбина / climb the ladder
+wire / провод / дріт / a long wire
+outlet / розетка / розетка / Where is the outlet?
+switch / выключатель / вимикач / a light switch
+pipe / труба / труба / a water pipe
+leak / протечка / протікання / a leak in the roof
+fix / чинить / лагодити / fix the door
+broken / сломанный / зламаний / a broken chair
+
+== food / Еда / Їжа
+
+# w-fruit free / Фрукты и ягоды / Фрукти і ягоди
+apple / яблоко / яблуко / a red apple
+banana / банан / банан / a yellow banana
+[orange|an orange] / апельсин / апельсин / a sweet orange
+lemon / лимон / лимон / tea with lemon
+pear / груша / груша / a ripe pear
+peach / персик / персик / a soft peach
+plum / слива / слива / a purple plum
+grapes / виноград / виноград / green grapes
+strawberry / клубника / полуниця / strawberry ice cream
+cherry / вишня, черешня / вишня, черешня / cherry pie
+raspberry / малина / малина / raspberry jam
+blueberry / черника / чорниця / a blueberry cake
+watermelon / арбуз / кавун / a big watermelon
+melon / дыня / диня / a sweet melon
+pineapple / ананас / ананас / pineapple juice
+kiwi / киви / ківі / a green kiwi
+coconut / кокос / кокос / coconut milk
+nut / орех / горіх / a bag of nuts
+ripe / спелый / стиглий / a ripe banana
+sour / кислый / кислий / a sour apple
+
+# w-veg / Овощи и крупы / Овочі й крупи
+vegetable / овощ / овоч / fresh vegetables
+potato / картофель / картопля / a hot potato
+tomato / помидор / помідор / tomato soup
+cucumber / огурец / огірок / a fresh cucumber
+carrot / морковь / морква / carrot cake
+onion / лук / цибуля / chop an onion
+garlic / чеснок / часник / garlic bread
+cabbage / капуста / капуста / cabbage soup
+pepper / перец / перець / salt and pepper
+[beet|beetroot] / свёкла / буряк / beet salad
+pumpkin / тыква / гарбуз / pumpkin pie
+[eggplant|aubergine] / баклажан / баклажан / fried eggplant
+mushroom / гриб / гриб / mushroom soup
+beans / фасоль / квасоля / rice and beans
+peas / горошек / горошок / green peas
+corn / кукуруза / кукурудза / sweet corn
+rice / рис / рис / a bowl of rice
+[pasta|noodles] / макароны / макарони / pasta with cheese
+salad / салат / салат / a green salad
+herbs / зелень, травы / зелень, трави / fresh herbs
+
+# w-meat / Мясо, молоко, хлеб / М'ясо, молоко, хліб
+meat / мясо / м'ясо / I don't eat meat
+chicken / курица / курка / fried chicken
+beef / говядина / яловичина / beef soup
+pork / свинина / свинина / roast pork
+sausage / колбаса, сосиска / ковбаса, сосиска / a grilled sausage
+ham / ветчина / шинка / ham and cheese
+fish / рыба / риба / fish and chips
+shrimp / креветка / креветка / fried shrimp
+egg / яйцо / яйце / a boiled egg
+milk / молоко / молоко / a glass of milk
+cheese / сыр / сир / a piece of cheese
+butter / сливочное масло / вершкове масло / bread and butter
+yogurt / йогурт / йогурт / yogurt with fruit
+sour cream / сметана / сметана / add sour cream
+bread / хлеб / хліб / fresh bread
+flour / мука / борошно / a bag of flour
+sugar / сахар / цукор / without sugar
+salt / соль / сіль / a little salt
+oil / растительное масло / олія / olive oil
+honey / мёд / мед / tea with honey
+
+# w-drink free / Напитки и сладкое / Напої й солодке
+water / вода / вода / a glass of water
+tea / чай / чай / green tea
+coffee / кофе / кава / black coffee
+juice / сок / сік / orange juice
+beer / пиво / пиво / a cold beer
+wine / вино / вино / red wine
+ice / лёд / лід / no ice, please
+lemonade / лимонад / лимонад / cold lemonade
+hot chocolate / горячий шоколад / гарячий шоколад / a cup of hot chocolate
+cake / торт / торт / a birthday cake
+pie / пирог / пиріг / an apple pie
+[cookie|biscuit] / печенье / печиво / a chocolate cookie
+[candy|sweets] / конфеты / цукерки / a box of candy
+ice cream / мороженое / морозиво / vanilla ice cream
+chocolate / шоколад / шоколад / dark chocolate
+jam / варенье / варення / strawberry jam
+pancake / блин / млинець / pancakes for breakfast
+dessert / десерт / десерт / What's for dessert?
+sweet / сладкий / солодкий / too sweet
+bitter / горький / гіркий / bitter coffee
+
+# w-cook / Готовим / Готуємо
+cut / резать / різати / cut the bread
+chop / мелко нарезать / дрібно нарізати / chop the onion
+peel / чистить от кожуры / чистити від шкірки / peel a potato
+boil / варить / варити / boil an egg
+fry / жарить / смажити / fry the fish
+bake / печь / пекти / bake a cake
+mix / смешивать / змішувати / mix the eggs
+add / добавлять / додавати / add some salt
+pour / наливать / наливати / pour the milk
+taste / пробовать на вкус / куштувати / taste the soup
+smell / запах / запах / a good smell
+burn / подгорать, жечь / підгоряти, палити / Don't burn it
+heat / нагревать / нагрівати / heat the oil
+recipe / рецепт блюда / рецепт страви / a simple recipe
+raw / сырой / сирий / raw fish
+fresh / свежий / свіжий / fresh fish
+frozen / замороженный / заморожений / frozen vegetables
+spicy / острый / гострий / spicy food
+delicious / вкусный / смачний / a delicious dinner
+slice / ломтик / скибка / a slice of bread
+
+# w-rest / В кафе и ресторане / У кафе й ресторані
+breakfast / завтрак / сніданок / What's for breakfast?
+lunch / обед / обід / a quick lunch
+dinner / ужин / вечеря / cook dinner
+meal / еда за один приём / їжа за один прийом / a hot meal
+snack / перекус / перекус / a quick snack
+menu / меню / меню / Can I see the menu?
+waiter / официант / офіціант / ask the waiter
+order / заказ / замовлення / a big order
+[bill|check] / счёт в кафе / рахунок у кафе / pay the bill
+tip / чаевые / чайові / leave a tip
+soup / суп / суп / tomato soup
+steak / стейк / стейк / a juicy steak
+sauce / соус / соус / tomato sauce
+side dish / гарнир / гарнір / order a side dish
+[appetizer|starter] / закуска / закуска / share an appetizer
+allergy / аллергия / алергія / a nut allergy
+vegetarian / вегетарианец / вегетаріанець / I'm a vegetarian
+hunger / голод / голод / die of hunger
+takeaway / еда навынос / їжа на винос / order a takeaway
+reservation / бронь столика / бронювання столика / make a reservation
+
+== city / Город и покупки / Місто й покупки
+
+# w-city free / В городе / У місті
+city / город / місто / a big city
+street / улица / вулиця / a quiet street
+road / дорога / дорога / a long road
+bridge / мост / міст / an old bridge
+park / парк / парк / walk in the park
+[square|plaza] / площадь / площа / the main square
+building / здание / будівля / a tall building
+shop / магазин / магазин / a small shop
+supermarket / супермаркет / супермаркет / a big supermarket
+market / рынок / ринок / a food market
+[pharmacy|drugstore] / аптека / аптека / Is there a pharmacy near here?
+hospital / больница / лікарня / a city hospital
+school / школа / школа / go to school
+library / библиотека / бібліотека / books from the library
+church / церковь / церква / an old church
+museum / музей / музей / an art museum
+theater / театр / театр / a ticket to the theater
+bank / банк / банк / go to the bank
+post office / почта (отделение) / пошта (відділення) / next to the post office
+police station / полицейский участок / поліцейський відділок / Where is the police station?
+
+# w-trans / Транспорт / Транспорт
+car / машина / машина / drive a car
+bus / автобус / автобус / wait for the bus
+train / поезд / поїзд / catch the train
+[subway|underground] / метро / метро / take the subway
+tram / трамвай / трамвай / a yellow tram
+taxi / такси / таксі / call a taxi
+[bicycle|bike] / велосипед / велосипед / ride a bicycle
+motorcycle / мотоцикл / мотоцикл / a fast motorcycle
+truck / грузовик / вантажівка / a heavy truck
+plane / самолёт / літак / get on the plane
+ship / корабль / корабель / a big ship
+boat / лодка / човен / a small boat
+station / станция, вокзал / станція, вокзал / the train station
+stop / остановка / зупинка / a bus stop
+ticket / билет / квиток / a train ticket
+driver / водитель / водій / a taxi driver
+passenger / пассажир / пасажир / the last passenger
+traffic / дорожное движение / дорожній рух / heavy traffic
+[traffic jam|jam] / пробка на дороге / затор на дорозі / stuck in a traffic jam
+fare / плата за проезд / плата за проїзд / the bus fare
+
+# w-way / Дорога / Дорога
+way / путь / шлях / Show me the way
+map / карта города / мапа міста / a city map
+address / адрес / адреса / my home address
+corner / угол / ріг / around the corner
+crossroads / перекрёсток / перехрестя / turn at the crossroads
+traffic light / светофор / світлофор / stop at the traffic light
+[crosswalk|pedestrian crossing] / пешеходный переход / пішохідний перехід / use the crosswalk
+[sidewalk|pavement] / тротуар / тротуар / walk on the sidewalk
+entrance / вход / вхід / the main entrance
+exit / выход / вихід / an emergency exit
+turn / поворачивать / повертати / turn left
+cross / переходить улицу / переходити вулицю / cross the street
+follow / следовать за / іти за / follow me
+arrive / прибывать / прибувати / arrive on time
+leave / уезжать, уходить / їхати, іти геть / leave at six
+miss / опоздать на, пропустить / спізнитися на, пропустити / miss the train
+drive / водить машину / кермувати / drive to work
+ride / ехать верхом, на велосипеде / їхати верхи, на велосипеді / ride a horse
+distance / расстояние / відстань / a long distance
+speed / скорость / швидкість / at high speed
+
+# w-shop free / Покупки / Покупки
+price / цена / ціна / a good price
+sale / распродажа / розпродаж / a summer sale
+discount / скидка / знижка / a student discount
+receipt / чек / чек / keep the receipt
+cash / наличные / готівка / pay in cash
+card / карта (банковская) / картка (банківська) / pay by card
+change / сдача / решта / Keep the change
+[cart|trolley] / тележка для покупок / візок для покупок / a full cart
+basket / корзина / кошик / a shopping basket
+customer / покупатель, клиент / покупець, клієнт / a happy customer
+[salesperson|shop assistant] / продавец / продавець / ask the salesperson
+try on / примерять / приміряти / try on a dress
+fitting room / примерочная / примірочна / Where is the fitting room?
+return / возвращать / повертати річ / return the shoes
+exchange / обменивать / обмінювати / exchange the shirt
+quality / качество / якість / good quality
+brand / марка, бренд / марка, бренд / a famous brand
+[line|queue] / очередь / черга / a long line
+bag of groceries / пакет продуктов / пакет продуктів / a heavy bag of groceries
+delivery / доставка / доставка / free delivery
+
+# w-money / Деньги / Гроші
+money / деньги / гроші / a lot of money
+coin / монета / монета / an old coin
+[bill|note|banknote] / купюра / купюра / a ten dollar bill
+account / счёт в банке / рахунок у банку / open an account
+[ATM|cash machine] / банкомат / банкомат / find an ATM
+loan / кредит, заём / кредит, позика / a bank loan
+debt / долг / борг / pay off a debt
+tax / налог / податок / income tax
+salary / зарплата / зарплата / a good salary
+income / доход / дохід / a monthly income
+save / копить / заощаджувати / save money
+spend / тратить / витрачати / spend too much
+borrow / брать взаймы / позичати в когось / borrow some money
+lend / давать взаймы / позичати комусь / lend me ten dollars
+owe / быть должным / бути винним / How much do I owe you?
+earn / зарабатывать / заробляти / earn a living
+cost / стоить / коштувати / How much does it cost?
+rich / богатый / багатий / a rich man
+poor / бедный / бідний / a poor family
+currency / валюта / валюта / foreign currency
+
+# w-serv / Услуги и документы / Послуги й документи
+document / документ / документ / sign the document
+passport / паспорт / паспорт / a foreign passport
+form / анкета, бланк / анкета, бланк / fill in the form
+signature / подпись / підпис / Your signature here
+appointment / запись на приём / запис на прийом / make an appointment
+office hours / часы работы / години роботи / during office hours
+hairdresser / парикмахер / перукар / go to the hairdresser
+insurance / страховка / страховка / health insurance
+contract / договор / договір / sign a contract
+permit / разрешение / дозвіл / a work permit
+visa / виза / віза / a student visa
+copy / копия / копія / make a copy
+stamp / печать, марка / печатка, марка / a post stamp
+envelope / конверт / конверт / a white envelope
+letter / письмо / лист / an official letter
+package / посылка / посилка / send a package
+fee / сбор, плата / збір, плата / a small fee
+deadline / крайний срок / крайній термін / miss the deadline
+complaint / жалоба / скарга / make a complaint
+fine / штраф / штраф / pay a fine
+
+== travel / Поездки и природа / Подорожі й природа
+
+# w-air free / Аэропорт / Аеропорт
+airport / аэропорт / аеропорт / drive to the airport
+flight / рейс / рейс / a long flight
+[luggage|baggage] / багаж / багаж / heavy luggage
+suitcase / чемодан / валіза / pack a suitcase
+[carry-on|hand luggage] / ручная кладь / ручна поклажа / only a carry-on
+boarding pass / посадочный талон / посадковий талон / show your boarding pass
+gate / выход на посадку / вихід на посадку / gate number five
+customs / таможня / митниця / go through customs
+security / служба безопасности / служба безпеки / go through security
+departure / отправление / відправлення / the departure time
+arrival / прибытие / прибуття / the arrival time
+delay / задержка / затримка / a two hour delay
+seat / место, сиденье / місце, сидіння / a window seat
+aisle / проход между рядами / прохід між рядами / an aisle seat
+seat belt / ремень безопасности / пасок безпеки / fasten your seat belt
+land / приземляться / приземлятися / land in Paris
+take off / взлетать / злітати / The plane will take off soon
+abroad / за границей / за кордоном / live abroad
+border / граница / кордон / cross the border
+trip / поездка / поїздка / a business trip
+
+# w-hotel / Отель и достопримечательности / Готель і пам'ятки
+hotel / отель / готель / a cheap hotel
+reception / стойка регистрации / рецепція / call reception
+book / бронировать / бронювати / book a room
+double room / двухместный номер / двомісний номер / book a double room
+air conditioner / кондиционер / кондиціонер / turn on the air conditioner
+heating / отопление / опалення / The heating is off
+view / вид / краєвид / a sea view
+pool / бассейн / басейн / swim in the pool
+tour / экскурсия / екскурсія / a city tour
+guide / гид / гід / a tour guide
+tourist / турист / турист / a lost tourist
+castle / замок / замок / an old castle
+palace / дворец / палац / a royal palace
+tower / башня / вежа / a tall tower
+statue / статуя / статуя / a stone statue
+ruins / руины / руїни / ancient ruins
+souvenir / сувенир / сувенір / buy a souvenir
+vacation / отпуск / відпустка / on vacation
+tent / палатка / намет / sleep in a tent
+sleeping bag / спальный мешок / спальний мішок / a warm sleeping bag
+
+# w-nature / Природа / Природа
+nature / природа / природа / I love nature
+forest / лес / ліс / walk in the forest
+tree / дерево / дерево / a tall tree
+flower / цветок / квітка / a red flower
+grass / трава / трава / green grass
+leaf / лист дерева / листок дерева / a yellow leaf
+mountain / гора / гора / climb a mountain
+hill / холм / пагорб / on the hill
+river / река / річка / a wide river
+lake / озеро / озеро / swim in the lake
+sea / море / море / a warm sea
+ocean / океан / океан / the Atlantic Ocean
+beach / пляж / пляж / a sandy beach
+island / остров / острів / a small island
+sand / песок / пісок / hot sand
+stone / камень / камінь / a big stone
+wave / волна / хвиля / a high wave
+sky / небо / небо / a clear sky
+star / звезда / зірка / a bright star
+moon / луна / місяць на небі / a full moon
+
+# w-weath / Погода / Погода
+weather / погода / погода / bad weather
+sun / солнце / сонце / The sun is hot
+rain / дождь / дощ / heavy rain
+snow / снег / сніг / white snow
+wind / ветер / вітер / a cold wind
+cloud / облако / хмара / a dark cloud
+storm / буря / буря / a big storm
+fog / туман / туман / thick fog
+thunder / гром / грім / loud thunder
+lightning / молния в небе / блискавка в небі / thunder and lightning
+warm / тёплый / теплий / a warm day
+cool / прохладный / прохолодний / a cool evening
+sunny / солнечный / сонячний / a sunny day
+rainy / дождливый / дощовий / a rainy week
+spring / весна / весна / in spring
+summer / лето / літо / last summer
+[autumn|fall] / осень / осінь / a warm autumn
+winter / зима / зима / a cold winter
+temperature / температура / температура / a high temperature
+degree / градус / градус / one degree below zero
+
+# w-animal / Животные рядом / Тварини поруч
+animal / животное / тварина / a wild animal
+pet / домашний питомец / домашній улюбленець / Do you have a pet?
+dog / собака / собака / walk the dog
+cat / кошка / кішка / a black cat
+puppy / щенок / цуценя / a cute puppy
+kitten / котёнок / кошеня / a tiny kitten
+bird / птица / птах / a singing bird
+parrot / попугай / папуга / a talking parrot
+hamster / хомяк / хом'як / a fat hamster
+rabbit / кролик / кролик / a white rabbit
+horse / лошадь / кінь / ride a horse
+cow / корова / корова / cow milk
+pig / свинья / свиня / a pink pig
+sheep / овца / вівця / a white sheep
+goat / коза / коза / goat cheese
+duck / утка / качка / a wild duck
+mouse / мышь / миша / a gray mouse
+bee / пчела / бджола / a busy bee
+mosquito / комар / комар / a mosquito bite
+tail / хвост / хвіст / a long tail
+
+# w-wild / Дикие животные / Дикі тварини
+bear / медведь / ведмідь / a brown bear
+wolf / волк / вовк / a hungry wolf
+fox / лиса / лисиця / a red fox
+deer / олень / олень / a young deer
+squirrel / белка / білка / a red squirrel
+hedgehog / ёж / їжак / a small hedgehog
+lion / лев / лев / a brave lion
+tiger / тигр / тигр / a wild tiger
+elephant / слон / слон / a baby elephant
+monkey / обезьяна / мавпа / a funny monkey
+giraffe / жираф / жираф / a tall giraffe
+zebra / зебра / зебра / a black and white zebra
+snake / змея / змія / a long snake
+frog / лягушка / жаба / a green frog
+turtle / черепаха / черепаха / a slow turtle
+shark / акула / акула / a white shark
+whale / кит / кит / a blue whale
+dolphin / дельфин / дельфін / swim with a dolphin
+eagle / орёл / орел / a flying eagle
+butterfly / бабочка / метелик / a bright butterfly
+
+# w-danger / Опасность и помощь / Небезпека й допомога
+danger / опасность / небезпека / in danger
+safe / безопасный / безпечний / a safe place
+fire / пожар, огонь / пожежа, вогонь / a forest fire
+police / полиция / поліція / Call the police
+[ambulance|an ambulance] / скорая помощь / швидка допомога / Call an ambulance
+firefighter / пожарный / пожежник / a brave firefighter
+accident / авария / аварія / a car accident
+thief / вор / злодій / catch the thief
+steal / красть / красти / steal a phone
+shelter / укрытие / укриття / find shelter
+alarm / тревога, сигнал / тривога, сигнал / a fire alarm
+flashlight / фонарик / ліхтарик / a small flashlight
+battery / батарейка / батарейка / a dead battery
+charger / зарядка / зарядка / a phone charger
+power bank / внешний аккумулятор / зовнішній акумулятор / charge the power bank
+flood / наводнение / повінь / a big flood
+earthquake / землетрясение / землетрус / a strong earthquake
+emergency / чрезвычайная ситуация / надзвичайна ситуація / in an emergency
+lost / потерявшийся / загублений / I'm lost
+rescue / спасать / рятувати / rescue the cat
+`;

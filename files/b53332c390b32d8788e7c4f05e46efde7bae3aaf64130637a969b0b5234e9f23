@@ -1,0 +1,120 @@
+import { voiceFile } from './engine.js';
+
+// Голос: в приложении работает микрофон и озвучка Android (мост window.Native), в браузере — Web Speech.
+// Ошибки отдаются кодом, тексты к ним лежат в app.js.
+const N = window.Native;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+export const native = !!N;
+export const canListen = N ? N.canListen() : !!SR;
+
+const handlers = {};
+export const on = (name, fn) => { handlers[name] = fn; };
+window.onNative = (name, data) => handlers[name]?.(data);
+
+let stopCurrent = () => {};
+export const stopListening = () => stopCurrent();
+
+// onHeard — промежуточный текст, onDone(варианты) — итог, onFail(код)
+export function listen({ onHeard, onDone, onFail }) {
+  stopCurrent(); hush();
+  let last = '', over = false, timer;
+  const r = N ? null : new SR();
+  const finish = (fn) => {
+    if (over) return;
+    over = true; clearTimeout(timer); stopCurrent = () => {};
+    try { N ? N.stopListening() : r.abort(); } catch { /* уже остановлен */ }
+    fn();
+  };
+  const fail = (code) => finish(() => onFail(code));
+  const settle = (code) => (last ? finish(() => onDone([last])) : fail(code));
+  // Распознавание иногда молча зависает, поэтому ждём ограниченное время
+  const arm = (ms) => { clearTimeout(timer); timer = setTimeout(() => settle('no-speech'), ms); };
+  const heard = (t) => { if (over || !t) return; last = t; onHeard(t); arm(3500); };
+  stopCurrent = () => finish(() => {});
+  arm(12_000);
+  if (N) {
+    const id = String(Date.now() + Math.random());
+    const mine = (fn) => (d) => { if (d.id === id) fn(d); };
+    on('ask', mine(() => arm(60_000))); // система спрашивает разрешение на микрофон
+    on('ready', mine(() => arm(12_000)));
+    on('partial', mine((d) => heard(d.text)));
+    on('result', mine((d) => (d.options.length ? finish(() => onDone(d.options)) : settle('no-speech'))));
+    on('error', mine((d) => settle(d.code)));
+    return N.listen(id);
+  }
+  Object.assign(r, { lang: 'en-US', interimResults: true, maxAlternatives: 4, continuous: false });
+  r.onresult = (e) => {
+    const res = [...e.results];
+    heard(res.map((x) => x[0].transcript).join(' ').trim());
+    if (!res.at(-1).isFinal) return;
+    const head = res.slice(0, -1).map((x) => x[0].transcript).join(' ');
+    finish(() => onDone([...res.at(-1)].map((a) => `${head} ${a.transcript}`.trim())));
+  };
+  r.onerror = (e) => settle(e.error);
+  r.onend = () => settle('no-speech');
+  try { r.start(); } catch { fail('start'); }
+}
+
+/* Готовые записи: voice/*.ogg, голоса Heart (h) и Michael (m). Чего там нет, читает голос устройства */
+const audio = new Audio();
+let turn = 0, url = '';
+// Какие записи есть: в телефоне недостающие докачиваются, поэтому спрашивать наугад нельзя
+const index = fetch('voice/index.json').then((r) => (r.ok ? r.json() : null)).then((s) => s && new Set(s.split(' '))).catch(() => null);
+async function record(who, text) {
+  const have = await index;
+  // нажатое слово приходит строчными буквами, а записано могло быть Monday или TV
+  for (const s of new Set([text, text[0].toUpperCase() + text.slice(1), text.toUpperCase()])) {
+    const name = voiceFile(who, s), r = have && !have.has(name) ? null : await fetch(`voice/${name}.ogg`).catch(() => null);
+    if (r?.ok) return r.blob();
+    if (text !== text.toLowerCase() || text.includes(' ')) break;
+  }
+  return null;
+}
+export function speak(text, { rate = 0.95, lang = 'en', who = 'h', onEnd } = {}) {
+  hush();
+  if (lang !== 'en' || !text) return device(text, { rate, lang, onEnd });
+  const mine = turn;
+  let ended = false;
+  const end = () => { if (!ended && mine === turn) { ended = true; onEnd?.(true); } };
+  const spare = () => { if (!ended && mine === turn) { ended = true; device(text, { rate, lang, onEnd }); } };
+  record(who, text).then(async (blob) => {
+    if (mine !== turn) return;
+    if (!blob) return spare();
+    URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
+    Object.assign(audio, { src: url, onended: end, onerror: spare });
+    audio.playbackRate = rate / 0.95; // записи уже в обычном темпе, высота голоса при замедлении не меняется
+    await audio.play();
+    setTimeout(end, 4000 + text.length * 200);
+  }).catch(spare);
+}
+
+let spoken = 0;
+// onEnd(false) — на устройстве нет голоса для этого языка
+function device(text, { rate, lang, onEnd }) {
+  let ended = false;
+  const end = (ok) => { if (!ended) { ended = true; onEnd?.(ok !== false); } };
+  setTimeout(end, 2500 + text.length * 120);
+  if (N) {
+    const id = String(++spoken);
+    on('spoken', (d) => { if (d.id === id) end(!d.missing); });
+    return N.speak(id, text, rate, lang === 'en' ? 'en-US' : lang);
+  }
+  if (!window.speechSynthesis) return end();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices().filter((v) => (lang === 'en' ? /^en[-_](US|GB)/i.test(v.lang) : v.lang.toLowerCase().startsWith(lang)));
+  if (lang !== 'en' && !voices.length) return end(false);
+  u.voice = voices.find((v) => /natural|premium|enhanced|google/i.test(v.name)) ?? voices[0] ?? null;
+  u.lang = u.voice?.lang ?? 'en-US';
+  u.rate = rate;
+  u.onend = u.onerror = () => end();
+  speechSynthesis.speak(u);
+}
+export const hush = () => { turn++; audio.pause(); if (N) N.hush(); else window.speechSynthesis?.cancel(); };
+
+// Не даём экрану погаснуть, пока играет режим «Без рук»
+let lock;
+export async function awake(onNow) {
+  if (N) return N.awake?.(onNow);
+  try { if (onNow) lock = await navigator.wakeLock?.request('screen'); else { await lock?.release(); lock = null; } } catch { /* не поддерживается */ }
+}

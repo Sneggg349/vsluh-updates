@@ -1,0 +1,561 @@
+export default String.raw`
+== work / Работа и бизнес / Робота й бізнес
+
+# w-jobs free / Профессии / Професії
+job / работа, должность / робота, посада / a new job
+doctor / врач / лікар / see a doctor
+nurse / медсестра / медсестра / a kind nurse
+teacher / учитель / учитель / an English teacher
+engineer / инженер / інженер / a software engineer
+lawyer / юрист / юрист / hire a lawyer
+accountant / бухгалтер / бухгалтер / a good accountant
+manager / менеджер / менеджер / a project manager
+cook / повар / кухар / a great cook
+builder / строитель / будівельник / a strong builder
+electrician / электрик / електрик / call an electrician
+plumber / сантехник / сантехнік / call a plumber
+mechanic / механик / механік / a car mechanic
+farmer / фермер / фермер / a local farmer
+soldier / солдат / солдат / a young soldier
+police officer / полицейский / поліцейський / ask a police officer
+journalist / журналист / журналіст / a famous journalist
+designer / дизайнер / дизайнер / a web designer
+cleaner / уборщик / прибиральник / an office cleaner
+scientist / учёный / науковець / a great scientist
+
+# w-office / Офис / Офіс
+office / офис / офіс / work in an office
+[colleague|coworker] / коллега / колега / my new colleague
+boss / начальник / начальник / a strict boss
+team / команда / команда / a strong team
+meeting / встреча, совещание / зустріч, нарада / a long meeting
+task / задача / завдання / a difficult task
+project / проект / проєкт / a new project
+report / отчёт / звіт / write a report
+email / электронное письмо / електронний лист / send an email
+phone call / телефонный звонок / телефонний дзвінок / an important phone call
+schedule / расписание, график / розклад, графік / a busy schedule
+break / перерыв / перерва / a coffee break
+[overtime|extra hours] / сверхурочная работа / понаднормова робота / work overtime
+sick leave / больничный / лікарняний / on sick leave
+printer / принтер / принтер / a broken printer
+folder / папка / папка / a blue folder
+experience / опыт / досвід / two years of experience
+skill / навык / навичка / a useful skill
+responsibility / ответственность / відповідальність / a big responsibility
+busy / занятой / зайнятий / I'm busy now
+
+# w-career / Карьера / Кар'єра
+career / карьера / кар'єра / start a career
+[resume|CV] / резюме / резюме / send your resume
+job interview / собеседование / співбесіда / a job interview tomorrow
+candidate / кандидат / кандидат / a strong candidate
+employer / работодатель / роботодавець / a good employer
+employee / сотрудник / працівник / a new employee
+hire / нанимать / наймати / hire a new cook
+[fire|dismiss] / увольнять / звільняти / fire a worker
+quit / уволиться самому / звільнитися самому / I want to quit
+apply / подавать заявку / подавати заявку / apply for a job
+promotion / повышение / підвищення / get a promotion
+[raise|pay rise] / прибавка к зарплате / надбавка до зарплати / ask for a raise
+bonus / премия / премія / a yearly bonus
+part-time / на неполный день / на неповний день / a part-time job
+full-time / на полный день / на повний день / work full-time
+remote / удалённый / віддалений / remote work
+goal / цель / мета / reach a goal
+achievement / достижение / досягнення / a great achievement
+strength / сильная сторона / сильна сторона / my main strength
+weakness / слабость / слабкість / my biggest weakness
+
+# w-biz / Бизнес / Бізнес
+business / бизнес / бізнес / a small business
+company / компания / компанія / a big company
+client / клиент / клієнт / an important client
+partner / партнёр / партнер / a business partner
+competitor / конкурент / конкурент / our main competitor
+owner / владелец / власник / the owner of the shop
+profit / прибыль / прибуток / make a profit
+loss / убыток, потеря / збиток, втрата / a big loss
+budget / бюджет / бюджет / a small budget
+invoice / счёт на оплату / рахунок на оплату / send an invoice
+product / товар, продукт / товар, продукт / a new product
+service / услуга / послуга / free service
+sales / продажи / продажі / sales are growing
+advertising / реклама / реклама / online advertising
+investment / инвестиция / інвестиція / a good investment
+deal / сделка / угода / make a deal
+negotiate / вести переговоры / вести переговори / negotiate the price
+agreement / соглашение / домовленість / reach an agreement
+supplier / поставщик / постачальник / a reliable supplier
+demand / спрос / попит / high demand
+
+# w-it / Компьютер и интернет / Комп'ютер та інтернет
+computer / компьютер / комп'ютер / turn on the computer
+laptop / ноутбук / ноутбук / a new laptop
+screen / экран / екран / a big screen
+keyboard / клавиатура / клавіатура / a wireless keyboard
+password / пароль / пароль / forget the password
+file / файл / файл / open the file
+download / скачивать / завантажувати собі / download the app
+upload / загружать на сайт / завантажувати на сайт / upload a photo
+link / ссылка / посилання / send me the link
+website / сайт / сайт / a useful website
+search / искать в интернете / шукати в інтернеті / search online
+click / нажимать мышкой / натискати мишкою / click here
+delete / удалять / видаляти / delete the message
+update / обновление / оновлення / a new update
+app / приложение / застосунок / a free app
+software / программное обеспечение / програмне забезпечення / install the software
+bug / ошибка в программе / помилка в програмі / fix a bug
+backup / резервная копия / резервна копія / make a backup
+connection / соединение / з'єднання / a bad connection
+device / устройство / пристрій / a mobile device
+
+# w-build / Стройка и склад / Будівництво і склад
+construction site / стройка / будівництво (майданчик) / work on a construction site
+helmet / каска, шлем / каска, шолом / wear a helmet
+brick / кирпич / цегла / a brick wall
+concrete / бетон / бетон / a concrete floor
+wood / дерево (материал) / дерево (матеріал) / made of wood
+metal / металл / метал / a metal door
+steel / сталь / сталь / a steel pipe
+[warehouse|storehouse] / склад / склад / work in a warehouse
+forklift / погрузчик / навантажувач / drive a forklift
+shift / смена / зміна / a night shift
+worker / рабочий / робітник / a factory worker
+factory / завод, фабрика / завод, фабрика / a car factory
+machine / станок, машина / верстат, машина / turn off the machine
+load / грузить / вантажити / load the truck
+lift / поднимать / піднімати / lift the box
+measure / измерять / вимірювати / measure the wall
+weight / вес / вага / the weight of the box
+safety / безопасность / безпека / safety first
+crane / подъёмный кран / підіймальний кран / a tall crane
+uniform / форма (одежда) / форма (одяг) / wear a uniform
+
+== study / Учёба и наука / Навчання й наука
+
+# w-school free / Школа / Школа
+lesson / урок / урок / an English lesson
+[class|grade] / класс / клас / the best student in class
+[student|pupil] / ученик, студент / учень, студент / a new student
+classroom / классная комната / класна кімната / an empty classroom
+homework / домашнее задание / домашнє завдання / do your homework
+[textbook|schoolbook] / учебник / підручник / open your textbook
+notebook / тетрадь / зошит / write in your notebook
+pen / ручка / ручка / a blue pen
+pencil / карандаш / олівець / a sharp pencil
+[eraser|rubber] / ластик / гумка / a pencil and an eraser
+ruler / линейка / лінійка / a wooden ruler
+scissors / ножницы / ножиці / sharp scissors
+[board|blackboard] / школьная доска / шкільна дошка / write on the board
+paper / бумага / папір / a piece of paper
+page / страница / сторінка / open page ten
+word / слово / слово / a new word
+sentence / предложение (в тексте) / речення / a long sentence
+mistake / ошибка / помилка / make a mistake
+spelling / правописание / правопис / a spelling mistake
+[mark|grade] / оценка / оцінка / a good mark
+
+# w-subj / Предметы / Предмети
+subject / учебный предмет / навчальний предмет / my favorite subject
+[math|maths] / математика / математика / a math test
+history / история (предмет) / історія (предмет) / a history book
+geography / география / географія / a geography lesson
+biology / биология / біологія / a biology teacher
+chemistry / химия / хімія / a chemistry lab
+physics / физика / фізика / study physics
+literature / литература / література / English literature
+language / язык / мова / a foreign language
+art / искусство / мистецтво / modern art
+[PE|physical education] / физкультура / фізкультура / a PE teacher
+computer science / информатика / інформатика / study computer science
+grammar / грамматика / граматика / English grammar
+number / число, номер / число, номер / a phone number
+plus / плюс / плюс / two plus two
+minus / минус / мінус / five minus one
+equal / равный / рівний / equal parts
+[divide|split] / делить / ділити / divide by two
+multiply / умножать / множити / multiply by three
+count / считать / рахувати / count to ten
+
+# w-uni / Университет / Університет
+university / университет / університет / a famous university
+lecture / лекция / лекція / a boring lecture
+professor / профессор / професор / ask the professor
+exam / экзамен / іспит / pass an exam
+pass / сдать (экзамен) / скласти (іспит) / pass the test
+fail / провалить / провалити / fail an exam
+degree / учёная степень, диплом / науковий ступінь, диплом / a master's degree
+scholarship / стипендия / стипендія / win a scholarship
+[dorm|dormitory] / общежитие / гуртожиток / live in a dorm
+semester / семестр / семестр / the first semester
+essay / эссе / есе / write an essay
+research / исследование / дослідження / do research
+topic / тема / тема / an interesting topic
+source / источник / джерело / a reliable source
+[presentation|talk] / презентация / презентація / give a presentation
+knowledge / знания / знання / basic knowledge
+education / образование / освіта / higher education
+graduate / окончить вуз / закінчити виш / graduate from university
+library card / читательский билет / читацький квиток / show your library card
+tuition / плата за обучение / плата за навчання / pay the tuition
+
+# w-sci / Наука и мир / Наука і світ
+world / мир / світ / around the world
+country / страна / країна / a foreign country
+earth / Земля / Земля / life on earth
+space / космос / космос / travel to space
+planet / планета / планета / our planet
+energy / энергия / енергія / solar energy
+electricity / электричество / електрика / no electricity
+air / воздух / повітря / fresh air
+environment / окружающая среда / довкілля / protect the environment
+pollution / загрязнение / забруднення / air pollution
+climate / климат / клімат / climate change
+experiment / эксперимент / експеримент / a science experiment
+discovery / открытие / відкриття / a great discovery
+invention / изобретение / винахід / a useful invention
+artificial intelligence / искусственный интеллект / штучний інтелект / use artificial intelligence
+government / правительство / уряд / the new government
+law / закон / закон / against the law
+war / война / війна / the end of the war
+peace / мир (не война) / мир / live in peace
+society / общество / суспільство / a modern society
+
+== health / Здоровье и спорт / Здоров'я і спорт
+
+# w-ill free / Что болит / Що болить
+pain / боль / біль / a sharp pain
+headache / головная боль / головний біль / a bad headache
+toothache / зубная боль / зубний біль / a terrible toothache
+sore throat / больное горло / хворе горло / I have a sore throat
+cough / кашель / кашель / a dry cough
+fever / жар / жар / a high fever
+[cold|a cold] / простуда / застуда / catch a cold
+[flu|influenza] / грипп / грип / I have the flu
+runny nose / насморк / нежить / a cough and a runny nose
+nausea / тошнота / нудота / feel nausea
+dizzy / чувствую головокружение / відчуваю запаморочення / I feel dizzy
+sick / больной / хворий / I feel sick
+healthy / здоровый / здоровий / a healthy child
+wound / рана / рана / a deep wound
+blood / кровь / кров / a drop of blood
+bruise / синяк / синець / a blue bruise
+rash / сыпь / висип / a red rash
+swollen / опухший / набряклий / a swollen knee
+insomnia / бессонница / безсоння / suffer from insomnia
+stress / стресс / стрес / too much stress
+
+# w-med / Врач и аптека / Лікар і аптека
+medicine / лекарство / ліки / take your medicine
+pill / таблетка / пігулка / take a pill
+prescription / рецепт от врача / рецепт від лікаря / Do I need a prescription?
+painkiller / обезболивающее / знеболювальне / a strong painkiller
+[drops|eye drops] / капли / краплі / use the drops twice a day
+ointment / мазь / мазь / put on some ointment
+bandage / бинт / бинт / a clean bandage
+[plaster|Band-Aid] / пластырь / пластир / I need a plaster
+vitamin / витамин / вітамін / take vitamin C
+dose / доза / доза / a small dose
+side effect / побочный эффект / побічний ефект / Any side effects?
+dentist / стоматолог / стоматолог / go to the dentist
+surgeon / хирург / хірург / a famous surgeon
+surgery / операция / операція / need surgery
+[injection|shot] / укол / укол / get an injection
+vaccine / вакцина / вакцина / a flu vaccine
+blood test / анализ крови / аналіз крові / do a blood test
+blood pressure / давление (кровяное) / тиск (кров'яний) / high blood pressure
+treatment / лечение / лікування / a long treatment
+recover / выздоравливать / одужувати / recover after surgery
+
+# w-sport / Спорт / Спорт
+sport / спорт / спорт / a popular sport
+[soccer|football] / футбол / футбол / play soccer
+basketball / баскетбол / баскетбол / a basketball team
+tennis / теннис / теніс / play tennis
+swimming / плавание / плавання / go swimming
+running / бег / біг / running shoes
+boxing / бокс / бокс / a boxing match
+skiing / лыжный спорт / лижний спорт / go skiing
+gym / спортзал / спортзал / go to the gym
+workout / тренировка / тренування / a hard workout
+coach / тренер / тренер / a strict coach
+[match|game] / матч / матч / win the match
+win / побеждать / перемагати / win the game
+score / счёт в игре / рахунок у грі / What's the score?
+ball / мяч / м'яч / kick the ball
+goalkeeper / вратарь / воротар / a tall goalkeeper
+championship / чемпионат / чемпіонат / the world championship
+muscle / мышца / м'яз / strong muscles
+stretch / растягиваться / розтягуватися / stretch before running
+injury / травма / травма / a knee injury
+
+# w-habit / Привычки / Звички
+habit / привычка / звичка / a bad habit
+health / здоровье / здоров'я / good for your health
+diet / диета / дієта / a healthy diet
+lose weight / худеть / худнути / I want to lose weight
+gain weight / поправляться / набирати вагу / I don't want to gain weight
+exercise / упражнение / вправа / a simple exercise
+rest / отдых / відпочинок / get some rest
+relax / расслабляться / розслаблятися / relax at home
+breathe / дышать / дихати / breathe slowly
+smoke / курить / курити / Do you smoke?
+quit smoking / бросить курить / кинути курити / It's hard to quit smoking
+alcohol / алкоголь / алкоголь / no alcohol
+nap / короткий сон днём / короткий сон удень / take a nap
+stay up late / поздно ложиться / пізно лягати / Don't stay up late
+get up / вставать / вставати / get up early
+go to bed / ложиться спать / лягати спати / go to bed at ten
+routine / распорядок / розпорядок / my morning routine
+walk / прогулка / прогулянка / go for a walk
+yoga / йога / йога / do yoga
+balance / равновесие / рівновага / keep your balance
+
+== fun / Отдых и увлечения / Відпочинок і захоплення
+
+# w-hobby free / Увлечения / Захоплення
+hobby / хобби / хобі / an unusual hobby
+drawing / рисование / малювання / I like drawing
+photography / фотография (занятие) / фотографія (заняття) / learn photography
+dancing / танцы / танці / dancing lessons
+singing / пение / спів / singing in the shower
+reading / чтение / читання / reading before bed
+fishing / рыбалка / риболовля / go fishing
+hunting / охота / полювання / go hunting
+hiking / поход / похід / go hiking
+camping / отдых с палаткой / відпочинок із наметом / go camping
+gardening / садоводство / садівництво / I enjoy gardening
+knitting / вязание / в'язання / knitting a scarf
+sewing / шитьё / шиття / a sewing machine
+chess / шахматы / шахи / play chess
+board game / настольная игра / настільна гра / a fun board game
+puzzle / головоломка, пазл / головоломка, пазл / solve a puzzle
+collection / коллекция / колекція / a coin collection
+volunteer / волонтёр / волонтер / work as a volunteer
+club / клуб / клуб / a chess club
+free time / свободное время / вільний час / in my free time
+
+# w-media / Музыка и кино / Музика й кіно
+music / музыка / музика / listen to music
+song / песня / пісня / my favorite song
+singer / певец / співак / a famous singer
+band / музыкальная группа / музичний гурт / a rock band
+guitar / гитара / гітара / play the guitar
+piano / пианино / піаніно / play the piano
+drums / барабаны / барабани / play the drums
+concert / концерт / концерт / a rock concert
+[movie|film] / фильм / фільм / watch a movie
+[cinema|movie theater] / кинотеатр / кінотеатр / go to the cinema
+[TV series|series] / сериал / серіал / watch a TV series
+actor / актёр / актор / a young actor
+director / режиссёр / режисер / a film director
+plot / сюжет / сюжет / a complex plot
+scene / сцена в фильме / сцена у фільмі / the last scene
+ending / концовка / кінцівка / a happy ending
+[subtitles|captions] / субтитры / субтитри / with English subtitles
+cartoon / мультфильм / мультфільм / watch a cartoon
+novel / роман (книга) / роман (книжка) / a long novel
+author / автор / автор / the author of the book
+
+# w-game / Игры / Ігри
+[video game|game] / видеоигра / відеогра / play a video game
+player / игрок / гравець / a new player
+level / уровень / рівень / the next level
+enemy / враг / ворог / a strong enemy
+weapon / оружие / зброя / a powerful weapon
+sword / меч / меч / a long sword
+shield / щит / щит / a wooden shield
+quest / игровое задание / ігрове завдання / a side quest
+treasure / сокровище / скарб / find the treasure
+magic / магия / магія / black magic
+dragon / дракон / дракон / fight a dragon
+hero / герой / герой / a real hero
+health points / очки здоровья / очки здоров'я / only ten health points
+attack / атаковать / атакувати / attack the enemy
+defend / защищать / захищати / defend the base
+hide / прятаться / ховатися / hide behind the wall
+jump / прыгать / стрибати / jump over the wall
+build / строить / будувати / build a house
+reward / награда / нагорода / a daily reward
+defeat / поражение / поразка / victory and defeat
+
+# w-social / Соцсети и общение / Соцмережі й спілкування
+message / сообщение / повідомлення / send a message
+post / публикация / допис / a new post
+comment / комментарий / коментар / leave a comment
+[follower|subscriber] / подписчик / підписник / a new follower
+subscribe / подписаться / підписатися / subscribe to the channel
+share / делиться / ділитися / share a photo
+profile / профиль / профіль / my profile picture
+photo / фотография (снимок) / фотографія (знімок) / take a photo
+channel / канал / канал / a popular channel
+chat / переписываться, болтать / листуватися, балакати / chat with friends
+reply / отвечать на сообщение / відповідати на повідомлення / reply to the message
+block / блокировать / блокувати / block this user
+news / новости / новини / bad news
+rumor / слух, сплетня / чутка, плітка / It's just a rumor
+joke / шутка / жарт / tell a joke
+secret / секрет / секрет / keep a secret
+invite / приглашать / запрошувати / invite some friends
+date / свидание / побачення / our first date
+relationship / отношения / стосунки / a serious relationship
+argue / спорить, ссориться / сперечатися, сваритися / Let's not argue
+
+== level / Говорить свободнее / Говорити вільніше
+
+# w-phr1 free / Фразовые глаголы: быт / Фразові дієслова: побут
+turn on / включить / увімкнути / turn on the light
+turn off / выключить / вимкнути / turn off the TV
+put on / надеть / надягти / put on a coat
+[take off|remove] / снять (одежду) / зняти (одяг) / take off your shoes
+sit down / сесть / сісти / Please sit down
+stand up / встать на ноги / підвестися / stand up slowly
+pick up / поднять, забрать / підняти, забрати / pick up the kids
+throw away / выбросить / викинути / throw away the box
+clean up / прибраться / прибратися / clean up the kitchen
+wash up / помыть посуду / помити посуд / help me wash up
+come in / войти / увійти / Please come in
+[come back|return] / вернуться / повернутися / come back soon
+go out / выйти развлечься / піти розважитися / go out tonight
+hang out / проводить время с друзьями / проводити час із друзями / hang out with friends
+look for / искать / шукати / look for the keys
+look after / присматривать за / доглядати / look after the baby
+wait for / ждать кого-то / чекати на когось / wait for a friend
+run out of / остаться без / залишитися без / run out of milk
+get on / сесть в автобус / сісти в автобус / get on the bus
+get off / выйти из автобуса / вийти з автобуса / get off the bus
+
+# w-phr2 / Фразовые глаголы: дела / Фразові дієслова: справи
+find out / выяснить / з'ясувати / find out the truth
+figure out / разобраться / розібратися / figure out the problem
+give up / сдаться / здатися / Don't give up
+carry on / продолжать / продовжувати / carry on working
+set up / настроить / налаштувати / set up the phone
+fill out / заполнить (анкету) / заповнити (анкету) / fill out the form
+hand in / сдать (работу) / здати (роботу) / hand in the report
+put off / отложить на потом / відкласти на потім / put off the meeting
+call off / отменить / скасувати / call off the wedding
+call back / перезвонить / передзвонити / I'll call back later
+hang up / повесить трубку / покласти слухавку / Don't hang up
+hold on / подождать на линии / зачекати на лінії / Hold on a second
+write down / записать / записати / write down the address
+look up / найти в словаре / знайти у словнику / look up a word
+point out / указать на / вказати на / point out a mistake
+work out / тренироваться / тренуватися / work out at the gym
+break down / сломаться (о машине) / зламатися (про машину) / The car may break down
+show up / появиться / з'явитися / He didn't show up
+deal with / справляться с / давати раду / deal with stress
+get along / ладить / ладнати / get along with everyone
+
+# w-opin / Мнение / Думка
+opinion / мнение / думка / in my opinion
+agree / соглашаться / погоджуватися / I agree with you
+disagree / не соглашаться / не погоджуватися / I strongly disagree
+believe / верить / вірити / I believe you
+doubt / сомнение / сумнів / no doubt
+sure / уверенный / упевнений / Are you sure?
+probably / вероятно / ймовірно / probably tomorrow
+definitely / определённо / безперечно / definitely yes
+obviously / очевидно / очевидно / obviously wrong
+actually / на самом деле / насправді / Actually, I'm busy
+honestly / честно говоря / чесно кажучи / Honestly, I don't know
+prefer / предпочитать / надавати перевагу / I prefer tea
+suggest / предлагать (идею) / пропонувати (ідею) / I suggest a break
+recommend / рекомендовать / рекомендувати / recommend a book
+reason / причина / причина / a good reason
+advantage / преимущество / перевага / a big advantage
+disadvantage / недостаток / недолік / the main disadvantage
+example / пример / приклад / for example
+fact / факт / факт / It's a fact
+truth / правда / правда / tell the truth
+
+# w-logic / Связная речь / Зв'язне мовлення
+however / однако / однак / However, it's late
+although / хотя / хоча / although it's cold
+therefore / следовательно / отже / Therefore, we must wait
+instead / вместо этого / натомість / Let's walk instead
+otherwise / иначе / інакше / Hurry, otherwise we'll be late
+besides / кроме того / крім того / Besides, it's cheap
+moreover / более того / ба більше / Moreover, it's free
+unless / если только не / якщо тільки не / unless it rains
+while / пока, в то время как / поки, тоді як / while I'm cooking
+since / с тех пор как / відтоді як / since last year
+finally / наконец / нарешті / Finally, we're home
+suddenly / внезапно / раптом / Suddenly, it got dark
+usually / обычно / зазвичай / I usually walk
+recently / недавно / нещодавно / I recently moved
+immediately / немедленно / негайно / Call me immediately
+especially / особенно / особливо / especially in winter
+at least / по крайней мере / принаймні / at least once
+in general / в общем / загалом / In general, I agree
+by the way / кстати / до речі / By the way, I'm Mia
+on the other hand / с другой стороны / з іншого боку / On the other hand, it's cheap
+
+# w-strong / Сильные слова / Сильні слова
+amazing / потрясающий / дивовижний / an amazing view
+awful / ужасный / жахливий / an awful day
+huge / огромный / величезний / a huge house
+tiny / крошечный / крихітний / a tiny room
+exhausted / измотанный / виснажений / completely exhausted
+starving / умираю с голоду / вмираю з голоду / I'm starving
+freezing / ледяной / крижаний / freezing water
+boiling / кипящий / киплячий / boiling water
+furious / в ярости / розлючений / a furious boss
+hilarious / уморительный / кумедний до сліз / a hilarious joke
+ancient / древний / стародавній / an ancient city
+brilliant / блестящий / блискучий / a brilliant idea
+incredible / невероятный / неймовірний / an incredible story
+impossible / невозможный / неможливий / almost impossible
+necessary / необходимый / необхідний / if necessary
+useful / полезный / корисний / a useful tip
+useless / бесполезный / марний / useless advice
+famous / знаменитый / відомий / a famous actor
+strange / странный / дивний / a strange noise
+convenient / удобный (о времени, месте) / зручний (про час, місце) / a convenient time
+
+# w-verb4 / Глаголы для мысли / Дієслова для думки
+decide / решать / вирішувати / decide quickly
+explain / объяснять / пояснювати / explain the rule
+describe / описывать / описувати / describe the picture
+compare / сравнивать / порівнювати / compare the prices
+improve / улучшать / поліпшувати / improve my English
+create / создавать / створювати / create an account
+develop / развивать / розвивати / develop a skill
+achieve / достигать / досягати / achieve your goal
+avoid / избегать / уникати / avoid mistakes
+allow / позволять / дозволяти / Dogs are not allowed
+promise / обещать / обіцяти / I promise you
+refuse / отказываться / відмовлятися / refuse to pay
+expect / ожидать / очікувати / I expect a call
+hope / надеяться / сподіватися / I hope so
+imagine / представлять / уявляти / Imagine a beach
+notice / замечать / помічати / notice a mistake
+realize / осознавать / усвідомлювати / I realize that now
+support / поддерживать / підтримувати / support your friends
+trust / доверять / довіряти / Trust me
+solve / решать проблему / розв'язувати проблему / solve the problem
+
+# w-abst / Важные понятия / Важливі поняття
+idea / идея / ідея / a great idea
+problem / проблема / проблема / a serious problem
+solution / решение проблемы / розв'язання проблеми / a simple solution
+plan / план / план / a clear plan
+chance / шанс / шанс / the last chance
+choice / выбор / вибір / a difficult choice
+decision / решение, которое приняли / рішення, яке ухвалили / make a decision
+advice / совет / порада / good advice
+success / успех / успіх / great success
+failure / неудача / невдача / fear of failure
+fear / страх / страх / fear of heights
+luck / удача / удача / Good luck
+freedom / свобода / свобода / freedom of speech
+power / власть, сила / влада, сила / the power of words
+future / будущее / майбутнє / in the future
+past / прошлое / минуле / in the past
+present / настоящее / теперішнє / the past and the present
+attention / внимание / увага / pay attention
+respect / уважение / повага / with respect
+effort / усилие / зусилля / make an effort
+`;

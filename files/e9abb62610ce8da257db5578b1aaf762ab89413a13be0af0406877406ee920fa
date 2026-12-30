@@ -1,0 +1,226 @@
+export default String.raw`
+== job / Работа / Робота
+
+# work free / Рабочий созвон / Робочий дзвінок / Говорить на встречах без паники / Говорити на зустрічах без паніки
+Вы меня слышите? / Ви мене чуєте? / Can you hear me?
+Кажется, у тебя выключен микрофон / Здається, у тебе вимкнений мікрофон / [I think you're|I think you are|You're|It seems you're] [on mute|muted]
+Можешь повторить, пожалуйста? / Можеш повторити, будь ласка? / [Can|Could] you [|please] [repeat that|say that again|repeat|repeat it] [|please]?
+Я над этим работаю / Я над цим працюю / [I'm|I am] working on [it|this|that]
+Я закончу к пятнице / Я закінчу до п'ятниці / [I'll finish it|I'll finish|I'll be done|I'll have it done|I'll finish this|I'll get it done] by Friday / by — не позже срока, until — всё время до срока. / by — не пізніше строку, until — увесь час до строку.
+Я не уверен{|а}, что понял{|а} вопрос / Я не впевнен{ий|а}, що зрозумі{в|ла} запитання / [I'm|I am] not sure I [understand|understood|got] the question
+Давайте вернёмся к этому позже / Повернімося до цього пізніше / Let's [come back|get back|return] to [this|that|it] later
+Я соглас{ен|на} с тобой / Я згод{ен|на} з тобою / I agree with you / Без am: agree — уже глагол. / Без am: agree — уже дієслово.
+Мне нужно ещё немного времени / Мені потрібно ще трохи часу / I need [a little more|a bit more|some more|more] time
+Я перезвоню тебе через десять минут / Я передзвоню тобі за десять хвилин / I'll call you back in ten minutes / in ten minutes — через десять минут. / in ten minutes — за десять хвилин.
+@ Том, руководитель команды / Том, керівник команди
+> Hi, can everyone hear me? / Скажи: да, мы тебя слышим / Скажи: так, ми тебе чуємо / [Yes|Yeah|Hi yes] [we can hear you|I can hear you|we hear you] [|well|fine|clearly]
+> Great. How is the report going? / Скажи, что работаешь над ним / Скажи, що працюєш над ним / [I'm|I am] [|still] working on [it|this|that|the report]
+> When will it be ready? / Скажи, что закончишь к пятнице / Скажи, що закінчиш до п'ятниці / [I'll finish it|I'll finish|I'll be done|I'll have it done|It will be ready|It'll be ready|I'll finish the report|I'll get it done] by Friday
+> Could it be ready by Wednesday? / Скажи, что нужно ещё немного времени / Скажи, що потрібно ще трохи часу / [|Sorry|I'm sorry|I'm afraid] I need [a little more|a bit more|some more|more] time
+
+# interview / Собеседование / Співбесіда / Рассказать об опыте уверенно / Упевнено розповісти про досвід
+Спасибо, что пригласили меня / Дякую, що запросили мене / [Thank you|Thanks] for [inviting|having] me
+У меня пять лет опыта / У мене п'ять років досвіду / [I have|I've got] five years of experience / experience в значении «опыт» — без -s. / experience у значенні «досвід» — без -s.
+Сейчас я работаю менеджером / Зараз я працюю менеджером / [I currently work|I'm currently working|I work] as a manager [|now|at the moment|right now] / Перед профессией нужен артикль. / Перед професією потрібен артикль.
+Я отвечал{|а} за продажи / Я відповіда{в|ла} за продажі / I was [responsible for|in charge of] sales
+Моя сильная сторона — общение / Моя сильна сторона — спілкування / [My strength is|My strong point is|One of my strengths is|My main strength is] communication
+Я быстро учусь / Я швидко вчуся / [I'm a quick learner|I'm a fast learner|I learn quickly|I learn fast]
+Я уш{ёл|ла}, потому что хотел{|а} расти / Я піш{ов|ла}, бо хоті{в|ла} зростати / I left because I wanted to [grow|develop]
+Я умею работать под давлением / Я вмію працювати під тиском / [I can work|I work well|I can work well|I'm able to work] under pressure
+Можно задать вопрос? / Можна поставити запитання? / [Can|Could|May] I ask [a question|you a question|you something|a question please]? / ask a question, без to. / ask a question, без to.
+Когда я могу ждать ответа? / Коли я можу чекати на відповідь? / [When can I expect|When should I expect] [an answer|a reply|a response|to hear back|to hear from you]?
+@ Сара, нанимающий менеджер / Сара, менеджерка з найму
+> Hello, thanks for coming in today. / Поблагодари за приглашение / Подякуй за запрошення / [|Hello|Hi] [thank you|thanks] for [inviting|having] me
+> So, tell me about your experience. / Скажи, что у тебя пять лет опыта / Скажи, що в тебе п'ять років досвіду / [I have|I've got] five years of experience
+> And what would you say is your main strength? / Скажи, что ты быстро учишься / Скажи, що ти швидко вчишся / [I'm a quick learner|I'm a fast learner|I learn quickly|I learn fast]
+> Good to know. Do you have any questions for us? / Спроси, когда ждать ответа / Запитай, коли чекати на відповідь / [|Yes] [when can I expect|when should I expect] [an answer|a reply|a response|to hear back|to hear from you]?
+
+# tasks / Задачи и сроки / Завдання і строки / Обсудить план, сроки, помощь / Обговорити план, строки, допомогу
+Какой срок? / Який дедлайн? / [What's|What is|When is|When's] the deadline?
+Это срочно? / Це терміново? / Is [it|this|that] urgent?
+Я уже это сделал{|а} / Я вже це зроби{в|ла} / [I've already done|I already did|I have already done] [it|this|that]
+Мы отстаём от графика / Ми відстаємо від графіка / [We're|We are] [|running] behind schedule / Обгоняем график — ahead of schedule. / Випереджаємо графік — ahead of schedule.
+Кто за это отвечает? / Хто за це відповідає? / [Who is|Who's] [responsible for|in charge of] [this|it|that]?
+Я пришлю отчёт сегодня вечером / Я надішлю звіт сьогодні ввечері / [I'll|I will] send [|you] the report [tonight|this evening]
+Можем перенести встречу? / Можемо перенести зустріч? / [Can|Could] we [reschedule|move|postpone] [the|our] meeting?
+У меня другие приоритеты / У мене інші пріоритети / I have [other|different] priorities
+Нужно всё проверить ещё раз / Треба все перевірити ще раз / [We need|I need|You need|We have] to [check everything again|double-check everything|check everything one more time|check it all again]
+Хорошая работа! / Гарна робота! / [Good|Great|Nice] [job|work] / work без артикля, job — с ним, если фраза полная: You did a great job. / work без артикля, job — з ним, якщо речення повне: You did a great job.
+@ Клиент на звонке / Клієнт на дзвінку
+> Hi, I have a new task for you. / Спроси, срочно ли это / Запитай, чи це терміново / [|Hi|Hello|Sure|Okay] is [it|this|that] urgent?
+> A little bit, yes. / Спроси, какой срок / Запитай, який дедлайн / [|Okay] [what's|what is|when is|when's] the deadline?
+> The end of the week. And where is the report? / Скажи, что пришлёшь его сегодня вечером / Скажи, що надішлеш його сьогодні ввечері / [I'll|I will] send [it|the report|you the report|it to you] [tonight|this evening]
+> Great. Let's talk on Monday at nine. / Спроси, можно ли перенести встречу / Запитай, чи можна перенести зустріч / [|Sorry] [can|could] we [reschedule|move|postpone] [the meeting|our meeting|it]?
+
+# talk / Презентация / Презентація / Начать, вести, ответить на вопросы / Почати, вести, відповісти на запитання
+Спасибо всем, что пришли / Дякую всім, що прийшли / [Thank you|Thanks] [everyone|all|everybody] for [coming|being here|joining]
+Давайте начнём / Почнімо / [Let's|Let us] [start|begin|get started]
+Сегодня я расскажу о нашем продукте / Сьогодні я розповім про наш продукт / Today [I'll|I will|I'm going to|I want to|I'd like to] [talk|tell you|speak] about our product
+Как видно на этом слайде / Як видно на цьому слайді / As you can see on this slide
+Перейдём к следующему слайду / Перейдімо до наступного слайда / [Let's|Let us] [move on|go|move] to the next slide
+Наши продажи выросли вдвое / Наші продажі зросли вдвічі / Our sales [have doubled|doubled]
+Самое важное — это качество / Найважливіше — це якість / The most important thing is quality
+Приведу пример / Наведу приклад / [Let me give you an example|I'll give you an example|Let me give an example|Here is an example|Here's an example]
+Подведём итоги / Підсумуймо / [Let's sum up|Let me sum up|To sum up|Let's summarize|Let me summarize|To summarize]
+Это хороший вопрос / Це гарне запитання / [That's|That is|This is|It's] a [good|great] question
+@ Слушатель в зале / Слухач у залі
+> Is everyone here? I think we're ready. / Поблагодари всех, что пришли / Подякуй усім, що прийшли / [|Okay|Yes] [thank you|thanks] [everyone|all|everybody] for [coming|being here|joining]
+> Excuse me, what is the topic today? / Скажи, что расскажешь о вашем продукте / Скажи, що розповіси про ваш продукт / [|Today] [I'll|I will|I'm going to|I want to|I'd like to] [talk|tell you|speak] about our product [|today]
+> How did it do last year? / Скажи, что продажи выросли вдвое / Скажи, що продажі зросли вдвічі / [|Our] sales [have doubled|doubled]
+> And why should people choose you? / Скажи, что это хороший вопрос / Скажи, що це гарне запитання / [That's|That is|This is|It's] a [good|great] question
+
+# deal / Переговоры / Переговори / Цена, условия, договорённость / Ціна, умови, домовленість
+Это для нас дорого / Це для нас дорого / [It's|That's|This is|It is] [|too|a bit|quite] expensive for us
+Можете сделать скидку? / Можете зробити знижку? / [Can|Could] you [give us|give me|offer us|offer|offer me] a discount? / Скидку «дают», а не «делают»: give a discount. / Знижку «дають», а не «роблять»: give a discount.
+Какие условия оплаты? / Які умови оплати? / [What are|What're] [the|your] payment terms?
+Нам нужно это обсудить / Нам треба це обговорити / We need to discuss [it|this|that] / discuss без about. / discuss без about.
+Я отвечу вам завтра / Я відповім вам завтра / [I'll|I will] [get back to you|give you an answer|let you know|reply to you|answer you] tomorrow
+Это зависит от объёма / Це залежить від обсягу / [It|That|This] depends on the [volume|quantity|amount] / depends on, а не depends from. / depends on, а не depends from.
+Мы готовы подписать договор / Ми готові підписати договір / [We're|We are] ready to sign the [contract|agreement]
+Нас это устраивает / Нас це влаштовує / [That|It|This] [works for us|suits us|is fine with us|is okay with us]
+Это наше последнее предложение / Це наша остання пропозиція / [This|That|It] is our [final|last] offer
+Договорились! / Домовилися! / [Deal|It's a deal|We have a deal|We've got a deal|Agreed]
+@ Поставщик / Постачальник
+> Our price is ten thousand dollars. / Скажи, что это для вас дорого / Скажи, що це для вас дорого / [|Sorry|Hmm] [it's|that's|this is|it is] [|too|a bit|quite] expensive for us
+> What did you have in mind? / Спроси, могут ли они сделать скидку / Запитай, чи можуть вони зробити знижку / [Can|Could] you [give us|give me|offer us|offer] a discount?
+> Five percent, if you pay in advance. / Скажи, что вас это устраивает / Скажи, що вас це влаштовує / [|Okay|Great|Good] [that|it|this] [works for us|suits us|is fine with us|is okay with us]
+> Wonderful. Shall we sign the contract? / Скажи: договорились / Скажи: домовилися / [|Yes] [deal|it's a deal|we have a deal|agreed|we've got a deal]
+
+# team / Коллеги / Колеги / Обед, выходные, разговоры у кофе / Обід, вихідні, розмови біля кави
+Как прошли выходные? / Як минули вихідні? / [How was|How were] your weekend? / Выходные в английском — одно слово в единственном числе. / Вихідні англійською — одне слово в однині.
+Ничего особенного / Нічого особливого / Nothing [special|much|interesting]
+Пойдёшь на обед? / Підеш на обід? / [Are you coming to|Are you going to|Do you want to go to|Are you going for|Do you want to go for|Are you coming for] lunch?
+Я сегодня работаю из дома / Я сьогодні працюю з дому / [I'm|I am] working from home today
+Он сейчас в отпуске / Він зараз у відпустці / [He's|He is] on [vacation|holiday|leave] [|now|right now|at the moment]
+Она моя начальница / Вона моя керівниця / [She's|She is] my [boss|manager]
+Хочешь кофе? / Хочеш кави? / [Do you want|Would you like] [a coffee|coffee|some coffee|a cup of coffee]?
+Мы работаем вместе три года / Ми працюємо разом три роки / [We've|We have] [worked together|been working together] for three years / Ещё работаете вместе, поэтому have. / Ви досі працюєте разом, тому have.
+Я ухожу пораньше / Я піду раніше / [I'm|I am] leaving early [|today]
+Хорошего вечера! / Гарного вечора! / Have a [good|nice|great|lovely] evening
+@ Джек, коллега / Джек, колега
+> Morning! How was your weekend? / Скажи: ничего особенного / Скажи: нічого особливого / [|Morning|Good] nothing [special|much|interesting]
+> Same here. Is Kate in today? / Скажи, что она работает из дома / Скажи, що вона працює з дому / [|No] [she's|she is] working from home [|today]
+> Ah, okay. I need some energy. / Предложи кофе / Запропонуй каву / [Do you want|Would you like] [a coffee|coffee|some coffee|a cup of coffee]?
+> Yes, please! And lunch at one? / Согласись, но скажи, что уходишь пораньше / Погодься, але скажи, що підеш раніше / [Yes|Sure|Okay] but [I'm|I am] leaving early [|today]
+
+# it / Созвон в IT / Дзвінок в IT / Дейлик, баги, релиз / Дейлік, баги, реліз
+Вчера я исправил{|а} баг / Учора я виправи{в|ла} баг / [Yesterday I fixed|I fixed] [a|the] bug [|yesterday]
+Сегодня я пишу тесты / Сьогодні я пишу тести / [Today I'm|I'm|Today I am] [writing|going to write] tests [|today]
+Я застрял{|а} на этой задаче / Я застря{г|гла} на цій задачі / [I'm|I am] stuck on this [task|ticket|issue|problem]
+У меня нет блокеров / У мене немає блокерів / [I have no|I don't have any|No|I've got no] blockers
+Я не могу это воспроизвести / Я не можу це відтворити / I can't reproduce [it|this|that]
+На моём компьютере работает / На моєму комп'ютері працює / It works on my [machine|computer]
+Когда релиз? / Коли реліз? / [When is|When's] the release?
+Посмотри, пожалуйста, мой код / Подивися, будь ласка, мій код / [Please review my code|Can you review my code|Could you review my code|Review my code please|Can you look at my code|Could you look at my code] [|please]
+Сервер упал / Сервер упав / The server [is down|went down|crashed|has crashed]
+Мы это откатили / Ми це відкотили / We rolled [it back|back|that back|this back]
+@ Анна, тимлид / Анна, тимлідка
+> Good morning! What did you do yesterday? / Скажи, что исправил{|а} баг / Скажи, що виправи{в|ла} баг / [|Yesterday] I fixed [a|the] bug [|yesterday]
+> Nice. And what are you doing today? / Скажи, что пишешь тесты / Скажи, що пишеш тести / [|Today] [I'm|I am] [writing|going to write] tests [|today]
+> Any blockers? / Скажи, что блокеров нет / Скажи, що блокерів немає / [No|No blockers|I have no blockers|No I don't have any blockers|I don't have any blockers|No I have no blockers]
+> Good. Wait, users can't log in! / Скажи, что сервер упал / Скажи, що сервер упав / [|Oh no|I think] the server [is down|went down|crashed|has crashed]
+
+== live / Живая речь / Жива мова
+
+# opinion free / Своё мнение / Власна думка / Согласиться, возразить, не поссориться / Погодитися, заперечити, не посваритися
+По-моему, это хорошая идея / На мою думку, це гарна ідея / [I think|In my opinion] [it's|that's|this is|it is] a [good|great] idea
+Я так не думаю / Я так не думаю / I don't think so / think so, а не think it. / think so, а не think it.
+Ты прав{|а} / Ти маєш рацію / [You're|You are] right / По-английски это состояние: you are right. / Англійською це стан: you are right.
+Это зависит от многого / Це залежить від багато чого / [It|That] depends on [many things|a lot of things|a lot]
+Я не соглас{ен|на} с этим / Я не згод{ен|на} із цим / I [don't agree|disagree] with [this|that|it]
+Что ты об этом думаешь? / Що ти про це думаєш? / What do you think [about|of] [it|this|that]? / Спрашивают what, а не how. / Питають what, а не how.
+С одной стороны, это удобно / З одного боку, це зручно / On [the one|one] hand [it's|it is|this is] convenient
+Мне всё равно / Мені байдуже / [I don't care|It doesn't matter to me|I don't mind|It's all the same to me] / I don't care звучит резко. Мягче — I don't mind. / I don't care звучить різко. М'якше — I don't mind.
+Это не имеет смысла / Це не має сенсу / [It|This|That] doesn't make [sense|any sense] / Смысл «делают»: make sense. / Сенс «роблять»: make sense.
+Давай сменим тему / Змінімо тему / Let's [change the subject|change the topic|talk about something else]
+@ Друг в споре / Друг у суперечці
+> I think everyone should work four days a week. / Скажи, что это хорошая идея / Скажи, що це гарна ідея / [|I think|Yes] [it's|that's|this is|it is] a [good|great] idea
+> But my boss says people will get lazy. / Скажи, что не соглас{ен|на} с этим / Скажи, що не згод{ен|на} із цим / I [don't agree|disagree] with [this|that|it|him|her]
+> So you think it works in any job? / Скажи, что это зависит от многого / Скажи, що це залежить від багато чого / [|Well] [it|that] depends on [many things|a lot of things|a lot]
+> You sound like a politician! / Предложи сменить тему / Запропонуй змінити тему / [|Okay] let's [change the subject|change the topic|talk about something else]
+
+# story / Рассказать историю / Розповісти історію / Прошедшее время без запинок / Минулий час без затинок
+Вчера со мной случилось кое-что странное / Учора зі мною сталося дещо дивне / Something [strange|weird] happened to me yesterday / happen to me, а не with me. / happen to me, а не with me.
+Когда я приш{ёл|ла}, никого не было / Коли я прийш{ов|ла}, нікого не було / When I [came|arrived|got there] [nobody|no one] was there
+Я спал{|а}, когда ты позвонил{|а} / Я спа{в|ла}, коли ти подзвони{в|ла} / I was [sleeping|asleep] when you called / Фон — was sleeping, событие — called. / Тло — was sleeping, подія — called.
+Я забыл{|а} закрыть дверь / Я забу{в|ла} зачинити двері / I forgot to [close|lock|shut] the door / forgot to close — не закрыл. forgot closing — не помню, что закрывал. / forgot to close — не зачинено. forgot closing — не пам'ятаю, що зачиняв.
+Раньше я жил{|а} в другом городе / Раніше я жи{в|ла} в іншому місті / I used to live in [another|a different] city / used to — было раньше, теперь иначе. / used to — було раніше, тепер інакше.
+Сначала я не поверил{|а} / Спочатку я не повіри{в|ла} / [At first|First] I didn't believe [it|him|her|that|]
+Вдруг погас свет / Раптом згасло світло / Suddenly the [lights|light|power|electricity] went out
+И чем всё закончилось? / І чим усе закінчилося? / [And|So|] how did it end?
+Это было два года назад / Це було два роки тому / [It|That] was two years ago
+Никогда этого не забуду / Ніколи цього не забуду / [I'll|I will] never forget [it|that|this]
+@ Ник, коллега за кофе / Нік, колега за кавою
+> You look like you didn't sleep at all. / Скажи, что вчера случилось кое-что странное / Скажи, що вчора сталося дещо дивне / something [strange|weird] happened [|to me] yesterday
+> Really? What happened? / Скажи: вдруг погас свет / Скажи: раптом згасло світло / suddenly the [lights|light|power|electricity] went out
+> And then? / Скажи, что кто-то постучал в дверь / Скажи, що хтось постукав у двері / [|And|Then|And then] [someone|somebody] knocked [at|on] the door
+> Who was it? / Скажи: никого не было / Скажи: нікого не було / [Nobody|No one] was there
+
+# ifs / Если бы / Якби / Условия, мечты, сожаления / Умови, мрії, жалі
+Если пойдёт дождь, мы останемся дома / Якщо піде дощ, ми залишимося вдома / If it rains [we'll|we will] stay [|at] home / После if о будущем — настоящее время. / Після if про майбутнє — теперішній час.
+Если бы у меня было время, я бы помог{|ла} / Якби в мене був час, я б допом{іг|огла} / If I had time [I would|I'd] help [|you] / Нереально сейчас: if + прошедшее, потом would. / Нереально зараз: if + минулий час, потім would.
+На твоём месте я бы подождал{|а} / На твоєму місці я б зачека{в|ла} / If I were you [I would|I'd] wait
+Если бы я знал{|а}, я бы приш{ёл|ла} / Якби я зна{в|ла}, я б прийш{ов|ла} / If [I'd|I had] known [I would|I'd] have come / Прошлое уже не изменить: had known, would have come. / Минуле вже не змінити: had known, would have come.
+Хотел{|а} бы я говорить свободно / Хоті{в|ла} б я говорити вільно / I wish I [could speak|spoke] [fluently|English fluently]
+Дай знать, если передумаешь / Дай знати, якщо передумаєш / Let me know if you change your mind
+Что бы ты сделал{|а}? / Що б ти зроби{в|ла}? / What would you do?
+А что если он не придёт? / А що, як він не прийде? / What if he doesn't [come|show up]?
+Надо было взять такси / Треба було взяти таксі / [I|We|You] should have [taken|got|gotten|called] a taxi / should have — упрёк о прошлом. / should have — докір про минуле.
+Если честно, я не помню / Якщо чесно, я не пам'ятаю / [To be honest|Honestly] I don't remember
+@ Подруга перед важным решением / Подруга перед важливим рішенням
+> I got a job offer in Canada. What would you do? / Скажи, что на её месте подождал{|а} бы / Скажи, що на її місці зачека{в|ла} б / If I were you [I would|I'd] wait
+> But they want an answer tomorrow! / Скажи: если бы было время, ты бы помог{|ла} / Скажи: якби був час, ти б допом{іг|огла} / If I had time [I would|I'd] help [|you]
+> It's okay. I think I'm going to say no. / Попроси дать знать, если передумает / Попроси дати знати, якщо передумає / [|Okay] let me know if you change your mind
+> I will. Do you remember our trip there? / Скажи, что, если честно, не помнишь / Скажи, що, якщо чесно, не пам'ятаєш / [to be honest|honestly] I don't remember
+
+# refuse / Вежливо отказать / Чемно відмовити / Нет, спасибо, в другой раз / Ні, дякую, іншим разом
+К сожалению, я не могу / На жаль, я не можу / [Unfortunately|I'm afraid|Sorry] I can't
+Может, в другой раз / Може, іншим разом / Maybe [another|some other|next] time
+Спасибо за предложение, но нет / Дякую за пропозицію, але ні / [Thank you|Thanks] for the offer but [no|no thanks|no thank you]
+Я бы с радостью, но я занят{|а} / Я б залюбки, але я зайнят{ий|а} / [I'd love to|I would love to] but [I'm|I am] busy / Мягкий отказ начинается с I'd love to. / М'яка відмова починається з I'd love to.
+У меня уже есть планы / У мене вже є плани / I already have plans
+Мне это не интересно / Мені це не цікаво / [I'm|I am] not interested [|in it|in this|in that]
+Дайте мне подумать об этом / Дайте мені подумати про це / Let me think about [it|this|that]
+Не обижайся / Не ображайся / [Don't be offended|No offense|Don't take it personally|Don't take offense|No offence]
+Мне правда пора / Мені справді час іти / I [really have to go|really need to go|really should go|really must go]
+Я предпочитаю остаться дома / Я волію залишитися вдома / [I'd rather|I prefer to|I'd prefer to|I would rather] stay [|at] home
+@ Настойчивый знакомый / Наполегливий знайомий
+> Come to my party tonight! / Скажи: с радостью, но ты занят{|а} / Скажи: залюбки, але ти зайнят{ий|а} / [I'd love to|I would love to] but [I'm|I am] busy
+> Come on, just for one hour! / Скажи, что у тебя уже есть планы / Скажи, що в тебе вже є плани / [|Sorry|I'm sorry|I'm sorry but|Sorry but] I already have plans
+> Then let's go fishing on Sunday! / Скажи, что предпочитаешь остаться дома / Скажи, що волієш залишитися вдома / [|Thanks but] [I'd rather|I prefer to|I'd prefer to|I would rather] stay [|at] home
+> You're impossible! / Скажи: может, в другой раз / Скажи: може, іншим разом / [|Sorry] maybe [another|some other|next] time
+
+# idioms / Живые выражения / Живі вислови / То, чего нет в учебнике / Те, чого немає в підручнику
+Проще простого / Простіше простого / [It's|It was|That's|It is] a piece of cake
+Не бери в голову / Не бери в голову / [Never mind|Don't worry about it|Forget about it|Forget it]
+Удачи! / Щасти! / [Good luck|Break a leg|Best of luck|Fingers crossed]
+Лучше поздно, чем никогда / Краще пізно, ніж ніколи / Better late than never
+Я сыт{|а} этим по горло / Я сит{ий|а} цим по горло / [I'm|I am] [fed up with|sick of|tired of|sick and tired of] [this|it|that]
+Это не моё / Це не моє / [It's|This is|That's|It is] not my [thing|cup of tea]
+Ты шутишь? / Ти жартуєш? / Are you [kidding|joking|kidding me|serious]?
+Я на мели / Я на мілині / [I'm|I am] broke
+Держи меня в курсе / Тримай мене в курсі / Keep me [posted|updated|informed|in the loop]
+Время покажет / Час покаже / Time will tell
+@ Лео, сосед по офису / Лео, сусід по офісу
+> I finally passed my driving test! On the seventh try. / Скажи: лучше поздно, чем никогда / Скажи: краще пізно, ніж ніколи / [|Well|Congratulations] better late than never
+> Ha! Was yours difficult? / Скажи, что было проще простого / Скажи, що було простіше простого / [|No] [it's|it was] a piece of cake
+> Now I want to buy a car. Can you lend me some money? / Скажи, что ты на мели / Скажи, що ти на мілині / [|Sorry|Sorry but|I'm sorry] [I'm|I am] broke
+> Okay, I'll ask the bank. / Скажи, чтобы держал тебя в курсе / Скажи, щоб тримав тебе в курсі / [|Good luck|Okay] keep me [posted|updated|informed|in the loop]
+
+# phrasal / Фразовые глаголы / Фразові дієслова / Десять самых ходовых / Десять найуживаніших
+Не сдавайся / Не здавайся / [Don't|Never] give up
+Я бросил{|а} курить / Я кину{в|ла} палити / I [quit|gave up|stopped|have quit|have given up] smoking
+Мне нужно в этом разобраться / Мені треба в цьому розібратися / I [need to|have to] figure [it|this|that] out / figure it out: местоимение внутри. / figure it out: займенник усередині.
+Я с нетерпением жду отпуска / Я з нетерпінням чекаю на відпустку / [I'm|I am] looking forward to [my|the] [vacation|holiday]
+Встречу отменили / Зустріч скасували / The meeting [was called off|has been called off|was cancelled|was canceled|has been cancelled|has been canceled|is cancelled|is canceled]
+Он всегда придумывает отговорки / Він завжди вигадує відмовки / [He's always making up|He always makes up|He is always making up|He always comes up with] excuses
+Я наш{ёл|ла} это случайно / Я знайш{ов|ла} це випадково / I [came across it|found it by accident|found it by chance|stumbled upon it|came across this|came across that]
+Присмотри за моей сумкой / Приглянь за моєю сумкою / [Look after|Keep an eye on|Watch|Can you look after|Could you look after|Can you keep an eye on|Can you watch|Please look after] my bag [|please]
+Моя машина сломалась по дороге / Моя машина зламалася дорогою / My car broke down on the way [|here|there]
+Не забудь надеть куртку / Не забудь одягти куртку / Don't forget to [put on your jacket|put your jacket on|put on a jacket|wear a jacket|wear your jacket]
+@ Оля, подруга в поезде / Оля, подруга в потязі
+> I'll go and get some water. / Попроси присмотреть за своей сумкой, пока она рядом / Попроси приглянути за твоєю сумкою, поки вона поруч / [|Wait|Okay but] [look after|keep an eye on|watch|can you look after|could you look after|can you keep an eye on|can you watch|please look after] my bag [|please|first]
+> Sure. Why didn't you come by car? / Скажи, что она сломалась / Скажи, що вона зламалася / [|Because] [it|my car] broke down
+> Oh no. At least we have a week off! / Скажи, что ждёшь отпуска с нетерпением / Скажи, що чекаєш на відпустку з нетерпінням / [|Yes] [I'm|I am] looking forward to [it|my vacation|the vacation|my holiday|the holiday]
+> Me too! Though my English is still so bad. / Скажи, чтобы не сдавалась / Скажи, щоб не здавалася / [Don't|Never] give up
+`;

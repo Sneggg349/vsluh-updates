@@ -1,0 +1,192 @@
+export default String.raw`
+== trip / Поездки / Подорожі
+
+# road free / Дорога / Дорога / Спросить путь, такси, транспорт / Запитати дорогу, таксі, транспорт
+Извините, как пройти к вокзалу? / Вибачте, як пройти до вокзалу? / [Excuse me|Sorry] [how do I get to|how can I get to|what's the way to] the [train station|station]?
+Это далеко отсюда? / Це далеко звідси? / [Is it|Is that] far from here?
+Можно дойти пешком? / Можна дійти пішки? / [Can I walk there|Can I walk|Can I get there on foot|Is it walkable|Is it within walking distance|Can you walk there]?
+Я заблудил{ся|ась} / Я заблука{в|ла} / [I'm|I am|I got] lost
+Где ближайшее метро? / Де найближче метро? / [Where's|Where is] the [nearest|closest] [subway station|metro station|metro|subway|underground station|tube station]?
+Сколько стоит билет? / Скільки коштує квиток? / [How much is|How much does] [a|the|one] ticket [|cost]? / How much is a ticket? или How much does a ticket cost? / How much is a ticket? або How much does a ticket cost?
+Во сколько отправляется поезд? / О котрій відправляється потяг? / [What time|When] does the train [leave|depart]? / Расписание — простое настоящее время. / Розклад — простий теперішній час.
+Мне нужно в аэропорт / Мені треба в аеропорт / I need to [get|go] to the airport
+Остановите здесь, пожалуйста / Зупиніть тут, будь ласка / [Please stop here|Stop here please|You can stop here|Can you stop here|Could you stop here|Could you stop here please|Can you stop here please]
+Я опоздал{|а} на рейс / Я запізни{вся|лася} на рейс / I missed my flight / miss — не успеть совсем. «I was late for» значит, что рейс, возможно, ещё застали. / miss — не встигнути зовсім. «I was late for» означає, що рейс, можливо, ще застали.
+@ Прохожая на улице / Перехожа на вулиці
+> You look a bit lost. Can I help you? / Спроси, как пройти к вокзалу / Запитай, як пройти до вокзалу / [|Yes|Yes please|Yes thank you] [how do I get to|how can I get to] the [train station|station]?
+> Go straight and turn left at the bank. / Спроси, далеко ли это отсюда / Запитай, чи далеко це звідси / [Is it|Is that] far from here?
+> About twenty minutes. There is also a bus. / Спроси, сколько стоит билет / Запитай, скільки коштує квиток / [How much is|How much does] [a|the|one] [ticket|bus ticket] [|cost]?
+> Two pounds, I think. / Поблагодари за помощь / Подякуй за допомогу / [Thank you|Thanks|Thank you so much|Thank you very much|Thanks a lot] [for your help|for the help|for helping me|for helping|]
+
+# airport / Аэропорт / Аеропорт / Регистрация, багаж, граница / Реєстрація, багаж, кордон
+Где регистрация на рейс? / Де реєстрація на рейс? / [Where's|Where is] the check-in [|desk|counter]?
+Можно мне место у окна? / Можна мені місце біля вікна? / [Can|Could|May] I [have|get] a window seat [|please]? / У прохода — an aisle seat, s не читается. / Біля проходу — an aisle seat, s не читається.
+Это моя ручная кладь / Це моя ручна поклажа / [This|It] is my [hand luggage|carry-on|carry-on bag|hand baggage|cabin bag]
+Мой рейс задерживается / Мій рейс затримується / My flight [is delayed|has been delayed|is late]
+Какой у нас выход на посадку? / Який у нас вихід на посадку? / [What's our gate|What is our gate|Which gate is it|Which gate is ours|What gate is it|What's the gate number|Which gate do we need]?
+Мой багаж не прилетел / Мій багаж не прилетів / My [luggage|baggage|bag|suitcase] [didn't arrive|hasn't arrived|is missing|didn't come]
+Я здесь в отпуске / Я тут у відпустці / [I'm|I am] [here on vacation|here on holiday|on vacation here|on holiday here|on vacation|on holiday]
+Я остаюсь на две недели / Я залишаюся на два тижні / [I'm|I am] staying [|here] for two weeks
+Мне нечего декларировать / Мені нічого декларувати / I have nothing to declare
+Где я могу взять такси? / Де я можу взяти таксі? / Where can I [get|find|catch|take] a taxi?
+@ Сотрудник паспортного контроля / Працівник паспортного контролю
+> Good evening. What is the purpose of your visit? / Скажи, что ты здесь в отпуске / Скажи, що ти тут у відпустці / [|Good evening|Hello] [I'm|I am] [here on vacation|here on holiday|on vacation|on holiday|on vacation here|on holiday here]
+> How long are you staying? / Скажи: две недели / Скажи: два тижні / [|I'm staying|I am staying|I'm staying here] [|for] two weeks
+> Do you have anything to declare? / Скажи, что нечего / Скажи, що нічого / [No|No I have nothing to declare|I have nothing to declare|No nothing|Nothing]
+> Welcome! Enjoy your trip. / Спроси, где можно взять такси / Запитай, де можна взяти таксі / [|Thank you|Thanks] where can I [get|find|catch|take] a taxi?
+
+# hotel / Отель / Готель / Заселиться и решить проблему / Заселитися й розв'язати проблему
+У меня забронирован номер / У мене заброньовано номер / [I have|I've got] a [reservation|booking]
+Во сколько завтрак? / О котрій сніданок? / [What time is|When is|What time's] breakfast? / Без артикля: breakfast. / Без артикля: breakfast.
+Можно заселиться пораньше? / Можна заселитися раніше? / [Can|Could|May] I check in [early|earlier]?
+В номере не работает кондиционер / У номері не працює кондиціонер / The [air conditioning|air conditioner|AC] [in my room|in the room|] [doesn't work|isn't working|is not working|is broken]
+Не могли бы вы принести ещё одно полотенце? / Чи не могли б ви принести ще один рушник? / [Could|Can|Would] you [please|] bring [me|] [another towel|one more towel|an extra towel] [|please]?
+Какой пароль от вайфая? / Який пароль від вайфаю? / [What's|What is] the [wifi|wi-fi] password?
+Здесь слишком шумно / Тут занадто шумно / [It's|It is] too [noisy|loud] [here|in here]
+Можно поменять номер? / Можна змінити номер? / [Can|Could|May] I [change|switch] [rooms|my room|the room]?
+Можно оставить здесь багаж? / Можна залишити тут багаж? / [Can|Could|May] I leave my [luggage|bags|baggage|bag] here? / luggage без -s: оно неисчисляемое. / luggage без -s: воно незлічуване.
+Я хотел{|а} бы выписаться / Я хоті{в|ла} б виписатися / [I'd like|I want] to check out [|please]
+@ Администратор отеля / Адміністратор готелю
+> Good evening, welcome! How can I help you? / Скажи, что у тебя есть бронь / Скажи, що в тебе є бронювання / [|Hi|Hello|Good evening] [I have|I've got] a [reservation|booking]
+> Perfect, room 12. Is there anything else you need? / Спроси пароль от вайфая / Запитай пароль від вайфаю / [|Yes] [what's|what is] the [wifi|wi-fi] password?
+> It's on the card. Breakfast is included, by the way. / Спроси, во сколько завтрак / Запитай, о котрій сніданок / [|Great|Thanks|Thank you] [what time is|when is] breakfast?
+> From seven to ten. Enjoy your stay! / Спроси, можно ли оставить здесь багаж / Запитай, чи можна залишити тут багаж / [Can|Could|May] I leave my [luggage|bags|baggage|bag] here?
+
+# car / Машина / Автомобіль / Аренда, заправка, парковка / Оренда, заправка, паркування
+Я хотел{|а} бы взять машину напрокат / Я хоті{в|ла} б узяти авто напрокат / [I'd like|I want] to rent a car
+На три дня, пожалуйста / На три дні, будь ласка / For three days [|please]
+Страховка включена? / Страховку включено? / Is [insurance|the insurance] included?
+Где здесь можно припарковаться? / Де тут можна припаркуватися? / Where can I park [|here|around here|my car]?
+Парковка здесь бесплатная? / Паркування тут безкоштовне? / Is [parking|the parking] free here? / Место для машины: parking lot (США) или car park (Британия). Слово parking — сам процесс. / Місце для авто: parking lot (США) або car park (Британія). Слово parking — сам процес.
+Полный бак, пожалуйста / Повний бак, будь ласка / [Fill it up|A full tank|Full tank|Fill up the tank] [|please]
+У меня спустило колесо / У мене спустило колесо / [I have|I've got|I got] a flat [tire|tyre]
+Машина не заводится / Авто не заводиться / [The|My] car [won't start|doesn't start|isn't starting]
+Поверни налево на светофоре / Поверни ліворуч на світлофорі / [Turn|Take a|Go] left at the [traffic lights|traffic light|lights|light]
+Ты едешь слишком быстро / Ти їдеш занадто швидко / [You're|You are] [driving|going] too fast
+@ Сотрудник проката / Працівник прокату
+> Hello! How can I help? / Скажи, что хочешь взять машину напрокат / Скажи, що хочеш узяти авто напрокат / [|Hi|Hello] [I'd like|I want] to rent a car [|please]
+> Sure. For how long? / Скажи: на три дня / Скажи: на три дні / [|For] three days [|please]
+> We have this small Toyota. It's forty euros a day. / Спроси, включена ли страховка / Запитай, чи включено страховку / Is [insurance|the insurance] included?
+> Yes, it is. Here are your keys. / Спроси, где можно припарковаться / Запитай, де можна припаркуватися / [|Thank you|Thanks|Great] where can I park [|here|around here|my car|the car]?
+
+# city / По городу / Містом / Музеи, экскурсии, фото / Музеї, екскурсії, фото
+Что здесь стоит посмотреть? / Що тут варто подивитися? / [What should I see here|What is worth seeing here|What's worth seeing here|What should we see here|What is there to see here]?
+Два билета, пожалуйста / Два квитки, будь ласка / [Two tickets|Can I have two tickets|Can I get two tickets|I'd like two tickets] [|please]
+Есть скидка для студентов? / Є знижка для студентів? / [Is there|Do you have] a [student discount|discount for students]?
+До скольких вы работаете? / До котрої ви працюєте? / [What time do you close|When do you close|How late are you open|Until what time are you open|What time are you open until]? / Проще всего спросить, во сколько закрываются. / Найпростіше запитати, о котрій зачиняєтеся.
+Можете нас сфотографировать? / Можете нас сфотографувати? / [Can|Could] you take [a picture|a photo] of us [|please]?
+Здесь можно фотографировать? / Тут можна фотографувати? / [Can I|Can we|May I|Is it okay to|Am I allowed to] take [pictures|photos] here?
+Где туалет? / Де туалет? / [Where's|Where is] the [toilet|bathroom|restroom]?
+Мы здесь уже были / Ми тут уже були / [We've|We have] [already been here|been here before|been here already]
+Это самое красивое место в городе / Це найгарніше місце в місті / [This|It|That] is the most beautiful place in the city
+Тут слишком много людей / Тут забагато людей / There are too many people here / Людей можно посчитать, поэтому many, а не much. / Людей можна порахувати, тому many, а не much.
+@ Кассир музея / Касир музею
+> Good morning! How can I help you? / Попроси два билета / Попроси два квитки / [|Good morning|Hello|Hi] [two tickets|can I have two tickets|can I get two tickets|I'd like two tickets] [|please]
+> That's thirty euros. / Спроси, есть ли скидка для студентов / Запитай, чи є знижка для студентів / [Is there|Do you have] a [student discount|discount for students]?
+> Yes, there is. Can I see your student card? Thank you. / Спроси, во сколько они закрываются / Запитай, о котрій вони зачиняються / [What time do you close|When do you close|How late are you open]?
+> At six. Enjoy the museum! / Спроси, можно ли там фотографировать / Запитай, чи можна там фотографувати / [|Thank you|Thanks] [can I|can we|may I|is it okay to] take [pictures|photos] [here|there|inside|]?
+
+# trouble / Что-то случилось / Щось трапилося / Потеря, кража, срочная помощь / Втрата, крадіжка, термінова допомога
+Я потерял{|а} паспорт / Я загуби{в|ла} паспорт / [I lost|I've lost|I have lost] my passport
+У меня украли телефон / У мене вкрали телефон / [My phone was stolen|Someone stole my phone|My phone has been stolen|Somebody stole my phone]
+Вызовите полицию! / Викличте поліцію! / Call the police [|please] / police — всегда во множественном: the police are here. / police — завжди в множині: the police are here.
+Где ближайшая больница? / Де найближча лікарня? / [Where's|Where is] the [nearest|closest] hospital?
+Мне срочно нужна помощь / Мені терміново потрібна допомога / I need [urgent help|help urgently|help right now|help immediately|help now]
+Я ничего не трогал{|а} / Я нічого не чіпа{в|ла} / I didn't touch anything
+Это был несчастный случай / Це був нещасний випадок / It was an accident
+Никто не пострадал / Ніхто не постраждав / [Nobody|No one] [was|is|got] hurt / Nobody уже отрицание, not не нужен. / Nobody — уже заперечення, not не потрібне.
+Кто-нибудь говорит по-украински? / Хтось розмовляє українською? / Does [anyone|anybody] [|here] speak Ukrainian [|here]?
+Мне нужно связаться с посольством / Мені треба зв'язатися з посольством / I need to contact [the|my] embassy / contact без with: contact the embassy. / contact без with: contact the embassy.
+@ Полицейский / Поліцейський
+> What happened? / Скажи, что у тебя украли телефон / Скажи, що в тебе вкрали телефон / [My phone was stolen|Someone stole my phone|My phone has been stolen|Somebody stole my phone]
+> When did it happen? / Скажи: десять минут назад / Скажи: десять хвилин тому / [|About|It happened|It happened about] ten minutes ago
+> Was anyone hurt? / Скажи: нет, никто не пострадал / Скажи: ні, ніхто не постраждав / [|No] [nobody|no one] [was|is|got] hurt
+> Do you have your documents with you? / Скажи, что потерял{|а} ещё и паспорт / Скажи, що загуби{в|ла} ще й паспорт / [|No] [I lost my passport too|I also lost my passport|I've lost my passport too|I lost my passport as well|I've also lost my passport]
+
+== abroad / Жизнь за границей / Життя за кордоном
+
+# rent free / Снять жильё / Орендувати житло / Просмотр, залог, договор / Перегляд, застава, договір
+Квартира ещё свободна? / Квартира ще вільна? / Is the [apartment|flat] still [available|free]?
+Сколько стоит аренда? / Скільки коштує оренда? / [How much is|What is|What's] the rent [|per month|a month]?
+Коммунальные включены? / Комунальні включено? / Are [utilities|the utilities|bills|the bills] included [|in the rent]?
+Можно посмотреть квартиру завтра? / Можна подивитися квартиру завтра? / [Can|Could|May] I [see|view|look at] the [apartment|flat] tomorrow?
+Какой залог? / Яка застава? / [How much is|What is|What's] the deposit?
+У нас есть кошка / У нас є кішка / [We have|We've got] a cat
+Когда можно въехать? / Коли можна заселитися? / When can [I|we] move in?
+Мы ищем двухкомнатную квартиру / Ми шукаємо двокімнатну квартиру / [We're|We are] looking for a [one-bedroom|two-room|one bedroom] [apartment|flat] / Считают спальни: гостиная и одна спальня — это one-bedroom. / Рахують спальні: вітальня й одна спальня — це one-bedroom.
+Отопление не работает / Опалення не працює / The heating [doesn't work|isn't working|is not working|is broken]
+Я хочу прочитать договор / Я хочу прочитати договір / [I want|I'd like] to read the [contract|agreement|lease]
+@ Хозяйка квартиры / Господиня квартири
+> Hello, are you calling about the apartment? / Скажи: да, она ещё свободна? / Скажи: так, вона ще вільна? / [Yes|Yes I am|Yeah] is [it|the apartment|the flat] still [available|free]?
+> Yes, it is! It's eight hundred a month. / Спроси, включены ли коммунальные / Запитай, чи включено комунальні / Are [utilities|the utilities|bills|the bills] included [|in the rent|in the price]?
+> Only water. Do you have any pets? / Скажи, что у вас есть кошка / Скажи, що у вас є кішка / [|Yes] [we have|we've got|I have] a cat
+> That's fine. I love cats! / Спроси, можно ли посмотреть квартиру завтра / Запитай, чи можна подивитися квартиру завтра / [|Great] [can|could|may] [I|we] [see|view|look at] [the apartment|the flat|it] tomorrow?
+
+# papers / Банк и документы / Банк і документи / Счёт, анкеты, запись на приём / Рахунок, анкети, запис на прийом
+Я хочу открыть счёт / Я хочу відкрити рахунок / [I want|I'd like] to open [an account|a bank account]
+Какие документы нужны? / Які документи потрібні? / [What|Which] documents do [I|you] need? / documents с ударением на первый слог. / documents з наголосом на перший склад.
+Где мне подписать? / Де мені підписати? / Where [do I|should I|can I] sign?
+Я записан{|а} на десять / Я записан{ий|а} на десяту / [I have|I've got] an appointment at ten [|o'clock] / appointment — запись к врачу или в учреждение, meeting — встреча. / appointment — запис до лікаря чи в установу, meeting — зустріч.
+Помогите мне заполнить анкету / Допоможіть мені заповнити анкету / [Can you help|Could you help|Help|Please help] me [|to] fill [in|out] [the|this] [form|application] [|please]
+Моя карта не работает / Моя картка не працює / My card [doesn't work|isn't working|is not working]
+Я хочу перевести деньги / Я хочу переказати гроші / [I want|I'd like|I need] to [transfer|send] [|some] money
+Сколько времени это займёт? / Скільки часу це займе? / How long [will it take|does it take]?
+Вот мои документы / Ось мої документи / [Here are|These are] my documents
+Мне нужен переводчик / Мені потрібен перекладач / I need [an interpreter|a translator] / interpreter переводит устно, translator — письменно. / interpreter перекладає усно, translator — письмово.
+@ Сотрудница банка / Працівниця банку
+> Good morning. Do you have an appointment? / Скажи: да, на десять / Скажи: так, на десяту / [Yes|Yes I do|Yes I have an appointment] at ten [|o'clock]
+> Great. What can I do for you today? / Скажи, что хочешь открыть счёт / Скажи, що хочеш відкрити рахунок / [I want|I'd like] to open [an account|a bank account]
+> Can I see your passport and proof of address? / Скажи: вот мои документы / Скажи: ось мої документи / [|Yes|Sure|Of course] [here are|these are] my documents
+> Thank you. Everything looks good. / Спроси, сколько времени это займёт / Запитай, скільки часу це займе / [|Great] how long [will it take|does it take]?
+
+# school / Школа и дети / Школа й діти / Поговорить с учителем и родителями / Поговорити з учителем і батьками
+Моему сыну семь лет / Моєму синові сім років / My son is seven [|years old]
+Она ходит во второй класс / Вона ходить у другий клас / [She's|She is] in [second grade|the second grade|year two|grade two]
+Как у него дела в школе? / Як у нього справи в школі? / How is he doing [at|in] school?
+Моя дочь сегодня болеет / Моя донька сьогодні хворіє / My daughter is [sick|ill] today
+Во сколько заканчиваются уроки? / О котрій закінчуються уроки? / [What time|When] [does school finish|does school end|do classes finish|do classes end|do lessons finish|do the lessons end|do lessons end|is school over]?
+Он ещё плохо говорит по-английски / Він ще погано говорить англійською / [He doesn't speak English well yet|He doesn't speak much English yet|He still doesn't speak English well|His English isn't very good yet]
+Нам задали домашнее задание? / Нам задали домашнє завдання? / [Do we have|Is there|Did we get] [any homework|homework]? / homework без -s и без a. / homework без -s і без a.
+Я заберу её в три / Я заберу її о третій / [I'll|I will] pick her up at three [|o'clock] / Местоимение внутри: pick her up. / Займенник усередині: pick her up.
+Дети хорошо ладят / Діти добре ладнають / The [kids|children] get along [|well|really well|very well]
+Где можно купить форму? / Де можна купити форму? / Where can [I|we] buy [the|a] [|school] uniform?
+@ Учительница / Учителька
+> Hello! You must be Mark's parent. / Спроси, как у него дела в школе / Запитай, як у нього справи в школі / [|Yes|Hello|Hi|Yes hello] how is he doing [at|in] school?
+> Very well! He has already made two friends. / Скажи, что он ещё плохо говорит по-английски / Скажи, що він ще погано говорить англійською / [|But] [he doesn't speak English well yet|he doesn't speak much English yet|he still doesn't speak English well|his English isn't very good yet]
+> Don't worry, children learn fast. / Спроси, во сколько заканчиваются уроки / Запитай, о котрій закінчуються уроки / [What time|When] [does school finish|does school end|do classes finish|do classes end|do lessons finish|do lessons end|is school over]?
+> At a quarter to three. / Скажи, что заберёшь его в три / Скажи, що забереш його о третій / [|Okay|Great] [I'll|I will] pick him up at three [|o'clock]
+
+# neighbour / Соседи / Сусіди / Познакомиться, попросить, извиниться / Познайомитися, попросити, вибачитися
+Мы только что переехали / Ми щойно переїхали / [We've|We have|We] just moved [in|here|]
+Я живу этажом выше / Я живу поверхом вище / I live [upstairs|one floor up|on the floor above|one floor above]
+Не могли бы вы сделать музыку потише? / Чи не могли б ви зробити музику тихіше? / [Could|Can] you [|please] [turn the music down|turn down the music] [|please]?
+Извините за шум / Вибачте за шум / [Sorry|I'm sorry|We're sorry] [about|for] the noise
+Можно одолжить у вас дрель? / Можна позичити у вас дриль? / [Can|Could|May] I borrow [your|a] drill? / borrow — взять, lend — дать взаймы. / borrow — узяти, lend — дати в позику.
+Вы не видели нашу кошку? / Ви не бачили нашу кішку? / [Have you seen|Did you see] our cat?
+Лифт опять не работает / Ліфт знову не працює / The [elevator|lift] [doesn't work again|isn't working again|is broken again|is out of order again|is not working again]
+В какой день вывозят мусор? / Якого дня вивозять сміття? / [What day|Which day|When] [is trash day|is rubbish day|do they collect the trash|do they collect the rubbish|is garbage day|do they collect the garbage]?
+Заходите на чай / Заходьте на чай / Come [over|in|by] for [tea|a cup of tea|some tea]
+Если что, обращайтесь / Якщо що, звертайтеся / Let me know if you need [anything|help|any help|something]
+@ Сосед с первого этажа / Сусід із першого поверху
+> Hi! I haven't seen you here before. / Скажи, что вы только что переехали / Скажи, що ви щойно переїхали / [|Hi|Hello] [we've|we have|we] just moved [in|here|]
+> Welcome! I'm Paul. Is everything okay with the flat? / Скажи, что лифт не работает / Скажи, що ліфт не працює / [|Yes but] the [elevator|lift] [doesn't work|isn't working|is broken|is out of order|is not working]
+> It happens a lot, sorry. Do you need any tools? / Попроси одолжить дрель / Попроси позичити дриль / [|Yes] [can|could|may] I borrow [your|a] drill [|please]?
+> Of course, I'll bring it in the evening. / Поблагодари и пригласи на чай / Подякуй і запроси на чай / [Thank you|Thanks] come [over|in|by] for [tea|a cup of tea|some tea]
+
+# salon / Стрижка и сервис / Стрижка й сервіс / Парикмахер, ремонт, доставка / Перукар, ремонт, доставка
+Я хотел{|а} бы подстричься / Я хоті{в|ла} б підстригтися / [I'd like|I want|I need] [a haircut|to get a haircut|to have a haircut|to get my hair cut]
+Не слишком коротко, пожалуйста / Не надто коротко, будь ласка / Not too short [|please]
+Только кончики / Лише кінчики / [Just|Only] [the ends|a trim|the tips]
+Есть свободное время завтра? / Є вільний час завтра? / [Do you have|Have you got] [any free time|anything available|any openings|any appointments|any availability|anything] tomorrow?
+Можно записаться на пятницу? / Можна записатися на п'ятницю? / [Can|Could|May] I [make an appointment|book an appointment|get an appointment] [for|on] Friday?
+Вы можете это починить? / Ви можете це полагодити? / [Can|Could] you [fix|repair] [it|this|that]?
+Когда будет готово? / Коли буде готово? / When will [it|this] be ready? / После will — be, а не is. / Після will — be, а не is.
+Мой заказ не пришёл / Моє замовлення не прийшло / My [order|package|parcel] [hasn't arrived|didn't arrive|hasn't come|didn't come]
+Я хочу отменить заказ / Я хочу скасувати замовлення / [I want|I'd like] to cancel [my|the|this] order
+Мне очень нравится, спасибо! / Мені дуже подобається, дякую! / I [love|really like] it [|so much|very much] [thank you|thanks]
+@ Парикмахер / Перукарка
+> Hi! What are we doing today? / Скажи, что хочешь подстричься / Скажи, що хочеш підстригтися / [|Hi|Hello] [I'd like|I want|I need] [a haircut|to get a haircut|to have a haircut|to get my hair cut]
+> How short would you like it? / Скажи: не слишком коротко / Скажи: не надто коротко / Not too short [|please]
+> No problem. How do you like it? / Скажи, что тебе очень нравится / Скажи, що тобі дуже подобається / [|Wow] I [love|really like] it [|so much|very much] [|thank you|thanks]
+> I'm glad! See you next month? / Спроси, можно ли записаться на пятницу / Запитай, чи можна записатися на п'ятницю / [|Yes] [can|could|may] I [make an appointment|book an appointment|get an appointment] [for|on] Friday?
+`;

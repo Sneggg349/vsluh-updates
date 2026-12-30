@@ -1,0 +1,2 @@
+// Файл пишет store/art.mjs: какие картинки лежат в public/art
+export const ART = ["helper-almost","helper-done","helper-hello","helper-listen","helper-show","helper-sleep","helper-yes","s-abroad","s-base","s-calm","s-craft","s-family","s-fun","s-job","s-kids","s-life","s-live","s-love","s-play","s-pupil","s-speaking","s-start","s-study","s-tale","s-trip","s-world"];

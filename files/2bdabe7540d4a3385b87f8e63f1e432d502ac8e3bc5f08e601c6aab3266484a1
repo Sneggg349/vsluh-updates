@@ -1,0 +1,573 @@
+export default String.raw`
+== kids / Малышам / Малюкам
+
+# w-toys free / Игрушки / Іграшки
+toy / игрушка / іграшка / my favorite toy
+doll / кукла / лялька / a pretty doll
+teddy bear / плюшевый мишка / плюшевий ведмедик / hug the teddy bear
+robot / робот / робот / a toy robot
+kite / воздушный змей / повітряний змій / fly a kite
+balloon / воздушный шарик / повітряна кулька / a red balloon
+swing / качели / гойдалка / play on the swing
+slide / горка / гірка / go down the slide
+sandbox / песочница / пісочниця / play in the sandbox
+bubble / пузырь / бульбашка / blow a bubble
+blocks / кубики / кубики / a tower of blocks
+rope / скакалка, верёвка / скакалка, мотузка / jump over the rope
+crayon / цветной мелок / кольорова крейда / a green crayon
+sticker / наклейка / наліпка / a funny sticker
+fairy / фея / фея / a little fairy
+princess / принцесса / принцеса / the princess and the dragon
+king / король / король / the old king
+clown / клоун / клоун / a funny clown
+circus / цирк / цирк / go to the circus
+playground / детская площадка / дитячий майданчик / meet at the playground
+
+# w-kidacts / Что умею / Що вмію
+crawl / ползать / повзати / the baby can crawl
+climb / лазить, взбираться / лазити, видиратися / climb a tree
+throw / бросать / кидати / throw the ball
+catch / ловить / ловити / catch the ball
+kick / пинать / копати ногою / kick the ball
+clap / хлопать / плескати / clap your hands
+whisper / шептать / шепотіти / whisper in my ear
+shout / кричать / кричати / don't shout
+laugh / смеяться / сміятися / laugh out loud
+cry / плакать / плакати / please don't cry
+hug / обнимать / обіймати / hug your mom
+kiss / целовать / цілувати / kiss the baby
+wave / махать рукой / махати рукою / wave goodbye
+point / показывать пальцем / показувати пальцем / point at the picture
+push / толкать / штовхати / push the door
+pull / тянуть / тягнути / pull the rope
+draw / рисовать / малювати / draw a cat
+color in / раскрашивать / розмальовувати / color in the picture
+fold / складывать, сгибать / складати, згинати / fold the paper
+whistle / свистеть / свистіти / whistle a song
+
+== core
+
+# w-adv / Как и насколько / Як і наскільки
+very / очень / дуже / very good
+too / слишком / надто / too expensive
+quite / довольно / досить / quite easy
+just / только что, просто / щойно, просто / just a minute
+even / даже / навіть / even my dad laughed
+maybe not / может, и нет / може, й ні / well, maybe not
+together / вместе / разом / live together
+alone / один, в одиночку / сам, наодинці / travel alone
+quickly / быстро / швидко / answer quickly
+slowly / медленно / повільно / speak slowly
+carefully / осторожно / обережно / drive carefully
+exactly / точно, именно / точно, саме / exactly at six
+nearly / едва не, почти что / мало не, майже що / nearly a year
+rarely / редко / рідко / I rarely cook
+forever / навсегда / назавжди / friends forever
+somewhere / где-то / десь / somewhere near here
+anywhere / где угодно / будь-де / sit anywhere
+everywhere / везде / скрізь / snow everywhere
+nowhere / нигде / ніде / nowhere to go
+twice / дважды / двічі / twice a week
+
+# w-verb5 / Глаголы движения и рук / Дієслова руху й рук
+hold / держать / тримати / hold my bag
+carry / нести / нести / carry the box
+drop / уронить / впустити / drop a glass
+touch / трогать / торкатися / don't touch it
+knock / стучать / стукати / knock on the door
+shake / трясти / трясти / shake the bottle
+tie up / завязать / зав'язати / tie up your hair
+fall / падать / падати / fall off the chair
+fly / летать / літати / fly to Paris
+swim / плавать / плавати / swim in the sea
+hurry / торопиться / поспішати / hurry up
+wash / мыть / мити / wash the car
+hang / вешать / вішати / hang your coat here
+cover / накрыть / накрити / cover the pot
+stick / приклеить / приклеїти / stick a stamp
+press / нажать / натиснути / press the button
+squeeze / сжать, выжать / стиснути, вичавити / squeeze a lemon
+wrap / завернуть / загорнути / wrap the gift
+spill / пролить / розлити / spill the milk
+tear / порвать / порвати / tear the paper
+
+== home
+
+# w-garden / Сад и огород / Сад і город
+seed / семя / насінина / plant a seed
+soil / почва / ґрунт / wet soil
+root / корень / корінь / a deep root
+branch / ветка / гілка / a broken branch
+bush / куст / кущ / a rose bush
+rose / роза / троянда / a white rose
+sunflower / подсолнух / соняшник / a tall sunflower
+tulip / тюльпан / тюльпан / a yellow tulip
+weed / сорняк / бур'ян / pull a weed
+shovel / лопата / лопата / dig with a shovel
+rake / грабли / граблі / an old rake
+hose / шланг / шланг / a garden hose
+fence / забор / паркан / paint the fence
+greenhouse / теплица / теплиця / grow tomatoes in a greenhouse
+harvest / урожай / урожай / a good harvest
+dig / копать / копати / dig a hole
+grow / расти, выращивать / рости, вирощувати / grow potatoes
+bloom / цвести / цвісти / roses bloom in June
+watering can / лейка / лійка / a green watering can
+bench / скамейка / лавка / sit on the bench
+
+# w-baby / Малыш в доме / Малюк у домі
+diaper / подгузник / підгузок / change the diaper
+stroller / коляска / візочок / push the stroller
+crib / детская кроватка / дитяче ліжечко / sleep in the crib
+pacifier / соска / пустушка / where is the pacifier
+baby bottle / бутылочка / пляшечка / a warm baby bottle
+bib / слюнявчик / слинявчик / a clean bib
+high chair / детский стульчик / дитячий стільчик / sit in the high chair
+car seat / автокресло / автокрісло / a new car seat
+babysitter / няня / няня / call the babysitter
+kindergarten / детский сад / дитячий садок / go to kindergarten
+fairy tale / сказка / казка / read a fairy tale
+lullaby / колыбельная / колискова / sing a lullaby
+feed / кормить / годувати / feed the baby
+bathe / купать / купати / bathe the baby
+get dressed / одеться / вдягнутися / get dressed for school
+newborn / новорождённый / новонароджений / a newborn baby
+teething / прорезывание зубов / прорізування зубів / the baby is teething
+birthday cake / именинный торт / іменинний торт / a big birthday cake
+spoiled / избалованный / розпещений / a spoiled child
+well-behaved / послушный / слухняний / a well-behaved boy
+
+== food
+
+# w-grocery / Приправы и гарниры / Приправи й гарніри
+broccoli / брокколи / броколі / steamed broccoli
+cauliflower / цветная капуста / цвітна капуста / fried cauliflower
+spinach / шпинат / шпинат / fresh spinach
+zucchini / кабачок / кабачок / grilled zucchini
+radish / редис / редиска / a red radish
+celery / сельдерей / селера / a stick of celery
+ginger / имбирь / імбир / ginger tea
+dill / укроп / кріп / potatoes with dill
+parsley / петрушка / петрушка / fresh parsley
+basil / базилик / базилік / tomatoes and basil
+buckwheat / гречка / гречка / buckwheat with milk
+oatmeal / овсянка / вівсянка / oatmeal for breakfast
+lentils / чечевица / сочевиця / a bowl of lentils
+walnut / грецкий орех / волоський горіх / a walnut cake
+almond / миндаль / мигдаль / almond milk
+peanut / арахис / арахіс / peanut butter
+mustard / горчица / гірчиця / hot mustard
+vinegar / уксус / оцет / a spoon of vinegar
+mayonnaise / майонез / майонез / no mayonnaise
+cinnamon / корица / кориця / apple and cinnamon
+
+# w-taste / Вкус и посуда / Смак і посуд
+salty / солёный / солоний / too salty
+juicy / сочный / соковитий / a juicy steak
+crispy / хрустящий / хрусткий / crispy bread
+creamy / сливочный / вершковий / creamy sauce
+tender / нежный / ніжний / tender meat
+rotten / гнилой / гнилий / a rotten apple
+burnt / подгоревший / підгорілий / burnt toast
+homemade / домашний / домашній / homemade bread
+leftovers / остатки еды / залишки їжі / eat the leftovers
+portion / порция / порція / a small portion
+tray / поднос / таця / put it on the tray
+jar / банка / банка / a jar of honey
+can / жестяная банка / бляшанка / a can of cola
+straw / соломинка / соломинка / without a straw
+grater / тёрка / тертка / a cheese grater
+cutting board / разделочная доска / обробна дошка / a wooden cutting board
+corkscrew / штопор / штопор / where is the corkscrew
+blender / блендер / блендер / a powerful blender
+toaster / тостер / тостер / a new toaster
+apron / фартук / фартух / put on an apron
+
+== city
+
+# w-carparts / Машина / Автомобіль
+wheel / колесо, руль / колесо, кермо / hold the wheel
+tire / шина / шина / a flat tire
+engine / двигатель / двигун / start the engine
+brake / тормоз / гальмо / press the brake
+gas / бензин / бензин / out of gas
+gas station / заправка / заправка / stop at the gas station
+trunk / багажник / багажник / open the trunk
+hood / капот / капот / under the hood
+rearview mirror / зеркало заднего вида / дзеркало заднього виду / look in the rearview mirror
+windshield / лобовое стекло / лобове скло / a dirty windshield
+headlight / фара / фара / a broken headlight
+horn / гудок / гудок / a loud horn
+gear / передача / передача / change gear
+license / права / посвідчення водія / show your license
+parking lot / парковка / парковка / a full parking lot
+fine for speeding / штраф за скорость / штраф за швидкість / get a fine for speeding
+tow truck / эвакуатор / евакуатор / call a tow truck
+highway / шоссе / шосе / drive on the highway
+lane / полоса / смуга / change lanes
+car wash / автомойка / автомийка / a cheap car wash
+
+== travel
+
+# w-countries / Страны и люди / Країни й люди
+Ukraine / Украина / Україна / I'm from Ukraine
+Poland / Польша / Польща / live in Poland
+Germany / Германия / Німеччина / work in Germany
+France / Франция / Франція / a trip to France
+Spain / Испания / Іспанія / the south of Spain
+Italy / Италия / Італія / food from Italy
+England / Англия / Англія / rain in England
+America / Америка / Америка / fly to America
+Canada / Канада / Канада / winter in Canada
+China / Китай / Китай / made in China
+Japan / Япония / Японія / trains in Japan
+Turkey / Турция / Туреччина / hotels in Turkey
+European / европейский / європейський / a European city
+Ukrainian / украинский / український / Ukrainian music
+German / немецкий / німецький / a German car
+French / французский / французький / French cheese
+Spanish / испанский / іспанський / speak Spanish
+Italian / итальянский / італійський / an Italian restaurant
+foreigner / иностранец / іноземець / help a foreigner
+nationality / национальность / національність / what is your nationality
+
+# w-camp / Поход / Похід
+hammock / гамак / гамак / sleep in a hammock
+water bottle / фляга / фляга / fill the water bottle
+campfire / костёр / багаття / sit by the campfire
+torch / факел, фонарь / смолоскип, ліхтар / light the torch
+compass / компас / компас / a map and a compass
+trail / тропа / стежка / follow the trail
+peak / вершина / вершина / climb the peak
+cave / пещера / печера / a dark cave
+waterfall / водопад / водоспад / a high waterfall
+valley / долина / долина / a green valley
+desert / пустыня / пустеля / a hot desert
+cliff / скала, обрыв / скеля, урвище / stand on the cliff
+matches / спички / сірники / a box of matches
+axe / топор / сокира / a sharp axe
+thermos / термос / термос / tea in a thermos
+raincoat / дождевик / дощовик / take a raincoat
+tick / клещ / кліщ / a tick bite
+mud / грязь / багно / boots in the mud
+adventure / приключение / пригода / a real adventure
+wild / дикий / дикий / a wild place
+
+# w-sea / Море и пляж / Море й пляж
+coral / коралл / корал / a coral island
+shore / берег / берег / walk along the shore
+tide / прилив, отлив / приплив, відплив / wait for the tide
+shell / ракушка / мушля / a beautiful shell
+jellyfish / медуза / медуза / a big jellyfish
+starfish / морская звезда / морська зірка / a red starfish
+seal / тюлень / тюлень / a baby seal
+crab / краб / краб / catch a crab
+octopus / осьминог / восьминіг / an octopus in the sea
+seagull / чайка / чайка / a hungry seagull
+swimsuit / купальник / купальник / a new swimsuit
+beach towel / пляжное полотенце / пляжний рушник / a dry beach towel
+sunscreen / солнцезащитный крем / сонцезахисний крем / put on sunscreen
+sunglasses / солнечные очки / сонцезахисні окуляри / wear sunglasses
+sunburn / солнечный ожог / сонячний опік / a bad sunburn
+lifeguard / спасатель / рятувальник / call the lifeguard
+dive / нырять / пірнати / dive into the water
+sail / плыть под парусом / плисти під вітрилом / sail to the island
+drown / тонуть / тонути / he can't drown here
+harbor / гавань / гавань / boats in the harbor
+
+== work
+
+# w-contract / Договор и оплата / Договір і оплата
+paycheck / зарплатный чек / зарплатний чек / get the first paycheck
+paperwork / бумажная работа / паперова робота / too much paperwork
+workload / нагрузка / навантаження / a heavy workload
+condition / условие / умова / the main condition
+expenses / расходы / витрати / travel expenses
+benefits / льготы, соцпакет / пільги, соцпакет / a job with good benefits
+pension / пенсия / пенсія / live on a pension
+wage / оплата труда / оплата праці / the minimum wage
+hourly / почасовой / погодинний / hourly pay
+payday / день зарплаты / день зарплати / wait for payday
+probation / испытательный срок / випробувальний термін / three months of probation
+notice / уведомление об уходе / повідомлення про звільнення / give two weeks notice
+reference / рекомендация / рекомендація / a good reference
+requirement / требование / вимога / the main requirement
+vacancy / вакансия / вакансія / an open vacancy
+training / обучение / навчання / free training
+certificate / сертификат / сертифікат / show the certificate
+freelancer / фрилансер / фрилансер / hire a freelancer
+self-employed / самозанятый / самозайнятий / I am self-employed
+unemployed / безработный / безробітний / he is unemployed
+
+# w-jobs2 / Ещё профессии / Ще професії
+chef / шеф-повар / шеф-кухар / the chef of the restaurant
+courier / курьер / кур'єр / wait for the courier
+barber / мужской парикмахер / чоловічий перукар / go to the barber
+baker / пекарь / пекар / the local baker
+butcher / мясник / м'ясник / buy meat from the butcher
+tailor / портной / кравець / a good tailor
+carpenter / плотник / тесля / hire a carpenter
+welder / сварщик / зварювальник / work as a welder
+painter / маляр, художник / маляр, художник / a house painter
+security guard / охранник / охоронець / ask the security guard
+cashier / кассир / касир / pay the cashier
+receptionist / администратор / адміністратор / a friendly receptionist
+flight attendant / бортпроводник / бортпровідник / call the flight attendant
+pilot / пилот / пілот / the pilot of the plane
+sailor / моряк / моряк / a brave sailor
+miner / шахтёр / шахтар / a tired miner
+judge / судья / суддя / the judge said no
+translator / переводчик / перекладач / work as a translator
+photographer / фотограф / фотограф / a wedding photographer
+programmer / программист / програміст / a young programmer
+
+== health
+
+# w-organs / Внутри нас / Усередині нас
+brain / мозг / мозок / use your brain
+bone / кость / кістка / a broken bone
+lungs / лёгкие / легені / healthy lungs
+liver / печень / печінка / good for the liver
+kidney / почка / нирка / a kidney stone
+throat / горло / горло / my throat hurts
+chest / грудь / груди / pain in the chest
+spine / позвоночник / хребет / a straight spine
+elbow / локоть / лікоть / hurt my elbow
+wrist / запястье / зап'ястя / a watch on the wrist
+ankle / лодыжка / щиколотка / twist your ankle
+toe / палец на ноге / палець на нозі / my big toe
+heel / пятка / п'ята / my heel hurts
+hip / бедро / стегно / a hip operation
+chin / подбородок / підборіддя / a beard on the chin
+cheek / щека / щока / kiss on the cheek
+forehead / лоб / чоло / touch his forehead
+eyebrow / бровь / брова / raise an eyebrow
+lip / губа / губа / a dry lip
+tongue / язык во рту / язик у роті / bite your tongue
+
+# w-care / Уход и помощь / Догляд і допомога
+paramedic / фельдшер скорой / фельдшер швидкої / a paramedic saved him
+first aid / первая помощь / перша допомога / first aid kit
+recovery / выздоровление / одужання / a quick recovery
+infection / инфекция / інфекція / an ear infection
+virus / вирус / вірус / a dangerous virus
+allergic / страдающий аллергией / який має алергію / allergic to cats
+diabetes / диабет / діабет / live with diabetes
+wheelchair / инвалидная коляска / інвалідний візок / push the wheelchair
+crutches / костыли / милиці / walk on crutches
+hearing aid / слуховой аппарат / слуховий апарат / a small hearing aid
+thermometer / термометр / термометр / where is the thermometer
+mask / маска / маска / wear a mask
+faint / упасть в обморок / знепритомніти / faint from the heat
+sneeze / чихать / чхати / sneeze from the dust
+itch / чесаться / свербіти / my eyes itch
+bleed / кровоточить / кровоточити / my finger bleeds
+vomit / рвота, рвать / блювота, блювати / want to vomit
+heal / заживать / гоїтися / the wound will heal
+massage / массаж / масаж / a back massage
+therapist / психотерапевт / психотерапевт / talk to a therapist
+
+== fun
+
+# w-party2 / Праздник / Свято
+celebrate / праздновать / святкувати / celebrate the New Year
+Christmas / Рождество / Різдво / Merry Christmas
+Easter / Пасха / Великдень / Easter eggs
+New Year / Новый год / Новий рік / Happy New Year
+Halloween / Хэллоуин / Геловін / a Halloween party
+fireworks / фейерверк / феєрверк / watch the fireworks
+decoration / украшение / прикраса / a Christmas decoration
+costume / маскарадный костюм / карнавальний костюм / a funny costume
+invitation / приглашение / запрошення / send an invitation
+toast / тост / тост / make a toast
+candlelight / свет свечи / світло свічки / dinner by candlelight
+anniversary / годовщина / річниця / our wedding anniversary
+surprise / сюрприз / сюрприз / a nice surprise
+tradition / традиция / традиція / a family tradition
+bride / невеста / наречена / the happy bride
+groom / жених / наречений / the nervous groom
+dance floor / танцпол / танцмайданчик / a full dance floor
+congratulate / поздравлять / вітати / congratulate a friend
+wish / желать, желание / бажати, бажання / make a wish
+hangover / похмелье / похмілля / a terrible hangover
+
+== society / Мир и общество / Світ і суспільство
+
+# w-law free / Закон и право / Закон і право
+rule / правило / правило / break the rule
+right to vote / право голоса / право голосу / have the right to vote
+crime / преступление / злочин / a serious crime
+robbery / ограбление / пограбування / a bank robbery
+criminal / преступник / злочинець / catch the criminal
+arrest / арестовать / заарештувати / arrest the criminal
+prison / тюрьма / в'язниця / go to prison
+court / суд / суд / go to court
+witness / свидетель / свідок / the only witness
+evidence / доказательство / доказ / find evidence
+guilty / виновный / винний / not guilty
+innocent / невиновный / невинний / he is innocent
+victim / жертва / жертва / help the victim
+citizen / гражданин / громадянин / a citizen of Canada
+citizenship / гражданство / громадянство / get citizenship
+refugee / беженец / біженець / help a refugee
+election / выборы / вибори / win the election
+president / президент / президент / a new president
+mayor / мэр / мер / the city mayor
+equality / равенство / рівність / fight for equality
+
+# w-newsmore / Новости / Новини
+headline / заголовок / заголовок / read the headline
+article / статья / стаття / a long article
+reporter / репортёр / репортер / a TV reporter
+interview / интервью / інтерв'ю / give an interview
+event / событие / подія / an important event
+crisis / кризис / криза / an economic crisis
+economy / экономика / економіка / a strong economy
+inflation / инфляция / інфляція / high inflation
+protest / протест / протест / a peaceful protest
+army / армия / армія / join the army
+border control / пограничный контроль / прикордонний контроль / pass border control
+agreement on trade / соглашение о торговле / угода про торгівлю / sign an agreement on trade
+population / население / населення / the population of the city
+poverty / бедность / бідність / fight poverty
+charity / благотворительность / благодійність / give money to charity
+donation / пожертвование / пожертва / a small donation
+fake news / фейковые новости / фейкові новини / believe fake news
+opinion poll / опрос / опитування / the latest opinion poll
+public / общественный / громадський / a public place
+private / частный / приватний / a private school
+
+# w-eco / Экология / Екологія
+recycle / перерабатывать / переробляти / recycle paper
+plastic / пластик / пластик / less plastic
+waste / отходы, тратить зря / відходи, марнувати / don't waste water
+global warming / глобальное потепление / глобальне потепління / stop global warming
+solar panel / солнечная панель / сонячна панель / a solar panel on the roof
+volcano / вулкан / вулкан / an active volcano
+hurricane / ураган / ураган / a terrible hurricane
+drought / засуха / посуха / a long drought
+wildfire / лесной пожар / лісова пожежа / stop the wildfire
+rainforest / тропический лес / тропічний ліс / save the rainforest
+species / вид животных / вид тварин / a rare species
+extinct / вымерший / вимерлий / dinosaurs are extinct
+protect / оберегать / оберігати / protect nature
+destroy / уничтожать / знищувати / destroy the forest
+oxygen / кислород / кисень / trees give oxygen
+fuel / топливо / пальне / save fuel
+oil spill / разлив нефти / розлив нафти / a huge oil spill
+renewable / возобновляемый / відновлюваний / renewable energy
+sort garbage / сортировать мусор / сортувати сміття / we sort garbage
+nature reserve / заповедник / заповідник / visit a nature reserve
+
+# w-tech / Технологии / Технології
+smartphone / смартфон / смартфон / a new smartphone
+cable / кабель / кабель / a long cable
+tablet / планшет / планшет / draw on a tablet
+headphones / наушники / навушники / wear headphones
+speaker / колонка / колонка / a loud speaker
+camera / камера / камера / turn on the camera
+drone / дрон / дрон / fly a drone
+satellite / спутник / супутник / launch a satellite
+rocket / ракета / ракета / a rocket to the moon
+data / данные / дані / save the data
+cloud storage / облачное хранилище / хмарне сховище / free cloud storage
+hacker / хакер / хакер / a famous hacker
+spam / спам / спам / delete spam
+account name / имя учётной записи / ім'я облікового запису / forget the account name
+settings / настройки / налаштування / open the settings
+wireless / беспроводной / бездротовий / a wireless mouse
+touchscreen / сенсорный экран / сенсорний екран / a broken touchscreen
+chatbot / чат-бот / чат-бот / talk to a chatbot
+virtual reality / виртуальная реальность / віртуальна реальність / a virtual reality game
+self-driving / беспилотный / безпілотний / a self-driving car
+
+== level
+
+# w-phr3 / Фразовые глаголы: люди / Фразові дієслова: люди
+break up / расстаться / розійтися / break up with someone
+make up / помириться / помиритися / kiss and make up
+fall in love / влюбиться / закохатися / fall in love again
+ask out / пригласить на свидание / запросити на побачення / ask her out
+calm down / успокоиться / заспокоїтися / please calm down
+cheer up / взбодриться / підбадьоритися / cheer up, my friend
+let down / подвести / підвести / don't let me down
+look forward to / ждать с нетерпением / чекати з нетерпінням / look forward to summer
+rely on / полагаться на / покладатися на / rely on your friends
+stand up for / заступиться за / заступитися за / stand up for your brother
+put up with / мириться с, терпеть / миритися з, терпіти / put up with the noise
+take care of / заботиться о / піклуватися про / take care of the kids
+bring up / воспитывать / виховувати / bring up a child
+run into / случайно встретить / випадково зустріти / run into an old friend
+drop by / заглянуть, зайти / зазирнути, зайти / drop by for tea
+speak up / говорить громче / говорити голосніше / speak up, please
+shut up / замолчать / замовкнути / tell him to shut up
+settle down / остепениться, осесть / осісти, оселитися / settle down in a small town
+turn down / отказать, убавить / відмовити, зменшити / turn down the offer
+end up / в итоге оказаться / зрештою опинитися / end up at home
+
+# w-emo / Оттенки чувств / Відтінки почуттів
+anxious / тревожный / тривожний / feel anxious
+relieved / испытавший облегчение / який відчув полегшення / I am so relieved
+frustrated / раздосадованный / роздратований невдачею / tired and frustrated
+ashamed / пристыженный / присоромлений / feel ashamed
+guilty feeling / чувство вины / почуття провини / a strange guilty feeling
+hopeful / полный надежды / сповнений надії / young and hopeful
+homesick / тоскующий по дому / який сумує за домом / feel homesick
+overwhelmed / перегруженный / перевантажений / overwhelmed with work
+annoyed / раздражённый / роздратований / a little annoyed
+shocked / потрясённый / шокований / shocked by the news
+touched / растроганный / зворушений / deeply touched
+desperate / отчаявшийся / зневірений / a desperate man
+confident / уверенный в себе / упевнений у собі / a confident voice
+insecure / неуверенный в себе / невпевнений у собі / feel insecure
+moody / переменчивого настроения / мінливого настрою / a moody teenager
+sensitive / чувствительный / чутливий / a sensitive child
+sympathy / сочувствие / співчуття / thank you for your sympathy
+regret / сожалеть / шкодувати / I regret nothing
+miss home / скучать по дому / сумувати за домом / I miss home
+mixed feelings / смешанные чувства / змішані почуття / I have mixed feelings
+
+# w-idiom / Идиомы / Ідіоми
+piece of cake / проще простого / простіше простого / the test was a piece of cake
+break a leg / ни пуха ни пера / ні пуху ні пера / break a leg tonight
+under the weather / нездоровится / нездужати / feel under the weather
+once in a blue moon / раз в сто лет / раз на сто років / we meet once in a blue moon
+cost an arm and a leg / стоить целое состояние / коштувати цілий статок / it can cost an arm and a leg
+hit the road / отправиться в путь / вирушити в дорогу / time to hit the road
+call it a day / закончить на сегодня / закінчити на сьогодні / let's call it a day
+get cold feet / струсить в последний момент / злякатися в останній момент / don't get cold feet
+spill the beans / проболтаться / пробовкатися / who can spill the beans
+on the same page / на одной волне / на одній хвилі / we are on the same page
+pull my leg / разыгрывать меня / розігрувати мене / don't pull my leg
+miss the boat / упустить шанс / проґавити шанс / don't miss the boat
+bite the bullet / стиснуть зубы и сделать / зціпити зуби й зробити / just bite the bullet
+a long shot / маловероятная попытка / малоймовірна спроба / it is a long shot
+the last straw / последняя капля / остання крапля / this is the last straw
+out of the blue / как гром среди ясного неба / як грім серед ясного неба / he called out of the blue
+better late than never / лучше поздно, чем никогда / краще пізно, ніж ніколи / well, better late than never
+so far so good / пока всё хорошо / поки все добре / so far so good, thanks
+no pain no gain / без труда не вытащишь рыбку из пруда / без труда нема плода / remember, no pain no gain
+rule of thumb / практическое правило / практичне правило / a good rule of thumb
+
+# w-adj3 / Точные прилагательные / Точні прикметники
+accurate / точный / точний / an accurate map
+complicated / сложный, запутанный / складний, заплутаний / a complicated question
+obvious / очевидный / очевидний / an obvious mistake
+flexible / гибкий / гнучкий / a flexible schedule
+essential / крайне необходимый / украй необхідний / essential documents
+temporary / временный / тимчасовий / a temporary job
+permanent / постоянный / постійний / a permanent address
+similar / похожий / схожий / a similar story
+unique / уникальный / унікальний / a unique chance
+ordinary / обычный / звичайний / an ordinary day
+weird / чудной / чудернацький / a weird dream
+suitable / подходящий / відповідний / a suitable time
+available / доступный / доступний / not available today
+sudden / внезапный / раптовий / a sudden noise
+modern / современный / сучасний / a modern city
+rough / грубый, приблизительный / грубий, приблизний / a rough plan
+sharp / острый, заточенный / гострий, заточений / a sharp knife
+smooth / гладкий / гладкий / smooth skin
+steep / крутой / крутий / a steep hill
+shallow / мелкий / мілкий / shallow water
+`;

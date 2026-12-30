@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вслух: разговорный английский</title>
+<meta name="description" content="Видишь фразу по-русски, говоришь по-английски. Десять минут в день, чтобы слова находились сразу.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#dfe9ee">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1b22">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="app"></main>
+<noscript>Для занятий нужен JavaScript.</noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

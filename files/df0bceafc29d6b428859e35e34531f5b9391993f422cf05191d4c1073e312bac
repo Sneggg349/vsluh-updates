@@ -1,0 +1,423 @@
+export default String.raw`
+== core / Самое нужное / Найпотрібніше
+
+# w-people free / Кто это / Хто це
+I / я / я / I live here
+you / ты, вы / ти, ви / I know you
+he / он / він / He is my friend
+she / она / вона / She works here
+we / мы / ми / We need help
+they / они / вони / They are at home
+person / человек / людина / a kind person
+people / люди / люди / a lot of people
+man / мужчина / чоловік / a tall man
+woman / женщина / жінка / a young woman
+child / ребёнок / дитина / a small child
+children / дети / діти / two children
+boy / мальчик / хлопчик / a little boy
+girl / девочка / дівчинка / a smart girl
+friend / друг / друг / my best friend
+neighbor / сосед / сусід / a noisy neighbor
+guest / гость / гість / guests for dinner
+everyone / все (люди) / усі (люди) / Hello, everyone
+someone / кто-то / хтось / Someone is here
+nobody / никто / ніхто / Nobody knows
+
+# w-ask free / Вопросы и ответы / Запитання й відповіді
+who / кто / хто / Who is it?
+what / что / що / What is this?
+where / где / де / Where is he?
+when / когда / коли / When do we start?
+why / почему / чому / Why not?
+how / как / як / How are you?
+which / который из / котрий із / Which one?
+yes / да / так / Yes, please
+no / нет / ні / No, thanks
+maybe / может быть / можливо / Maybe tomorrow
+because / потому что / тому що / because I'm tired
+please / пожалуйста (просьба) / будь ласка (прохання) / Help me, please
+sorry / извини / вибач / Sorry, I'm late
+of course / конечно / звичайно / Of course you can
+really / правда? / справді? / Oh, really?
+nothing / ничего / нічого / nothing special
+something / что-то / щось / something new
+everything / всё / усе / Everything is fine
+question / вопрос / запитання / a good question
+answer / ответ / відповідь / the right answer
+
+# w-num / Числа / Числа
+one / один / один / one ticket
+two / два / два / two coffees
+three / три / три / three days
+four / четыре / чотири / four people
+five / пять / п'ять / five minutes
+six / шесть / шість / six months
+seven / семь / сім / seven days
+eight / восемь / вісім / eight hours
+nine / девять / дев'ять / nine o'clock
+ten / десять / десять / ten years
+eleven / одиннадцать / одинадцять / eleven players
+twelve / двенадцать / дванадцять / twelve months
+fifteen / пятнадцать / п'ятнадцять / fifteen minutes
+twenty / двадцать / двадцять / twenty dollars
+fifty / пятьдесят / п'ятдесят / fifty percent
+hundred / сто / сто / a hundred times
+thousand / тысяча / тисяча / a thousand people
+first / первый / перший / the first time
+second / второй / другий / the second floor
+half / половина / половина / half an hour
+
+# w-time free / Время / Час
+time / время / час / I have no time
+today / сегодня / сьогодні / today at five
+tomorrow / завтра / завтра / See you tomorrow
+yesterday / вчера / учора / yesterday morning
+now / сейчас / зараз / right now
+later / позже / пізніше / See you later
+soon / скоро / скоро / Get well soon
+morning / утро / ранок / early in the morning
+evening / вечер / вечір / this evening
+night / ночь / ніч / late at night
+day / день / день / a long day
+week / неделя / тиждень / next week
+month / месяц / місяць / last month
+year / год / рік / a year ago
+hour / час (60 минут) / година (60 хвилин) / half an hour
+minute / минута / хвилина / Wait a minute
+always / всегда / завжди / I'm always late
+often / часто / часто / I often cook
+sometimes / иногда / іноді / Sometimes it rains
+never / никогда / ніколи / I never smoke
+
+# w-days / Дни и месяцы / Дні й місяці
+Monday / понедельник / понеділок / on Monday
+Tuesday / вторник / вівторок / next Tuesday
+Wednesday / среда / середа / every Wednesday
+Thursday / четверг / четвер / on Thursday night
+Friday / пятница / п'ятниця / last Friday
+Saturday / суббота / субота / on Saturday
+Sunday / воскресенье / неділя / a lazy Sunday
+weekend / выходные / вихідні / Have a nice weekend
+January / январь / січень / in January
+February / февраль / лютий / in February
+March / март / березень / in March
+April / апрель / квітень / in April
+May / май / травень / in May
+June / июнь / червень / in June
+July / июль / липень / in July
+August / август / серпень / in August
+September / сентябрь / вересень / in September
+October / октябрь / жовтень / in October
+November / ноябрь / листопад / in November
+December / декабрь / грудень / in December
+
+# w-verb1 free / Главные глаголы / Головні дієслова
+be / быть / бути / I want to be happy
+have / иметь / мати (володіти) / I have a car
+do / делать / робити / What do you do?
+go / идти / іти / Let's go home
+come / приходить / приходити / Come here
+get / получать / отримувати / get a letter
+make / создавать, готовить / створювати, готувати / make breakfast
+take / брать / брати / Take my hand
+give / давать / давати / Give me a minute
+know / знать / знати / I don't know
+think / думать / думати / I think so
+want / хотеть / хотіти / I want some tea
+need / нуждаться / потребувати / I need your help
+like / нравиться / подобатися / I like this song
+love / любить / любити / I love you
+see / видеть / бачити / I see a bird
+look / смотреть / дивитися / Look at me
+say / сказать / сказати / Say it again
+tell / рассказывать / розповідати / Tell me more
+work / работать / працювати / I work from home
+
+# w-verb2 / Глаголы каждый день / Дієслова щодня
+eat / есть, кушать / їсти / eat an apple
+drink / пить / пити / drink water
+sleep / спать / спати / sleep well
+wake up / просыпаться / прокидатися / I wake up at seven
+read / читать / читати / read a book
+write / писать / писати / write a letter
+speak / говорить на языке / розмовляти мовою / speak English
+listen / слушать / слухати / listen to music
+hear / слышать / чути / I can't hear you
+walk / ходить пешком / ходити пішки / walk to work
+run / бежать / бігти / run fast
+sit / сидеть / сидіти / sit down, please
+stand / стоять / стояти / stand in line
+open / открывать / відчиняти / open the door
+close / закрывать / зачиняти / close the window
+wait / ждать / чекати / Wait for me
+help / помогать / допомагати / Can you help?
+play / играть / грати / play outside
+cook / готовить еду / готувати їжу / cook dinner
+live / жить / жити / live in a city
+
+# w-verb3 / Глаголы для дела / Дієслова для справ
+start / начинать / починати / start a new job
+finish / заканчивать / закінчувати / finish the work
+try / пробовать / пробувати / Try again
+use / использовать / використовувати / use my phone
+find / находить / знаходити / find a job
+lose / терять / губити / lose the keys
+buy / покупать / купувати / buy some bread
+sell / продавать / продавати / sell the car
+pay / платить / платити / pay by card
+send / отправлять / надсилати / send an email
+bring / приносить / приносити / bring some water
+show / показывать / показувати / Show me the way
+ask / спрашивать / питати / ask a question
+learn / учиться, выучить / вчитися, вивчити / learn new words
+teach / учить кого-то / навчати когось / teach children
+remember / помнить / пам'ятати / I remember you
+forget / забывать / забувати / Don't forget
+understand / понимать / розуміти / I understand you
+choose / выбирать / вибирати / choose a color
+change / менять / змінювати / change the plan
+
+# w-adj1 free / Какой: просто и часто / Який: просто й часто
+good / хороший / хороший / a good idea
+bad / плохой / поганий / bad news
+big / большой / великий / a big house
+small / маленький / маленький / a small room
+new / новый / новий / a new phone
+old / старый / старий / an old friend
+young / молодой / молодий / a young doctor
+long / длинный / довгий / a long road
+short / короткий / короткий / a short break
+high / высокий (о горе, цене) / високий (про гору, ціну) / a high price
+low / низкий / низький / a low price
+hot / горячий / гарячий / hot soup
+cold / холодный / холодний / cold hands
+fast / быстрый / швидкий / a fast car
+slow / медленный / повільний / slow internet
+easy / лёгкий (нетрудный) / легкий (неважкий) / an easy test
+difficult / трудный / складний / a difficult question
+cheap / дешёвый / дешевий / a cheap ticket
+expensive / дорогой (о цене) / дорогий (про ціну) / an expensive watch
+free / свободный / вільний / Are you free tonight?
+
+# w-adj2 / Какой: точнее / Який: точніше
+clean / чистый / чистий / clean clothes
+dirty / грязный / брудний / dirty dishes
+full / полный / повний / a full glass
+empty / пустой / порожній / an empty box
+heavy / тяжёлый (о весе) / важкий (про вагу) / a heavy bag
+light / лёгкий (о весе) / легкий (про вагу) / a light jacket
+strong / сильный / сильний / strong coffee
+weak / слабый / слабкий / a weak signal
+soft / мягкий / м'який / a soft pillow
+hard / твёрдый / твердий / a hard bed
+wet / мокрый / мокрий / wet hair
+dry / сухой / сухий / dry skin
+quiet / тихий / тихий / a quiet street
+loud / громкий / гучний / loud music
+dark / тёмный / темний / a dark room
+bright / яркий / яскравий / bright light
+important / важный / важливий / an important call
+different / другой, отличающийся / інший, відмінний / a different color
+same / такой же / такий самий / the same day
+ready / готовый / готовий / I'm ready
+
+# w-color / Цвета и формы / Кольори й форми
+color / цвет / колір / my favorite color
+red / красный / червоний / a red dress
+blue / синий / синій / blue jeans
+green / зелёный / зелений / a green light
+yellow / жёлтый / жовтий / a yellow taxi
+black / чёрный / чорний / black coffee
+white / белый / білий / a white wall
+gray / серый / сірий / a gray sky
+brown / коричневый / коричневий / brown eyes
+orange / оранжевый / помаранчевий / an orange jacket
+pink / розовый / рожевий / a pink flower
+purple / фиолетовый / фіолетовий / a purple scarf
+gold / золото / золото / a gold ring
+silver / серебро / срібло / a silver spoon
+circle / круг / коло / draw a circle
+square / квадрат / квадрат / a black square
+line / линия / лінія / a straight line
+round / круглый / круглий / a round table
+wide / широкий / широкий / a wide street
+narrow / узкий / вузький / a narrow road
+
+# w-place / Где и куда / Де й куди
+here / здесь / тут / Come here
+there / там / там / over there
+in / в, внутри / у, всередині / in the box
+on / на / на / on the table
+under / под / під / under the bed
+above / над / над / above the door
+near / рядом с / поруч із / near the station
+between / между / між / between two houses
+behind / позади / позаду / behind the car
+in front of / перед / перед / in front of the bank
+next to / возле / біля / next to me
+inside / внутри / усередині / stay inside
+outside / снаружи / надворі / wait outside
+up / вверх / угору / go up
+down / вниз / униз / sit down
+left / налево / ліворуч / turn left
+right / направо / праворуч / turn right
+far / далеко / далеко / not far
+away / прочь / геть / go away
+back / назад / назад / come back
+
+# w-link / Слова-связки / Слова-зв'язки
+and / и / і / you and me
+but / но / але / small but nice
+or / или / або / tea or coffee
+if / если / якщо / if you want
+so / поэтому, так / тому, так / so I left
+with / с / з / come with me
+without / без / без / without sugar
+for / для / для / This is for you
+about / о, про / про / a book about love
+before / до, перед / до, перед / before lunch
+after / после / після / after work
+until / до (какого-то времени) / до (якогось часу) / until six
+during / во время / під час / during the lesson
+also / также / також / I also like tea
+only / только / лише / only one
+again / снова / знову / once again
+already / уже / вже / I already know
+still / всё ещё / усе ще / I'm still here
+enough / достаточно / достатньо / That's enough
+almost / почти / майже / almost ready
+
+== people / Люди и чувства / Люди й почуття
+
+# w-family free / Семья / Родина
+family / семья / родина / a big family
+mother / мать / мати / my mother
+father / отец / батько / my father
+parents / родители / батьки / my parents
+son / сын / син / their son
+daughter / дочь / донька / her daughter
+brother / брат / брат / an older brother
+sister / сестра / сестра / my little sister
+husband / муж / чоловік (у шлюбі) / her husband
+wife / жена / дружина / his wife
+grandmother / бабушка / бабуся / my grandmother
+grandfather / дедушка / дідусь / his grandfather
+grandson / внук / онук / a little grandson
+aunt / тётя / тітка / my aunt
+uncle / дядя / дядько / my uncle
+cousin / двоюродный брат или сестра / двоюрідний брат або сестра / my cousin
+baby / младенец / немовля / a newborn baby
+twins / близнецы / близнюки / the twins
+relative / родственник / родич / a distant relative
+single / не в браке / неодружений або незаміжня / I'm single
+
+# w-body / Тело / Тіло
+head / голова / голова / My head hurts
+face / лицо / обличчя / wash your face
+hair / волосы / волосся / long hair
+eye / глаз / око / a blue eye
+ear / ухо / вухо / my left ear
+nose / нос / ніс / a runny nose
+mouth / рот / рот / open your mouth
+tooth / зуб / зуб / a bad tooth
+teeth / зубы / зуби / brush your teeth
+neck / шея / шия / a long neck
+shoulder / плечо / плече / a strong shoulder
+arm / рука (от плеча до кисти) / рука (від плеча до кисті) / a broken arm
+hand / кисть руки / кисть руки / hold my hand
+finger / палец на руке / палець на руці / a ring finger
+leg / нога (целиком) / нога (уся) / a long leg
+foot / стопа / стопа / my right foot
+knee / колено / коліно / a sore knee
+stomach / живот / живіт / an empty stomach
+heart / сердце / серце / a kind heart
+skin / кожа / шкіра / dry skin
+
+# w-look / Внешность / Зовнішність
+beautiful / красивая / вродлива / a beautiful woman
+handsome / красивый (о мужчине) / вродливий (про чоловіка) / a handsome man
+pretty / симпатичная / симпатична / a pretty girl
+tall / высокий (о человеке) / високий (про людину) / a tall boy
+slim / стройный / стрункий / a slim figure
+fat / толстый / товстий / a fat cat
+beard / борода / борода / a long beard
+mustache / усы / вуса / a thin mustache
+glasses / очки / окуляри / wear glasses
+smile / улыбка / усмішка / a warm smile
+blond / светловолосый / світловолосий / blond hair
+curly / кудрявый / кучерявий / curly hair
+straight / прямой / прямий / straight hair
+bald / лысый / лисий / a bald man
+tattoo / татуировка / татуювання / a small tattoo
+scar / шрам / шрам / an old scar
+makeup / косметика, макияж / косметика, макіяж / put on makeup
+haircut / стрижка / стрижка / a new haircut
+age / возраст / вік / at my age
+height / рост / зріст / about my height
+
+# w-char / Характер / Характер
+kind / добрый / добрий / a kind woman
+polite / вежливый / ввічливий / a polite answer
+rude / грубый / грубий / a rude man
+friendly / дружелюбный / привітний / friendly people
+honest / честный / чесний / an honest answer
+smart / умный / розумний / a smart student
+stupid / глупый / дурний / a stupid mistake
+funny / смешной / смішний / a funny story
+serious / серьёзный / серйозний / a serious talk
+lazy / ленивый / ледачий / a lazy cat
+brave / смелый / сміливий / a brave girl
+shy / застенчивый / сором'язливий / a shy child
+calm / спокойный / спокійний / Stay calm
+patient / терпеливый / терплячий / a patient teacher
+generous / щедрый / щедрий / a generous gift
+greedy / жадный / жадібний / a greedy boss
+selfish / эгоистичный / егоїстичний / a selfish person
+stubborn / упрямый / упертий / a stubborn child
+curious / любопытный / допитливий / a curious boy
+reliable / надёжный / надійний / a reliable friend
+
+# w-feel free / Чувства / Почуття
+happy / счастливый / щасливий / a happy family
+sad / грустный / сумний / a sad song
+angry / злой / злий / Don't be angry
+tired / уставший / втомлений / I'm so tired
+hungry / голодный / голодний / I'm hungry
+thirsty / хочу пить / хочу пити / Are you thirsty?
+bored / скучающий / знуджений / I'm bored at home
+scared / испуганный / наляканий / Don't be scared
+worried / обеспокоенный / стурбований / worried about you
+nervous / взволнованный, нервный / схвильований, нервовий / nervous before the exam
+excited / в восторге / у захваті / excited about the trip
+surprised / удивлённый / здивований / I'm surprised
+proud / гордый / гордий / proud of my son
+jealous / ревнивый / ревнивий / a jealous husband
+lonely / одинокий / самотній / feel lonely
+embarrassed / смущённый / збентежений / I felt embarrassed
+disappointed / разочарованный / розчарований / a little disappointed
+grateful / благодарный / вдячний / I'm so grateful
+confused / запутавшийся / збитий з пантелику / I'm confused
+upset / расстроенный / засмучений / Why are you upset?
+
+# w-life / События жизни / Події життя
+life / жизнь / життя / a long life
+birth / рождение / народження / the date of birth
+birthday / день рождения / день народження / Happy birthday
+childhood / детство / дитинство / a happy childhood
+teenager / подросток / підліток / a noisy teenager
+adult / взрослый / дорослий / two adults
+wedding / свадьба / весілля / a small wedding
+marriage / брак / шлюб / a happy marriage
+divorce / развод / розлучення / after the divorce
+pregnant / беременная / вагітна / She is pregnant
+death / смерть / смерть / life and death
+funeral / похороны / похорон / a quiet funeral
+gift / подарок / подарунок / a birthday gift
+party / вечеринка / вечірка / a birthday party
+holiday / праздник / свято / a national holiday
+retire / выйти на пенсию / вийти на пенсію / I want to retire
+grow up / вырасти / вирости / when I grow up
+move / переезжать / переїжджати / move to London
+dream / мечта / мрія / a big dream
+memory / воспоминание / спогад / a good memory
+`;

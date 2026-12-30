@@ -1,0 +1,296 @@
+export default String.raw`
+== pupil / Школа / Школа
+
+# lesson free / На уроке / На уроці / Спросить учителя, не поняв задание / Запитати вчителя, не зрозумівши завдання
+Можно выйти? / Можна вийти? / [Can|May|Could] I [go out|leave the room|go to the toilet|go to the bathroom] [|please]? / Разрешение спрашивают через can или may. / Дозволу питають через can або may.
+Я не понял{|а} задание / Я не зрозумі{в|ла} завдання / I [didn't|don't] understand the [task|exercise|assignment]
+Какая это страница? / Яка це сторінка? / [What|Which] page [is it|are we on|is this]?
+Можно ответить? / Можна відповісти? / [Can|May|Could] I answer [|please]?
+Я забыл{|а} тетрадь дома / Я забу{в|ла} зошит удома / I left my [notebook|exercise book] at home / «Забыл где-то» — left, а не forgot. / «Забув десь» — left, а не forgot.
+Как пишется это слово? / Як пишеться це слово? / How do you spell [this|that|the] word?
+Можешь одолжить ручку? / Можеш позичити ручку? / [Can|Could] [you lend me|I borrow] a pen [|please]? / Lend — дать, borrow — взять. / Lend — дати, borrow — узяти.
+Я ещё не закончил{|а} / Я ще не закінчи{в|ла} / I [haven't finished|didn't finish|haven't finished it] yet
+Что задали на дом? / Що задали додому? / What's [the homework|for homework|our homework]?
+Извините за опоздание / Вибачте за запізнення / Sorry [I'm late|for being late]
+@ Мисс Браун, учительница / Міс Браун, учителька
+> Good morning! The lesson has already started. / Извинись за опоздание / Вибачся за запізнення / [|Good morning] [|I'm] sorry [I'm late|for being late]
+> Sit down, please. Open your notebook. / Скажи, что забыл{|а} её дома / Скажи, що забу{в|ла} його вдома / [|Sorry] I left [it|my notebook|my exercise book] at home
+> Then write on this paper. We are reading a text. / Спроси, какая это страница / Запитай, яка це сторінка / [What|Which] page [is it|are we on|is this]?
+> Page twenty. Did you finish the task? / Скажи, что ещё не закончил{|а} / Скажи, що ще не закінчи{в|ла} / [|No|Sorry] I [haven't finished|didn't finish|haven't finished it] yet
+
+# mates / Одноклассники / Однокласники / Подружиться и договориться / Заприятелювати й домовитися
+Ты новенький? / Ти новенький? / Are you new [|here]?
+В каком ты классе? / У якому ти класі? / [What|Which] [grade|class|year] are you in? / Предлог in уходит в конец. / Прийменник in іде в кінець.
+Здесь свободно? / Тут вільно? / Is [this seat|this place|it] [free|taken]?
+Сядешь со мной? / Сядеш зі мною? / [Do you want to|Will you|Would you like to|Can you] sit with me?
+Пойдём вместе домой / Ходімо разом додому / Let's [go|walk] home together
+Кто твой любимый учитель? / Хто твій улюблений учитель? / Who's your favorite teacher?
+Дашь мне свой номер? / Даси мені свій номер? / [Can|Could] [you give me|I have|I get] your [number|phone number]?
+Не обращай на них внимания / Не звертай на них уваги / [Don't pay attention to them|Ignore them|Pay no attention to them|Just ignore them]
+Мы в одной команде / Ми в одній команді / [We're|We are] [on|in] the same team
+До завтра! / До завтра! / See you tomorrow
+@ Макс, новый одноклассник / Макс, новий однокласник
+> Hi! It's my first day. Is this seat free? / Предложи сесть с тобой / Запропонуй сісти з тобою / [|Yes|Sure] [do you want to|will you|would you like to|you can] sit with me
+> Thanks! I'm Max. / Спроси, кто его любимый учитель / Запитай, хто його улюблений учитель / Who's your favorite teacher?
+> Mr. Green. He is so funny! / Предложи пойти домой вместе / Запропонуй піти додому разом / Let's [go|walk] home together
+> Great idea! I live near the park. / Попроси его номер / Попроси його номер / [Can|Could] [you give me|I have|I get] your [number|phone number]?
+
+# homework / Домашка / Домашка / Уроки, помощь, отговорки / Уроки, допомога, відмовки
+Поможешь мне с математикой? / Допоможеш мені з математикою? / [Can|Could|Will] you help me with [math|maths|my math|my maths] [|please]?
+Это слишком трудно / Це занадто важко / [It's|It is|This is|That's] too [hard|difficult]
+Я сделал{|а} половину / Я зроби{в|ла} половину / I [did|have done|finished|have finished] half [|of it]
+Объясни мне это ещё раз / Поясни мені це ще раз / [|Please] explain [it|this|that] to me [again|one more time|once again] [|please] / Explain it to me, а не explain me. / Explain it to me, а не explain me.
+Сколько будет семь на восемь? / Скільки буде сім на вісім? / What's [seven times eight|seven multiplied by eight]?
+Мне надо выучить стихотворение / Мені треба вивчити вірш / I [have to|need to|must] learn a poem [|by heart]
+Когда надо сдать? / Коли треба здати? / When [is it due|do we have to hand it in|do I have to hand it in|do we need to hand it in]?
+Я сделаю это после ужина / Я зроблю це після вечері / [I'll|I will] do it after dinner
+Я проверил{|а} ответы / Я переві{рив|рила} відповіді / I [checked|have checked] [the|my] answers
+Наконец-то я закончил{|а}! / Нарешті я закінчи{в|ла}! / [Finally I'm done|I'm finally done|I finally finished|Finally I finished|I've finally finished]!
+@ Старшая сестра / Старша сестра
+> Why aren't you doing your homework? / Скажи, что это слишком трудно / Скажи, що це занадто важко / [|Because] [it's|it is|this is|that's] too [hard|difficult]
+> Which subject is it? / Попроси помочь с математикой / Попроси допомогти з математикою / [|Math|Maths] [can|could|will] you help me with [math|maths|my math|my maths] [|please]?
+> Okay. First you multiply, then you add. / Попроси объяснить ещё раз / Попроси пояснити ще раз / [|Please|Sorry] [|can you|could you] explain [it|this|that] to me [again|one more time|once again] [|please]
+> Look, it's easy. And the last exercise? / Скажи, что сделаешь его после ужина / Скажи, що зробиш її після вечері / [I'll|I will] do it after dinner
+
+# exam / Контрольная / Контрольна / Волнение, подготовка, оценки / Хвилювання, підготовка, оцінки
+Завтра у нас контрольная / Завтра в нас контрольна / [We have|We've got] a test tomorrow
+Я очень волнуюсь / Я дуже хвилююся / [I'm|I am] [very|really|so] nervous
+Ты готов? / Ти готов{ий|а}? / Are you ready?
+Я ничего не выучил{|а} / Я нічого не вивчи{в|ла} / I [didn't learn|haven't learned|didn't study|haven't studied] anything / Одно отрицание: didn't + anything. / Одне заперечення: didn't + anything.
+Какой был второй вопрос? / Яке було друге запитання? / What was [the second question|question two|question number two]?
+Я получил{|а} хорошую оценку / Я отрима{в|ла} гарну оцінку / I [got|have got|received] a good [grade|mark]
+Я сделал{|а} одну ошибку / Я зроби{в|ла} одну помилку / I made [one|a] mistake / Ошибку «делают» через make. / Помилку «роблять» через make.
+Можно мне пересдать? / Можна мені перескласти? / [Can|Could|May] I [retake it|take it again|retake the test|take the test again]?
+Время вышло / Час вийшов / [Time is up|Time's up|The time is up]
+Я сдал{|а}! / Я скла{в|ла}! / I [passed|did it|passed it|passed the test]!
+@ Алина, соседка по парте / Аліна, сусідка по парті
+> Are you ready for the test? / Скажи, что ничего не выучил{|а} / Скажи, що нічого не вивчи{в|ла} / [|No] I [didn't learn|haven't learned|didn't study|haven't studied] anything
+> Me neither! How do you feel? / Скажи, что очень волнуешься / Скажи, що дуже хвилюєшся / [I'm|I am] [very|really|so] nervous
+> ... Phew, it's over! How was it? / Скажи, что сделал{|а} одну ошибку / Скажи, що зроби{в|ла} одну помилку / I made [one|a] mistake
+> Only one? Look, here are the results! / Скажи, что сдал{|а} / Скажи, що скла{в|ла} / I [passed|did it|passed it|passed the test]
+
+# trainers / Спорт в школе / Спорт у школі / Команда, счёт, тренировка / Команда, рахунок, тренування
+Кто играет? / Хто грає? / [Who's|Who is] playing?
+Какой счёт? / Який рахунок? / [What's|What is] the score?
+Пасуй мне! / Пасуй мені! / Pass [it|the ball] to me / Или коротко: pass me the ball. / Або коротко: pass me the ball.
+Мы выиграли со счётом три — один / Ми виграли з рахунком три — один / We won [three one|three to one|3 1|three-one]
+Тренировка начинается в пять / Тренування починається о п'ятій / [Practice|Training|The training|The practice] starts at five
+Я в воротах / Я на воротах / [I'm|I am] [in goal|the goalkeeper|the goalie]
+Давай поделимся на команды / Поділімося на команди / [Let's|Let us] [split into teams|make teams|make two teams]
+Я подвернул{|а} ногу / Я підверну{в|ла} ногу / I [twisted|sprained|hurt] my ankle / Ankle — щиколотка, её и «подворачивают». / Ankle — щиколотка, її й «підвертають».
+Это нечестно! / Це нечесно! / [That's|It's|That is|This is] not fair!
+Хорошая игра! / Гарна гра! / Good game
+@ Сэм, капитан команды / Сем, капітан команди
+> Hey, we need one more player! / Спроси, какой счёт / Запитай, який рахунок / [What's|What is] the score?
+> Two to one. Can you play in goal? / Скажи, что ты в воротах / Скажи, що ти на воротах / [|Okay|Yes|Sure] [I'm|I am] [in goal|the goalkeeper|the goalie]
+> Great! We won! You were amazing! / Скажи «хорошая игра» / Скажи «гарна гра» / Good game
+> Come and train with us! / Скажи, что тренировка начинается в пять / Скажи, що тренування починається о п'ятій / [Practice|Training|The training|The practice] starts at five
+
+# pocket / Дома с родителями / Удома з батьками / Отпроситься, договориться, деньги / Відпроситися, домовитися, гроші
+Можно мне погулять? / Можна мені погуляти? / [Can|May|Could] I go [out|outside] [|please]?
+Я вернусь к девяти / Я повернуся до дев'ятої / [I'll|I will] be [back|home] by nine / «К девяти» — by nine. / «До дев'ятої» — by nine.
+Можно друг останется у нас? / Можна друг залишиться в нас? / [Can|Could|May] my friend [stay over|stay with us|sleep over|stay at our place]?
+Ещё пять минут! / Ще п'ять хвилин! / Five more minutes / Число стоит перед more. / Число стоїть перед more.
+Я уже убрал{|а} в комнате / Я вже прибра{в|ла} в кімнаті / [I've|I have|I] already [cleaned|tidied|tidied up|cleaned up] my room
+Мне нужны деньги на обед / Мені потрібні гроші на обід / I need [|some] money for lunch
+Я коплю на велосипед / Я збираю на велосипед / [I'm|I am] saving [|up] for a [bike|bicycle]
+Я не голодн{ый|ая} / Я не голодн{ий|а} / [I'm|I am] not hungry
+Это не я! / Це не я! / It wasn't me!
+Я тебя люблю, мам / Я тебе люблю, мамо / I love you [mom|mum]
+@ Мама / Мама
+> Where are you going? / Спроси, можно ли погулять / Запитай, чи можна погуляти / [Can|May|Could] I go [out|outside] [|please]?
+> First your room! / Скажи, что уже убрал{|а} / Скажи, що вже прибра{в|ла} / [I've|I have|I] already [cleaned|tidied|tidied up|cleaned up] [it|my room]
+> Well done! And when will you come home? / Скажи, что вернёшься к девяти / Скажи, що повернешся до дев'ятої / [I'll|I will] be [back|home] by nine
+> Good. Take your jacket! / Скажи маме, что любишь её / Скажи мамі, що любиш її / I love you [mom|mum]
+
+== play / Игры и интернет / Ігри та інтернет
+
+# gaming free / Онлайн-игра / Онлайн-гра / Команда, стратегия, победа / Команда, стратегія, перемога
+Кто-нибудь играет? / Хтось грає? / [Anyone|Is anyone|Does anyone want to|Anybody|Is anybody|Anyone want to] [playing|play]?
+Прикрой меня! / Прикрий мене! / [Cover me|Cover my back|Watch my back|Got my back]!
+Он за тобой! / Він за тобою! / [He's|He is] [behind you|right behind you]!
+Мне нужна помощь / Мені потрібна допомога / I need [help|some help|backup|a hand]
+Подожди меня / Почекай на мене / Wait for me / Wait всегда с for. / Wait завжди з for.
+У меня лагает / У мене лагає / [I'm lagging|My game is lagging|The game is lagging|It's lagging]
+Я сейчас вернусь / Я зараз повернуся / [I'll be right back|Be right back|I'll be back in a minute|BRB]
+Какой у тебя уровень? / Який у тебе рівень? / What level are you [|on|at]?
+Ещё одну игру? / Ще одну гру? / [One more|Another] [game|round|match]?
+Мы победили! / Ми перемогли! / We won!
+@ Kai, игрок из Канады / Kai, гравець із Канади
+> Yo! Ready? What's your plan? / Скажи, чтобы подождал тебя / Скажи, щоб почекав на тебе / Wait for me
+> Hurry up, they are coming! / Скажи: он за тобой / Скажи: він за тобою / [He's|He is] [behind you|right behind you]
+> Got him! Thanks! / Скажи, что вы победили / Скажи, що ви перемогли / We won
+> That was awesome! / Предложи ещё одну игру / Запропонуй ще одну гру / [|Do you want to play|Want to play] [one more|another] [game|round|match]?
+
+# social / Соцсети / Соцмережі / Посты, подписки, сообщения / Пости, підписки, повідомлення
+Подпишись на меня / Підпишися на мене / Follow me
+Я отправил{|а} тебе сообщение / Я надісла{в|ла} тобі повідомлення / I [sent you a message|texted you|messaged you|have sent you a message|sent a message to you]
+Ты видел{|а} мой пост? / Ти бачи{в|ла} мій допис? / [Did you see|Have you seen] my post?
+Кинь мне ссылку / Скинь мені посилання / Send me the link
+Удали это фото, пожалуйста / Видали це фото, будь ласка / [|Please] [delete|remove|take down] [this|that|the] [photo|picture|pic] [|please]
+Не отмечай меня / Не позначай мене / [|Please] don't tag me [|please]
+Я его заблокировал{|а} / Я його заблокува{в|ла} / I [blocked|have blocked] him
+Это видео стало вирусным / Це відео стало вірусним / [This|The|That] video [went|has gone|is] viral
+Я поставил{|а} лайк / Я постави{в|ла} лайк / I [liked it|gave it a like|liked your post|liked the post]
+Я весь день сижу в телефоне / Я весь день сиджу в телефоні / [I'm|I am|I've been] on my phone all day / В телефоне — on my phone. / У телефоні — on my phone.
+@ Зоя, подруга по переписке / Зоя, подруга з листування
+> Why didn't you answer me? / Скажи, что отправил{|а} сообщение / Скажи, що надісла{в|ла} повідомлення / I [sent you a message|texted you|messaged you|have sent you a message]
+> Oh, I see it now! Did you see my new video? / Попроси кинуть ссылку / Попроси скинути посилання / [|No|Not yet] [|can you|could you] send me the link
+> Here it is. You are in it too! / Попроси не отмечать тебя / Попроси не позначати тебе / [|Please] don't tag me [|please]
+> Okay! It already has a million views. / Скажи, что видео стало вирусным / Скажи, що відео стало вірусним / [|Wow] [this|the|that|your] video [went|has gone|is] viral
+
+# music / Музыка / Музика / Песни, концерты, вкусы / Пісні, концерти, смаки
+Какую музыку ты слушаешь? / Яку музику ти слухаєш? / What [|kind of|type of] music do you [listen to|like]? / Listen всегда с to. / Listen завжди з to.
+Эта песня застряла у меня в голове / Ця пісня застрягла в мене в голові / [This song is|I have this song|I've got this song|That song is] stuck in my head
+Сделай погромче / Зроби гучніше / Turn [it up|up the volume|the volume up|up the music|the music up]
+Сделай потише, пожалуйста / Зроби тихіше, будь ласка / [|Please] turn [it down|down the volume|the volume down|down the music|the music down] [|please]
+Я играю на гитаре / Я граю на гітарі / I [play|can play] [the guitar|guitar] / С инструментом — play the. / З інструментом — play the.
+Кто это поёт? / Хто це співає? / [Who's|Who is] [singing|singing this|this singing|the singer]?
+Пойдём на концерт / Ходімо на концерт / Let's go to [the|a] concert
+Билеты уже распроданы / Квитки вже розпродані / [The tickets are|Tickets are|It's|It is] [already sold out|sold out already|sold out]
+Мне нравится припев / Мені подобається приспів / I [like|love] the chorus
+Это моя любимая группа / Це мій улюблений гурт / [This|It|That] is my favorite [band|group]
+@ Ник, сосед с колонкой / Нік, сусід із колонкою
+> Hey, do you like this song? / Скажи, что это твоя любимая группа / Скажи, що це твій улюблений гурт / [|Yes] [this|it|that] is my favorite [band|group]
+> Really? They're playing here in May! / Предложи пойти на концерт / Запропонуй піти на концерт / Let's go to [the|a|their] concert
+> I'll look for tickets. Do you play anything? / Скажи, что играешь на гитаре / Скажи, що граєш на гітарі / [|Yes] I [play|can play] [the guitar|guitar]
+> Cool, we should start a band! / Попроси сделать погромче / Попроси зробити гучніше / Turn [it up|up the volume|the volume up|up the music|the music up]
+
+# movies / Кино и сериалы / Кіно й серіали / Обсудить без спойлеров / Обговорити без спойлерів
+Без спойлеров! / Без спойлерів! / [No spoilers|Don't spoil it]!
+О чём этот фильм? / Про що цей фільм? / [What's|What is] [the|this] [movie|film] about? / About стоит в конце. / About стоїть у кінці.
+Какую серию ты смотришь? / Яку серію ти дивишся? / [What|Which] episode are you [on|watching]?
+Конец меня удивил / Кінець мене здивував / The ending surprised me
+Это скучно, давай выключим / Це нудно, вимкнімо / [It's|This is|It is] boring let's [turn it off|switch it off]
+Я плакал{|а} в конце / Я плака{в|ла} наприкінці / I cried at the end
+Включи субтитры / Увімкни субтитри / Turn on [the subtitles|subtitles]
+Он снялся в моём любимом сериале / Він знявся в моєму улюбленому серіалі / [He was|He's|He is|He played|He starred] in my favorite [series|show|TV show|TV series]
+Я уже это видел{|а} / Я вже це бачи{в|ла} / [I've|I have] already [seen|watched] [it|this|that]
+Книга лучше фильма / Книжка краща за фільм / The book is better than the [movie|film]
+@ Ева, подруга с попкорном / Єва, подруга з попкорном
+> Let's watch this one! / Спроси, о чём этот фильм / Запитай, про що цей фільм / [What's|What is] [the|this] [movie|film] about?
+> It's about a lost city. My brother told me how it ends! / Скажи: без спойлеров / Скажи: без спойлерів / [No spoilers|Don't spoil it]
+> Okay, okay! They speak too fast. / Попроси включить субтитры / Попроси увімкнути субтитри / [|Can you|Please] turn on [the subtitles|subtitles] [|please]
+> ... Wow! So, did you like it? / Скажи, что конец тебя удивил / Скажи, що кінець тебе здивував / [|Yes] the ending surprised me
+
+# football / Болеем за своих / Вболіваємо за своїх / Матч, эмоции, споры / Матч, емоції, суперечки
+За кого ты болеешь? / За кого ти вболіваєш? / [Who do you support|What team do you support|Which team do you support|Who are you rooting for]?
+Гол! Ты видел{|а}? / Гол! Ти бачи{в|ла}? / Goal! Did you see [that|it]?
+Судья был неправ / Суддя був неправий / The [referee|ref] was wrong
+Они проигрывают / Вони програють / [They're|They are] losing
+Во сколько матч? / О котрій матч? / What time is the [match|game]?
+Он лучший игрок в команде / Він найкращий гравець у команді / [He's|He is] the best player [on|in] the team
+Ничья / Нічия / [It's|It is|It was] a [draw|tie]
+Мы вышли в финал / Ми вийшли у фінал / [We're|We are|We made it] [in|to|into] the final / Обычно: we're in the final. / Зазвичай: we're in the final.
+Я смотрел{|а} его в баре / Я диви{вся|лася} його в барі / I watched it [in|at] [a|the] [bar|pub]
+Повезёт в следующий раз / Пощастить наступного разу / Better luck next time
+@ Том, болельщик рядом / Том, вболівальник поруч
+> Great atmosphere tonight! Who do you support? / Спроси в ответ, за кого он болеет / Запитай у відповідь, за кого він вболіває / [Who do you support|What team do you support|Which team do you support|Who are you rooting for]?
+> The red team, of course! / Скажи, что они проигрывают / Скажи, що вони програють / [|But] [they're|they are] losing
+> No way! It was not a penalty! / Согласись: судья был неправ / Погодься: суддя був неправий / [|Yes|I agree] the [referee|ref] was wrong
+> It's over. We lost. / Скажи: повезёт в следующий раз / Скажи: пощастить наступного разу / Better luck next time
+
+# slang / Как говорят в сети / Як кажуть у мережі / Коротко, по-дружески, без грубостей / Коротко, по-дружньому, без грубощів
+Да ладно! / Та ну! / [No way|Come on|You're kidding|Get out of here]!
+Круто! / Круто! / [Cool|Awesome|Nice|Sick|That's cool|That's awesome]!
+Без проблем / Без проблем / [No problem|No worries|No prob]
+Мне всё равно / Мені байдуже / I don't [care|mind]
+Понятия не имею / Гадки не маю / [I have no idea|No idea|I've no idea]
+Это странно / Це дивно / [That's|It's|This is|That is] [weird|strange]
+Ты лучш{ий|ая}! / Ти найкращ{ий|а}! / [You're|You are] the best!
+Забей / Забий / [Forget it|Never mind|Let it go|Whatever]
+Я в деле / Я в ділі / [I'm|Count me|I am] in
+Это бесит / Це бісить / [It's|That's|This is|It is] [so annoying|annoying|really annoying]
+@ Джесс из общего чата / Джесс зі спільного чату
+> My cat just opened the fridge! / Скажи: да ладно! / Скажи: та ну! / [No way|Come on|You're kidding]
+> I have a video! And now she's sleeping in it. / Скажи, что это странно / Скажи, що це дивно / [That's|It's|This is|That is] [so|really|very|] [weird|strange]
+> We're making a cat video contest. Want to join? / Скажи, что ты в деле / Скажи, що ти в ділі / [|Yes|Sure] [I'm|count me|I am] in
+> I'll send you all the rules! / Скажи, что она лучшая / Скажи, що вона найкраща / [|Thanks] [you're|you are] the best
+
+== study / Студентам / Студентам
+
+# lecture free / На лекции / На лекції / Записи, вопросы, преподаватель / Конспекти, запитання, викладач
+На каком ты факультете? / На якому ти факультеті? / [What are you studying|What do you study|What's your major|What are you majoring in]? / Чаще спрашивают «что ты изучаешь». / Частіше питають «що ти вивчаєш».
+Я учусь на втором курсе / Я навчаюся на другому курсі / [I'm|I am] [in my second year|a second-year student|a sophomore]
+Можно взять твой конспект? / Можна взяти твій конспект? / [Can|Could|May] I [borrow|copy|see|have] your notes?
+Я пропустил{|а} лекцию / Я пропусти{в|ла} лекцію / I missed the [lecture|class]
+Это будет на экзамене? / Це буде на іспиті? / [Will this be|Is this going to be|Will it be|Is it going to be|Will that be] [on|in] the exam?
+Не могли бы вы говорить помедленнее? / Чи не могли б ви говорити повільніше? / [Could|Can] you [|please] speak [more slowly|slower|slowly] [|please]?
+Где эта аудитория? / Де ця аудиторія? / Where's [this|the] [room|classroom|lecture hall]?
+Крайний срок в пятницу / Останній термін у п'ятницю / The deadline is [on Friday|Friday|this Friday]
+Мне нужно ещё несколько дней / Мені потрібно ще кілька днів / I need [a few more|a couple more|several more] days
+Я пишу дипломную работу / Я пишу дипломну роботу / [I'm|I am] writing my [thesis|diploma|dissertation|final paper]
+@ Доктор Ли, преподаватель / Доктор Лі, викладач
+> Hello. Are you in my course? / Скажи, что учишься на втором курсе / Скажи, що навчаєшся на другому курсі / [|Yes] [I'm|I am] [in my second year|a second-year student|a sophomore]
+> I didn't see you on Monday. / Скажи, что пропустил{|а} лекцию / Скажи, що пропусти{в|ла} лекцію / [|Sorry|I'm sorry] I missed the [lecture|class]
+> We talked about chapter five. / Спроси, будет ли это на экзамене / Запитай, чи буде це на іспиті / [Will this be|Is this going to be|Will it be|Is it going to be|Will that be] [on|in] the exam?
+> Certainly. And where is your essay? / Скажи, что нужно ещё несколько дней / Скажи, що потрібно ще кілька днів / [|Sorry] I need [a few more|a couple more|several more] days
+
+# dorm / Общежитие / Гуртожиток / Соседи, кухня, правила / Сусіди, кухня, правила
+Мы живём в одной комнате / Ми живемо в одній кімнаті / We [share a room|live in the same room|are roommates]
+Чья очередь убирать? / Чия черга прибирати? / Whose turn is it to clean [|up]?
+Кто съел мой йогурт? / Хто з'їв мій йогурт? / Who ate my yogurt?
+Где можно постирать? / Де можна випрати речі? / Where can I [do my laundry|do laundry|wash my clothes|do the laundry]?
+Выключи свет, пожалуйста / Вимкни світло, будь ласка / [|Please] turn off the [light|lights] [|please]
+Я пытаюсь уснуть / Я намагаюся заснути / [I'm|I am] trying to [sleep|fall asleep|get some sleep]
+Ты не против, если я открою окно? / Ти не проти, якщо я відчиню вікно? / Do you mind if I open the window? / Согласие на do you mind — no. / Згода на do you mind — no.
+Можно взять твою зарядку? / Можна взяти твою зарядку? / [Can|Could|May] I [borrow|use|take] your charger?
+Вечером придут гости / Увечері прийдуть гості / [We're having guests|We have guests|I'm having friends over|We're having friends over|Guests are coming] [tonight|this evening]
+Давай купим продукты вместе / Купімо продукти разом / Let's [buy groceries|buy food|go grocery shopping|buy the groceries|do the shopping] together
+@ Диего, сосед по комнате / Дієго, сусід по кімнаті
+> Good morning! Did you sleep well? / Спроси, кто съел твой йогурт / Запитай, хто з'їв твій йогурт / Who ate my yogurt?
+> Ehm... I'm sorry. I was hungry at night. / Предложи покупать продукты вместе / Запропонуй купувати продукти разом / [|It's okay|Okay] let's [buy groceries|buy food|go grocery shopping|buy the groceries|do the shopping] together
+> Good idea! Look at this kitchen, it's a mess. / Спроси, чья очередь убирать / Запитай, чия черга прибирати / Whose turn is it to clean [|up]?
+> Mine... My phone is dead, by the way. / Скажи, чтобы взял твою зарядку / Скажи, щоб узяв твою зарядку / [|You can] [take|use|borrow] my charger
+
+# seminar / Доклад и проект / Доповідь і проєкт / Работать в группе и защитить тему / Працювати в групі й захистити тему
+Кто сделает слайды? / Хто зробить слайди? / [Who will|Who's going to|Who is going to] [make|do] the slides?
+Я возьму вступление / Я візьму вступ / [I'll|I will] [take|do] the [introduction|intro]
+Наша тема — изменение климата / Наша тема — зміна клімату / Our topic is climate change
+Посмотрите на этот график / Подивіться на цей графік / [|Please|Let's] [look at|take a look at] this [graph|chart|diagram]
+Данные показывают рост / Дані показують зростання / The data [shows|show] [growth|an increase|a rise|a growth]
+Есть вопросы? / Є запитання? / [Are there|Do you have|Have you got|] any questions?
+Это хороший вопрос / Це гарне запитання / [That's|It's|This is|That is] a good question
+Мы разделили работу / Ми розділили роботу / We [divided|split|shared|split up] the work
+Он ничего не делает / Він нічого не робить / [He isn't doing anything|He's not doing anything|He doesn't do anything|He does nothing|He is doing nothing|He's doing nothing]
+Давайте встретимся в библиотеке / Зустріньмося в бібліотеці / Let's meet [at|in] the library
+@ Прия из твоей группы / Прія з твоєї групи
+> We present on Thursday! Where shall we work? / Предложи встретиться в библиотеке / Запропонуй зустрітися в бібліотеці / Let's meet [at|in] the library
+> Perfect. What will you do? / Скажи, что возьмёшь вступление / Скажи, що візьмеш вступ / [I'll|I will] [take|do] the [introduction|intro]
+> And Mark? He hasn't answered for a week. / Скажи, что он ничего не делает / Скажи, що він нічого не робить / [He isn't doing anything|He's not doing anything|He doesn't do anything|He does nothing|He's doing nothing]
+> We'll talk to him. So, what else do we need? / Спроси, кто сделает слайды / Запитай, хто зробить слайди / [Who will|Who's going to|Who is going to] [make|do] the slides?
+
+# exchange / Учёба за границей / Навчання за кордоном / Поступить, оформиться, освоиться / Вступити, оформитися, освоїтися
+Я хочу подать заявление / Я хочу подати заяву / [I'd like|I want|I would like] to apply [|for this program|for the program]
+Какие документы нужны? / Які документи потрібні? / [What|Which] documents [do I need|do you need|are needed|are required]?
+Есть ли стипендия? / Чи є стипендія? / [Is there|Do you have|Do you offer] a scholarship?
+Когда начинается семестр? / Коли починається семестр? / When does the [semester|term] [start|begin]?
+Я учусь по обмену / Я навчаюся за обміном / [I'm|I am] an exchange student
+Меня приняли! / Мене прийняли! / [I got in|I was accepted|I've been accepted|I got accepted]!
+Сколько стоит обучение? / Скільки коштує навчання? / How much [is the tuition|does it cost|is tuition|are the tuition fees|are the fees]?
+Мне нужна справка для визы / Мені потрібна довідка для візи / I need a [letter|certificate|document] for my visa
+Я скучаю по дому / Я сумую за домом / [I'm homesick|I miss home|I miss my home]
+Я здесь уже три месяца / Я тут уже три місяці / [I've|I have] been here for three months / Началось раньше и длится: have been. / Почалося раніше й триває: have been.
+@ Анна из приёмной комиссии / Анна з приймальної комісії
+> Hello! How can I help you? / Скажи, что хочешь подать заявление / Скажи, що хочеш подати заяву / [|Hello|Hi] [I'd like|I want|I would like] to apply [|for this program|for the program]
+> Wonderful! The program is two years long. / Спроси, есть ли стипендия / Запитай, чи є стипендія / [Is there|Do you have|Do you offer] a scholarship?
+> Yes, for the ten best students. / Спроси, какие нужны документы / Запитай, які потрібні документи / [What|Which] documents [do I need|do you need|are needed|are required]?
+> Your diploma and two letters. / Спроси, когда начинается семестр / Запитай, коли починається семестр / When does the [semester|term] [start|begin]?
+
+# parttime / Первая подработка / Перший підробіток / Смена, график, зарплата / Зміна, графік, зарплата
+Вы ещё ищете сотрудников? / Ви ще шукаєте працівників? / Are you [still hiring|still looking for staff|still looking for people|still looking for workers|hiring]?
+У меня нет опыта, но я быстро учусь / У мене немає досвіду, але я швидко вчуся / I [have no|don't have any|don't have] experience but [I learn quickly|I'm a fast learner|I learn fast|I'm a quick learner]
+Я могу работать по выходным / Я можу працювати у вихідні / I can work [on|at] [weekends|the weekend|the weekends]
+Сколько вы платите в час? / Скільки ви платите за годину? / How much [do you pay|is it|is the pay] [per|an] hour?
+Когда я могу начать? / Коли я можу почати? / When can I start?
+Во сколько начинается моя смена? / О котрій починається моя зміна? / [When|What time] does my shift start?
+Можно поменяться сменами? / Можна помінятися змінами? / [Can|Could] [we|I] [swap|switch|change|trade] shifts?
+У меня завтра экзамен / У мене завтра іспит / [I have|I've got] an exam tomorrow
+Это моя первая работа / Це моя перша робота / [This|It] is my first job
+Когда день зарплаты? / Коли день зарплати? / When [is payday|do I get paid|do we get paid|is the payday]?
+@ Рита, менеджер пекарни / Рита, менеджерка пекарні
+> Hi! Are you here to buy something? / Спроси, ищут ли они ещё сотрудников / Запитай, чи шукають вони ще працівників / [|Hi|No] are you [still hiring|still looking for staff|still looking for people|still looking for workers|hiring]?
+> We are! Have you done this before? / Скажи, что опыта нет, но ты быстро учишься / Скажи, що досвіду немає, але ти швидко вчишся / [|No] I [have no|don't have any|don't have] experience but [I learn quickly|I'm a fast learner|I learn fast|I'm a quick learner]
+> I like that. When are you free? / Скажи, что можешь работать по выходным / Скажи, що можеш працювати у вихідні / I can work [on|at] [weekends|the weekend|the weekends]
+> Great, you're hired! / Спроси, когда можешь начать / Запитай, коли можеш почати / [|Thank you|Thanks] when can I start?
+`;
