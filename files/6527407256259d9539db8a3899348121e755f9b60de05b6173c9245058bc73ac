@@ -1,0 +1,535 @@
+export default String.raw`
+== base
+
+# thereis / Есть, находится / Є, розташовано / There is и there are: что где есть / There is і there are: що де є
+В комнате есть стол / У кімнаті є стіл / There's a table in the room
+Здесь много людей / Тут багато людей / There are [a lot of|many|lots of] people here
+Рядом есть банк? / Поруч є банк? / Is there a bank [nearby|near here]?
+Молока нет / Молока немає / There's no milk
+В доме три этажа / У будинку три поверхи / There are three floors in the [building|house]
+В супе муха! / У супі муха! / There's a fly in my soup!
+Тут были свободные места? / Тут були вільні місця? / Were there any free seats [|here]?
+Вчера не было света / Учора не було світла / There was no [power|electricity] yesterday
+Завтра будет собрание / Завтра будуть збори / [There will be|There'll be|There's] a meeting tomorrow
+Есть проблема / Є проблема / [There's|There is|We have] a problem
+@ Хозяйка квартиры / Господиня квартири
+> Hi! Do you have any questions about the flat? / Спроси, есть ли рядом банк / Запитай, чи є поруч банк / Is there a bank [nearby|near here]?
+> Yes, right on the corner. Is everything okay in the kitchen? / Скажи, что молока нет / Скажи, що молока немає / There's no milk
+> Oh, I'll bring some. Anything else? / Скажи, что вчера не было света / Скажи, що вчора не було світла / There was no [power|electricity] yesterday
+> Really? I'll call the electrician. / Скажи, что в комнате есть стол, но нет стула / Скажи, що в кімнаті є стіл, але немає стільця / There's a table in the room but [there's no|no] chair
+
+# whose / Чьё это / Чиє це / Мой, её, их: чья вещь / Мій, її, їхній: чия річ
+Чья это сумка? / Чия це сумка? / Whose bag is [this|that|it]?
+Это моё / Це моє / [It's|This is|That's] mine
+Это не твоё / Це не твоє / [It's|This is|That's] not yours
+Это машина моего брата / Це машина мого брата / [It's|This is|That's] my brother's car
+Её телефон на столе / Її телефон на столі / Her phone is on the table
+Их дом больше нашего / Їхній дім більший за наш / Their house is bigger than ours
+Это друг моей сестры / Це друг моєї сестри / [He's|This is|That's] my sister's friend
+Эти ключи твои? / Ці ключі твої? / Are these [keys yours|your keys]?
+У собаки грязные лапы / У собаки брудні лапи / The dog's paws are dirty
+Возьми мой, а не его / Візьми мій, а не його / Take mine not his
+@ Бюро находок в школе / Бюро знахідок у школі
+> Look at this pile of things! Whose bag is this? / Скажи, что это твоё / Скажи, що це твоє / [It's|This is|That's] mine
+> And these keys? Are they yours too? / Скажи, что это ключи твоей сестры / Скажи, що це ключі твоєї сестри / [They're|These are|They are] my sister's keys
+> Great. Is this red phone yours? / Скажи, что это не твоё / Скажи, що це не твоє / [It's|This is|That's] not mine
+> Then whose is it? / Скажи, что её телефон на столе / Скажи, що її телефон на столі / Her phone is on the table
+
+# howmany / Сколько и чуть-чуть / Скільки і трошки / Much, many, few, little / Much, many, few, little
+Сколько у тебя братьев? / Скільки в тебе братів? / How many brothers do you have?
+Сколько сахара положить? / Скільки цукру покласти? / How much sugar [do you want|would you like|should I add]?
+У нас мало времени / У нас мало часу / We [don't have much|have little|don't have a lot of] time
+У меня есть немного денег / У мене є трохи грошей / I have [a little|some|a bit of] money
+Осталось несколько яблок / Залишилося кілька яблук / There are [a few|some|several] apples left
+Слишком много соли / Забагато солі / [There's|It has|That's|] too much salt
+Слишком много машин / Забагато машин / [There are|] too many cars
+Хватит на всех / Вистачить на всіх / There's enough for everyone
+У него мало друзей / У нього мало друзів / He [has few|doesn't have many|has very few] friends
+Каждый раз одно и то же / Щоразу одне й те саме / [It's|] the same thing every time
+@ Готовим вместе / Готуємо разом
+> Let's cook! How many eggs do we need? / Скажи, что нужно три яйца / Скажи, що потрібно три яйця / We need three eggs
+> Good. And the salt? / Скажи, что соли слишком много / Скажи, що солі забагато / [There's|It has|That's|] too much salt
+> Oops! Do we have time to start again? / Скажи, что времени мало / Скажи, що часу мало / We [don't have much|have little|don't have a lot of] time
+> Okay, let's eat it like this. Is there enough? / Скажи, что хватит на всех / Скажи, що вистачить на всіх / [Yes there's|There's] enough for everyone
+
+# usedto / Раньше и теперь / Раніше і тепер / Used to: что изменилось / Used to: що змінилося
+Раньше я курил{|а} / Раніше я кури{в|ла} / I used to smoke
+Раньше мы жили в деревне / Раніше ми жили в селі / We used to live in [a|the] village
+Раньше я не любил{|а} овощи / Раніше я не люби{в|ла} овочі / I didn't use to like vegetables
+Ты раньше здесь работал{|а}? / Ти раніше тут працюва{в|ла}? / Did you use to work here?
+Он уже не играет в футбол / Він уже не грає у футбол / He doesn't play [football|soccer] [anymore|any more]
+Раньше тут был кинотеатр / Раніше тут був кінотеатр / There used to be a [cinema|movie theater] here
+Теперь всё иначе / Тепер усе інакше / [Everything is|Everything's|It's all] different now
+Я уже привык{|ла} / Я вже звик{|ла} / [I'm|I am|I got] used to it
+Я никак не привыкну к погоде / Я ніяк не звикну до погоди / I can't get used to the weather
+Старые добрые времена / Старі добрі часи / [The|] good old days
+@ Одноклассник через двадцать лет / Однокласник через двадцять років
+> Wow, is it really you? You look great! / Скажи, что раньше ты курил / Скажи, що раніше ти кури{в|ла} / I used to smoke
+> And now you run every day! Where did you live as a child? / Скажи, что вы жили в деревне / Скажи, що ви жили в селі / We [used to live|lived] in [a|the] village
+> I remember this street. What was in this building? / Скажи, что тут был кинотеатр / Скажи, що тут був кінотеатр / There [used to be|was] a [cinema|movie theater] here
+> Right! We went there every Sunday. / Скажи: старые добрые времена / Скажи: старі добрі часи / [The|] good old days
+
+# howlong / Как давно / Як давно / For, since и ago / For, since і ago
+Как давно ты учишь английский? / Як давно ти вчиш англійську? / How long have you been learning English?
+Я учу его два года / Я вчу її два роки / [I've|I have] been learning it for two years
+Мы женаты с мая / Ми одружені з травня / [We've|We have] been married since May
+Я жду уже час / Я чекаю вже годину / [I've|I have] been waiting for an hour
+Он ушёл десять минут назад / Він пішов десять хвилин тому / He left ten minutes ago
+С утра идёт дождь / Зранку йде дощ / [It's|It has] been raining since [|this] morning
+Мы сто лет не виделись / Ми сто років не бачилися / [We haven't|I haven't] seen [each other|you] [for|in] ages
+Когда ты переехал{|а}? / Коли ти переїха{в|ла}? / When did you move?
+Сколько это займёт? / Скільки це займе? / How long will it take?
+Я давно хотел{|а} тебе сказать / Я давно хоті{в|ла} тобі сказати / [I've|I have] wanted to tell you for a long time
+@ Коллега на обеде / Колега на обіді
+> Your English is good! How long have you been learning it? / Скажи, что учишь его два года / Скажи, що вчиш її два роки / [I've|I have] been learning it for two years
+> Impressive. Where is Mark? / Скажи, что он ушёл десять минут назад / Скажи, що він пішов десять хвилин тому / He left ten minutes ago
+> In this rain? / Скажи, что дождь идёт с утра / Скажи, що дощ іде зранку / [It's|It has] been raining since [|this] morning
+> I'll call a taxi for us then. / Спроси, сколько это займёт / Запитай, скільки це займе / How long will it take?
+
+# passive / Сделано, построено / Зроблено, збудовано / Пассивный залог без страха / Пасивний стан без страху
+Это сделано в Италии / Це зроблено в Італії / [It's|It is|It was|This is] made in Italy
+Дом построили в 1900 году / Будинок збудували в 1900 році / The house was built in nineteen hundred
+Мой велосипед украли / Мій велосипед вкрали / My bike [was|has been|got] stolen
+Меня пригласили на вечеринку / Мене запросили на вечірку / I was invited to [a|the] party
+Завтрак включён / Сніданок включено / Breakfast is included
+Здесь говорят по-английски / Тут говорять англійською / English is spoken here
+Книгу написала женщина / Книжку написала жінка / The book was written by a woman
+Рейс задержали / Рейс затримали / The flight [was|has been|is] delayed
+Заказ доставят завтра / Замовлення доставлять завтра / [The|Your] order will be delivered tomorrow
+Это нельзя починить / Це не можна полагодити / [It|This] can't be [fixed|repaired]
+@ Гид в старом доме / Гід у старому будинку
+> Welcome to our little museum. How old do you think this house is? / Скажи, что его построили в 1900 году / Скажи, що його збудували в 1900 році / It was built in nineteen hundred
+> Exactly! And look at this clock. / Скажи, что оно сделано в Италии / Скажи, що він зроблений в Італії / [It's|It is|It was|This is] made in Italy
+> Yes. Sadly, it doesn't work. / Спроси, можно ли его починить / Запитай, чи можна його полагодити / Can it be [fixed|repaired]?
+> We hope so. Any plans for tonight? / Скажи, что тебя пригласили на вечеринку / Скажи, що тебе запросили на вечірку / I was invited to [a|the] party
+
+# reported / Он сказал, что… / Він сказав, що… / Пересказать чужие слова / Переказати чужі слова
+Он сказал, что занят / Він сказав, що зайнятий / He said [|that] he [was|is] busy
+Она сказала, что позвонит / Вона сказала, що зателефонує / She said [|that] she [would|will|'d] call
+Мама велела купить хлеба / Мама сказала купити хліба / Mom told me to buy [|some] bread
+Врач велел не вставать / Лікар велів не вставати / The doctor told me [not to get up|to stay in bed]
+Они спросили, где я живу / Вони запитали, де я живу / They asked [|me] where I [live|lived]
+Он спросил, есть ли у меня машина / Він запитав, чи є в мене машина / He asked [|me] [if|whether] I [had|have] a car
+Что он тебе сказал? / Що він тобі сказав? / What did he [tell|say to] you?
+Говорят, он богат / Кажуть, він багатий / They say [|that] [he's|he is] rich
+Я же тебе говорил{|а}! / Я ж тобі каза{в|ла}! / I told you [so|]!
+Никому не говори / Нікому не кажи / Don't tell [anyone|anybody]
+@ Сестра хочет новостей / Сестра хоче новин
+> So, you talked to Tom? What did he say? / Скажи, что он занят / Скажи, що він зайнятий / He said [|that] he [was|is] busy
+> Again? And Anna? / Скажи, что она позвонит / Скажи, що вона зателефонує / She said [|that] she [would|will|'d] call
+> I knew it. Did mom say anything? / Скажи, что она велела купить хлеба / Скажи, що вона веліла купити хліба / She told me to buy [|some] bread
+> Okay. By the way, Tom has a new car! / Скажи: говорят, он богат / Скажи: кажуть, він багатий / They say [|that] [he's|he is] rich
+
+# tags / Правда же? / Правда ж? / Короткие вопросы в конце фразы / Короткі запитання наприкінці фрази
+Холодно, правда? / Холодно, правда? / [It's|It is] cold isn't it?
+Ты придёшь, да? / Ти прийдеш, так? / [You're|You are] coming aren't you?
+Она красивая, правда? / Вона гарна, правда? / [She's|She is] beautiful isn't she?
+Ты любишь кофе, да? / Ти любиш каву, так? / You like coffee don't you?
+Он не работает здесь, правда? / Він тут не працює, правда? / He doesn't work here does he?
+Мы встречались раньше, да? / Ми зустрічалися раніше, так? / [We've|We have] met before haven't we?
+Ты не забыл{|а}, правда? / Ти не забу{в|ла}, правда? / You didn't forget did you?
+Ты умеешь плавать, да? / Ти вмієш плавати, так? / You can swim can't you?
+Я тоже / Я теж / [Me too|So do I|So am I]
+Я тоже нет / Я теж ні / [Me neither|Neither do I|Neither am I]
+@ Попутчик на остановке / Попутник на зупинці
+> The bus is late again. / Скажи: холодно, правда? / Скажи: холодно, правда? / [It's|It is] cold isn't it?
+> Freezing! Your face looks familiar. / Скажи: мы встречались раньше, да? / Скажи: ми зустрічалися раніше, так? / [We've|We have] met before haven't we?
+> Yes, at Anna's party! I don't like loud parties. / Скажи: я тоже нет / Скажи: я теж ні / [Me neither|Neither do I]
+> There's a nice cafe here. / Скажи: ты любишь кофе, да? / Скажи: ти любиш каву, так? / You like coffee don't you?
+
+# sosuch / Такой, слишком, достаточно / Такий, занадто, досить / So, such, too, enough / So, such, too, enough
+Я так устал{|а}! / Я так втоми{вся|лася}! / [I'm|I am] so tired!
+Какой прекрасный день! / Який чудовий день! / What a [beautiful|lovely|wonderful] day!
+Он такой хороший человек / Він така гарна людина / [He's|He is] such a [nice|good] [person|man|guy]
+Кофе слишком горячий / Кава занадто гаряча / The coffee is too hot
+Ты недостаточно взрослый / Ти недостатньо дорослий / [You're|You are] not old enough
+Она слишком быстро говорит / Вона занадто швидко говорить / She [speaks|talks] too fast
+Было так темно, что я упал{|а} / Було так темно, що я впа{в|ла} / It was so dark that I fell
+Этого достаточно / Цього досить / [That's|It's|This is] enough
+Мне лень вставать / Мені ліньки вставати / [I'm|I am] too lazy to get up
+Не настолько плохо / Не настільки погано / [It's|] not that bad
+@ Подруга на прогулке / Подруга на прогулянці
+> Look at the sun! / Скажи, какой прекрасный день / Скажи, який чудовий день / What a [beautiful|lovely|wonderful] day!
+> Let's walk up to the castle! / Скажи, что ты так устал / Скажи, що ти так втоми{вся|лася} / [I'm|I am] so tired
+> Come on, have some coffee first. / Скажи, что он слишком горячий / Скажи, що вона занадто гаряча / [It's|It is|The coffee is] too hot
+> Then we'll wait. How is your new boss? / Скажи, что он такой хороший человек / Скажи, що він така гарна людина / [He's|He is] such a [nice|good] [person|man|guy]
+
+== world
+
+# ukraine / Рассказать об Украине / Розповісти про Україну / Когда спрашивают, откуда ты / Коли питають, звідки ти
+Украина в Восточной Европе / Україна у Східній Європі / Ukraine is in Eastern Europe
+Наша столица — Киев / Наша столиця — Київ / Our capital [|city] is Kyiv
+Я скучаю по дому / Я сумую за домом / [I miss home|I'm homesick|I miss my home]
+В Карпатах очень красиво / У Карпатах дуже гарно / The Carpathians are [very|really|so] beautiful
+Я из маленького города / Я з маленького міста / [I'm|I am|I come] from a small town
+Моя семья всё ещё там / Моя родина досі там / My family is still there
+Украинский и русский — разные языки / Українська й російська — різні мови / Ukrainian and Russian are different languages
+Спасибо за поддержку / Дякую за підтримку / [Thank you|Thanks] for your support
+Летом поля жёлтые от подсолнухов / Улітку поля жовті від соняшників / In summer the fields are yellow with sunflowers
+Приезжай в гости, когда станет безопасно / Приїжджай у гості, коли стане безпечно / Come [and|to] visit when [it's|it is] safe
+@ Новый знакомый / Новий знайомий
+> Where are you from? / Скажи, что ты из маленького города в Украине / Скажи, що ти з маленького міста в Україні / [I'm|I am|I come] from a small town in Ukraine
+> Oh! Is your family here too? / Скажи, что семья всё ещё там / Скажи, що родина досі там / My family is still there
+> I'm sorry. I hope they are safe. / Поблагодари за поддержку / Подякуй за підтримку / [Thank you|Thanks] for your support
+> What is the most beautiful place there? / Скажи, что в Карпатах очень красиво / Скажи, що в Карпатах дуже гарно / The Carpathians are [very|really|so] beautiful
+
+# holidays / Праздники / Свята / Рождество, Пасха, Новый год / Різдво, Великдень, Новий рік
+С Рождеством! / З Різдвом! / Merry Christmas!
+С Новым годом! / З Новим роком! / Happy New Year!
+Счастливой Пасхи! / Щасливого Великодня! / Happy Easter!
+Что вы обычно делаете на Рождество? / Що ви зазвичай робите на Різдво? / What do you usually do [at|for|on] Christmas?
+Мы собираемся всей семьёй / Ми збираємося всією родиною / [The whole family gets|We get] together
+Помоги мне украсить ёлку / Допоможи мені прикрасити ялинку / Help me decorate the [|Christmas] tree
+Мы красим яйца / Ми фарбуємо яйця / We [paint|color|dye] eggs
+Загадай желание / Загадай бажання / Make a wish
+Какие планы на праздники? / Які плани на свята? / [What are your|Any|Do you have any] plans for the holidays?
+За нас! / За нас! / [Here's to us|To us]!
+@ Соседка с печеньем / Сусідка з печивом
+> Merry Christmas! These cookies are for you. / Поздравь с Рождеством / Привітай із Різдвом / [Merry Christmas|Thank you Merry Christmas]!
+> Thank you! What do you usually do at Christmas? / Скажи, что собираетесь всей семьёй / Скажи, що збираєтеся всією родиною / [The whole family gets|We get] together
+> How nice. Is your tree ready? / Попроси помочь украсить её / Попроси допомогти прикрасити її / [Help me|Can you help me|Could you help me] decorate [it|the tree] [|please]
+> With pleasure! Look, a falling star! / Скажи загадать желание / Скажи загадати бажання / Make a wish
+
+== life
+
+# returns / Вернуть покупку / Повернути покупку / Чек, обмен и возврат денег / Чек, обмін і повернення грошей
+Я хочу это вернуть / Я хочу це повернути / [I'd like|I want|I would like] to return this
+Оно не работает / Воно не працює / It [doesn't|does not] work
+Вот чек / Ось чек / Here's the receipt
+Я потерял{|а} чек / Я загуби{в|ла} чек / I [lost|have lost|'ve lost] the receipt
+Можно обменять на другой размер? / Можна обміняти на інший розмір? / Can I [exchange|change|swap] it for [a different|another] size?
+Мне вернут деньги? / Мені повернуть гроші? / [Can I get|Will I get] [a refund|my money back]?
+Я его ни разу не носил{|а} / Я його жодного разу не носи{в|ла} / [I've|I have] never worn it
+Тут дырка / Тут дірка / [There's|There is|It has] a hole [here|in it]
+Сколько дней на возврат? / Скільки днів на повернення? / How many days do I have to return it?
+Мне не подошёл цвет / Мені не підійшов колір / The color [doesn't|didn't] suit me
+@ Касса возврата / Каса повернення
+> Hello, how can I help? / Скажи, что хочешь это вернуть / Скажи, що хочеш це повернути / [I'd like|I want|I would like] to return this
+> What's wrong with it? / Скажи, что тут дырка / Скажи, що тут дірка / [There's|There is|It has] a hole [here|in it]
+> Oh, I see. Do you have the receipt? / Дай чек / Дай чек / [Yes here's|Here's|Here is] the receipt
+> Thank you. Would you like another one? / Спроси, вернут ли деньги / Запитай, чи повернуть гроші / [Can I get|Will I get] [a refund|my money back]?
+
+# lostitem / Потерял вещь / Загубив річ / Искать телефон, ключи, кошелёк / Шукати телефон, ключі, гаманець
+Я не могу найти телефон / Я не можу знайти телефон / I can't find my phone
+Ты не видел{|а} мои ключи? / Ти не бачи{в|ла} мої ключі? / Have you seen my keys?
+Где ты видел{|а} его в последний раз? / Де ти бачи{в|ла} його востаннє? / Where did you last see it?
+Наверное, я оставил{|а} его в такси / Мабуть, я залиши{в|ла} його в таксі / I [probably left|must have left|think I left] it in [the|a] taxi
+Позвони мне на телефон / Зателефонуй мені на телефон / Call my phone
+Поищи под диваном / Пошукай під диваном / Look under the [sofa|couch]
+Он чёрный, в синем чехле / Він чорний, у синьому чохлі / [It's|It is] black with a blue case
+Там были все мои карты / Там були всі мої картки / All my cards were [in it|in there|there]
+Нашёл{|а}! / Знайш{ов|ла}! / [I found|Found] it!
+Какое облегчение / Яке полегшення / What a relief
+@ Бюро находок / Бюро знахідок
+> Lost and found, good morning. / Скажи, что не можешь найти телефон / Скажи, що не можеш знайти телефон / I can't find my phone
+> What does it look like? / Скажи, что он чёрный, в синем чехле / Скажи, що він чорний, у синьому чохлі / [It's|It is] black with a blue case
+> Where did you last see it? / Скажи, что, наверное, оставил в такси / Скажи, що, мабуть, залиши{в|ла} в таксі / I [probably left|must have left|think I left] it in [the|a] taxi
+> Wait a second. Is this yours? / Скажи: какое облегчение / Скажи: яке полегшення / [Yes what|What] a relief
+
+== trip
+
+# luggage / Пропал багаж / Зник багаж / Чемодан не приехал / Валіза не приїхала
+Мой чемодан не приехал / Моя валіза не приїхала / My [suitcase|bag|luggage] [didn't arrive|hasn't arrived|didn't come]
+Где выдача багажа? / Де видача багажу? / Where is [the|] baggage claim?
+Вот мой багажный талон / Ось мій багажний талон / Here's my [baggage|luggage] tag
+Это большой серый чемодан / Це велика сіра валіза / [It's|It is] a big [gray|grey] suitcase
+Мой чемодан сломали / Мою валізу зламали / My suitcase [is|was|has been] [broken|damaged]
+Когда вы его привезёте? / Коли ви її привезете? / When will you [bring|deliver] it?
+Там мои лекарства / Там мої ліки / My [medicine is|medication is|pills are] in it
+Вот адрес отеля / Ось адреса готелю / Here's [the address of my hotel|my hotel address|the hotel address]
+Кто-то взял мой по ошибке / Хтось узяв мою помилково / [Someone|Somebody] took mine by mistake
+Я хочу подать жалобу / Я хочу подати скаргу / [I'd like|I want|I would like] to [make|file] a complaint
+@ Стойка багажа / Стійка багажу
+> Good evening. What happened? / Скажи, что чемодан не приехал / Скажи, що валіза не приїхала / My [suitcase|bag|luggage] [didn't arrive|hasn't arrived|didn't come]
+> I'm sorry. Can you describe it? / Скажи, что он большой и серый / Скажи, що вона велика й сіра / [It's|It is] a big [gray|grey] suitcase
+> We'll find it. Do you need anything today? / Скажи, что там твои лекарства / Скажи, що там твої ліки / My [medicine is|medication is|pills are] in it
+> I understand. We'll do it as fast as we can. / Спроси, когда его привезут / Запитай, коли її привезуть / When will you [bring|deliver] it?
+
+# museum / Музей и билеты / Музей і квитки / Купить билет и не заблудиться / Купити квиток і не заблукати
+Два взрослых и один детский / Два дорослих і один дитячий / Two adults and one child [|please]
+Есть скидка для студентов? / Є знижка для студентів? / [Is there|Do you have] a student discount?
+До которого часа вы открыты? / До котрої ви відчинені? / [What time do you close|How late are you open|Until what time are you open]?
+Можно взять аудиогид? / Можна взяти аудіогід? / Can I [get|have|take] an audio guide?
+Здесь можно фотографировать? / Тут можна фотографувати? / Can [I|we] take [photos|pictures] here?
+С чего лучше начать? / З чого краще почати? / Where should [we|I] start?
+Эта картина мне нравится больше / Ця картина мені подобається більше / I like this [painting|picture] [more|better]
+Кто это нарисовал? / Хто це намалював? / Who painted [this|it]?
+Где выход? / Де вихід? / [Where's|Where is] the exit?
+Давай зайдём в сувенирный / Зайдімо до сувенірної / [Let's go to|Let's visit|Let's stop by] the gift shop
+@ Касса музея / Каса музею
+> Welcome! How many tickets? / Попроси два взрослых и один детский / Попроси два дорослих і один дитячий / Two adults and one child [|please]
+> That's thirty euros. / Спроси, есть ли скидка для студентов / Запитай, чи є знижка для студентів / [Is there|Do you have] a student discount?
+> Yes, five euros off. / Спроси, можно ли фотографировать / Запитай, чи можна фотографувати / Can [I|we] take [photos|pictures] [here|]?
+> Sure, but no flash, please. / Спроси, с чего начать / Запитай, з чого почати / Where should [we|I] start?
+
+== job
+
+# slides / Выступить с презентацией / Виступити з презентацією / От приветствия до вопросов / Від привітання до запитань
+Спасибо, что пришли / Дякую, що прийшли / [Thank you|Thanks] for coming
+Сегодня я расскажу о результатах / Сьогодні я розповім про результати / Today [I'll|I will|I'm going to] talk about [the|our] results
+Начнём с цифр / Почнімо з цифр / Let's start with the numbers
+Посмотрите на этот график / Подивіться на цей графік / [Look|Take a look|Please look] at this [chart|graph]
+Всем видно экран? / Усім видно екран? / Can everyone see the screen?
+Перейдём к следующему слайду / Перейдімо до наступного слайда / Let's move on to the next slide
+Как видите, продажи выросли / Як бачите, продажі зросли / As you can see sales [went up|have grown|grew|increased]
+Подведём итог / Підсумуймо / [To sum up|Let's sum up|Let me sum up]
+Есть вопросы? / Є запитання? / [Do you have any|Are there any|Any] questions?
+Хороший вопрос, я уточню / Гарне запитання, я уточню / Good question [I'll|I will] [check|find out]
+@ Начальница на репетиции / Керівниця на репетиції
+> Okay, show me how you begin. / Поблагодари, что пришли / Подякуй, що прийшли / [Thank you|Thanks] for coming
+> Good. And then? / Скажи, что расскажешь о результатах / Скажи, що розповіси про результати / Today [I'll|I will|I'm going to] talk about [the|our] results
+> Now the chart. / Скажи, что продажи выросли / Скажи, що продажі зросли / As you can see sales [went up|have grown|grew|increased]
+> Excellent. And at the end? / Спроси, есть ли вопросы / Запитай, чи є запитання / [Do you have any|Are there any|Any] questions?
+
+# angryclient / Недовольный клиент / Незадоволений клієнт / Успокоить и решить / Заспокоїти й вирішити
+Мне очень жаль, что так вышло / Мені дуже шкода, що так сталося / [I'm|I am] [so|very|really] sorry [about this|about that|this happened]
+Я понимаю, почему вы злитесь / Я розумію, чому ви сердитеся / I understand why [you're|you are] [angry|upset]
+Расскажите, что случилось / Розкажіть, що сталося / [Tell me|Please tell me|Can you tell me] what happened
+Это наша ошибка / Це наша помилка / [It's|It was|This is|That's] our [mistake|fault]
+Дайте мне минуту проверить / Дайте мені хвилину перевірити / Give me a minute to check
+Мы вернём вам деньги / Ми повернемо вам гроші / [We'll|We will] [refund you|give you a refund|give you your money back]
+Я лично это проконтролирую / Я особисто це проконтролюю / [I'll|I will] [take care of it|handle it|see to it] [personally|myself]
+Замену отправим сегодня / Заміну надішлемо сьогодні / [We'll|We will] send [a replacement|you a replacement] today
+Могу я ещё чем-то помочь? / Чи можу я ще чимось допомогти? / [Is there anything else I can|Can I] help you with [|anything else]?
+Спасибо за терпение / Дякую за терпіння / [Thank you|Thanks] for your patience
+@ Клиент по телефону / Клієнт телефоном
+> This is terrible! My order is broken! / Извинись, что так вышло / Вибач, що так сталося / [I'm|I am] [so|very|really] sorry [about this|about that|this happened]
+> I waited two weeks for it! / Скажи, что понимаешь, почему он злится / Скажи, що розумієш, чому він сердиться / I understand why [you're|you are] [angry|upset]
+> So what are you going to do? / Скажи, что замену отправите сегодня / Скажи, що заміну надішлете сьогодні / [We'll|We will] send [a replacement|you a replacement] today
+> Well, okay then. / Поблагодари за терпение / Подякуй за терпіння / [Thank you|Thanks] for your patience
+
+== live
+
+# fillers / Слова, чтобы подумать / Слова, щоб подумати / Не молчать, пока ищешь слово / Не мовчати, поки шукаєш слово
+Дай подумать / Дай подумати / Let me think
+Как бы это сказать… / Як би це сказати… / How [do|can|should] I put [this|it]?
+Знаешь, что я имею в виду? / Знаєш, що я маю на увазі? / [Do you|You|] know what I mean?
+В общем, мы опоздали / Одним словом, ми запізнилися / Anyway we were late
+Честно говоря, мне всё равно / Чесно кажучи, мені байдуже / [To be honest|Honestly] I don't [care|mind]
+Кстати, как мама? / До речі, як мама? / By the way [how's|how is] your [mom|mum|mother]?
+Вылетело из головы / Вилетіло з голови / It slipped my mind
+Слово вертится на языке / Слово крутиться на язиці / [It's|The word is] on the tip of my tongue
+То есть ты согласен? / Тобто ти згоден? / So [you|do you] agree?
+Насколько я знаю, да / Наскільки я знаю, так / As far as I know yes
+@ Друг задаёт вопрос / Друг ставить запитання
+> What's the name of that actor? / Скажи: дай подумать / Скажи: дай подумати / Let me think
+> The tall one, from the space movie! / Скажи, что слово вертится на языке / Скажи, що слово крутиться на язиці / [It's|The word is] on the tip of my tongue
+> Never mind. Did you buy the tickets? / Скажи, что вылетело из головы / Скажи, що вилетіло з голови / [Sorry it|It] slipped my mind
+> Oh no! Is the cinema open tomorrow? / Скажи: насколько я знаю, да / Скажи: наскільки я знаю, так / As far as I know yes
+
+# idioms2 / Ещё живые выражения / Ще живі вислови / Так говорят в сериалах / Так кажуть у серіалах
+Я на седьмом небе / Я на сьомому небі / [I'm|I am] [on cloud nine|over the moon]
+Это стоит целое состояние / Це коштує цілий статок / It costs [a fortune|an arm and a leg]
+Раз в сто лет / Раз на сто років / Once in a blue moon
+Давай начистоту / Кажімо відверто / [Let's|I'll|Let me] be [honest|straight]
+Не суди по обложке / Не суди за обкладинкою / Don't judge a book by its cover
+Мяч на твоей стороне / Тепер вирішувати тобі / The ball is in your court
+Ты попал{|а} в точку / Ти влучи{в|ла} в точку / You [hit|'ve hit] the nail on the head
+Я валюсь с ног / Я падаю з ніг / [I'm|I am] [dead on my feet|exhausted]
+Лучше перестраховаться / Краще перестрахуватися / Better safe than sorry
+Поживём — увидим / Поживемо — побачимо / [We'll see|Let's wait and see|Time will tell]
+@ Подруга после экзамена / Подруга після іспиту
+> You passed! How do you feel? / Скажи, что на седьмом небе / Скажи, що на сьомому небі / [I'm|I am] [on cloud nine|over the moon]
+> Let's celebrate! How about that new restaurant? / Скажи, что это стоит целое состояние / Скажи, що це коштує цілий статок / It costs [a fortune|an arm and a leg]
+> True. Do you think we need to book a table? / Скажи: лучше перестраховаться / Скажи: краще перестрахуватися / Better safe than sorry
+> Will the others come? / Скажи: поживём — увидим / Скажи: поживемо — побачимо / [We'll see|Let's wait and see|Time will tell]
+
+== craft
+
+# farmer / Ферма и сбор урожая / Ферма і збір урожаю / Работа в поле и в теплице / Робота в полі й теплиці
+Во сколько начинаем завтра? / О котрій починаємо завтра? / What time do we start tomorrow?
+Какие ягоды собирать? / Які ягоди збирати? / Which berries [should I|do I] pick?
+Берите только спелые / Беріть тільки стиглі / [Pick|Take] only the ripe ones
+Ящик полный / Ящик повний / The box is full
+Куда ставить ящики? / Куди ставити ящики? / Where [do|should] I put the boxes?
+Надо полить теплицу / Треба полити теплицю / We need to water the greenhouse
+Нам платят за килограмм? / Нам платять за кілограм? / Do we get paid [by the|per] [kilo|kilogram]?
+Осторожно, трактор! / Обережно, трактор! / [Watch out|Be careful|Look out] [|there's] a tractor!
+Мне нужны перчатки и вода / Мені потрібні рукавиці й вода / I need gloves and water
+Сегодня слишком жарко для работы / Сьогодні надто спекотно для роботи / [It's|It is] too hot to work today
+@ Бригадир на ферме / Бригадир на фермі
+> Morning! Are you ready for the field? / Скажи, что нужны перчатки и вода / Скажи, що потрібні рукавиці й вода / I need gloves and water
+> Here you go. Today we pick strawberries. / Спроси, какие собирать / Запитай, які збирати / Which [ones|berries] [should I|do I] pick?
+> Only the red ones, please. / Скажи, что ящик полный / Скажи, що ящик повний / [The|My] box is full
+> Already? You're fast! / Спроси, куда ставить ящики / Запитай, куди ставити ящики / Where [do|should] I put the boxes?
+
+# electrician / Электрик и сантехник / Електрик і сантехнік / Вызов на дом / Виклик додому
+Что именно не работает? / Що саме не працює? / What exactly [isn't working|doesn't work]?
+Сначала я отключу ток / Спочатку я вимкну струм / First [I'll|I will] turn off the [power|electricity]
+Не трогайте провод / Не чіпайте дріт / Don't touch the [wire|cable]
+Кран протекает / Кран протікає / The [tap|faucet] is leaking
+Надо заменить розетку / Треба замінити розетку / [I|We] need to replace the [socket|outlet]
+Труба забилась / Труба забилася / The pipe is [blocked|clogged]
+Это займёт около часа / Це займе близько години / [It'll|It will] take about an hour
+Деталь придётся заказать / Деталь доведеться замовити / [I'll|I will|We'll] have to order the part
+С вас восемьдесят фунтов / З вас вісімдесят фунтів / [That's|That'll be|It's] eighty pounds
+Готово, проверяйте / Готово, перевіряйте / [It's done|Done|All done] [you can check it|please check|check it]
+@ Клиентка на кухне / Клієнтка на кухні
+> Thank you for coming so quickly! / Спроси, что именно не работает / Запитай, що саме не працює / What exactly [isn't working|doesn't work]?
+> The light, and this socket is hot. / Скажи, что сначала отключишь ток / Скажи, що спочатку вимкнеш струм / First [I'll|I will] turn off the [power|electricity]
+> Is it dangerous? / Скажи не трогать провод / Скажи не чіпати дріт / Don't touch the [wire|cable]
+> How long will it take? / Скажи, что около часа / Скажи, що близько години / [It'll take|It will take|] about an hour
+
+== fun
+
+# fishing / Рыбалка / Риболовля / Удочка, наживка и терпение / Вудка, наживка і терпіння
+Клюёт! / Клює! / [I've got|I have] a bite!
+Рыба сорвалась / Риба зірвалася / The fish got away
+Какая наживка лучше? / Яка наживка краща? / [Which|What] bait is [better|best]?
+Говори тише, рыбу спугнёшь / Говори тихіше, рибу сполохаєш / [Keep quiet|Be quiet|Speak quietly] [you'll|you will] scare the fish
+Я поймал{|а} вот такую! / Я спійма{в|ла} отаку! / I caught one this big!
+Мы встали в четыре утра / Ми встали о четвертій ранку / We got up at four in the morning
+Отпусти маленькую / Відпусти маленьку / Let the [little|small] one go
+Здесь нужна лицензия? / Тут потрібна ліцензія? / Do [I|you|we] need a [license|permit] here?
+Леска запуталась / Волосінь заплуталася / The line is tangled
+Лучше плохой день на рыбалке, чем хороший на работе / Краще поганий день на риболовлі, ніж добрий на роботі / A bad day fishing is better than a good day at work
+@ Рыбак у озера / Рибалка біля озера
+> Good morning! Any luck? / Скажи, что рыба сорвалась / Скажи, що риба зірвалася / The fish got away
+> It happens. What are you using? / Спроси, какая наживка лучше / Запитай, яка наживка краща / [Which|What] bait is [better|best]?
+> Bread works well here. Look at your line! / Скажи, что клюёт / Скажи, що клює / [I've got|I have] a bite!
+> Slowly, slowly! Oh, it's a small one. / Скажи отпустить маленькую / Скажи відпустити маленьку / [Let's let|Let] the [little|small] one go
+
+# dance / Танцы / Танці / Урок, ритм и вечеринка / Урок, ритм і вечірка
+Потанцуем? / Потанцюємо? / [Shall we|Would you like to|Do you want to] dance?
+Я не умею танцевать / Я не вмію танцювати / I can't dance
+Просто слушай музыку / Просто слухай музику / Just listen to the music
+Шаг вправо, шаг влево / Крок праворуч, крок ліворуч / [One step|Step] to the right [one step|step] to the left
+Ой, я наступил{|а} тебе на ногу / Ой, я наступи{в|ла} тобі на ногу / [Sorry|Oops] I stepped on your foot
+Покажи ещё раз, помедленнее / Покажи ще раз, повільніше / Show me again [slowly|more slowly]
+У тебя отлично получается / У тебе чудово виходить / [You're|You are] doing great
+Обожаю эту песню! / Обожнюю цю пісню! / I love this song!
+У меня закружилась голова / У мене запаморочилося в голові / [I'm|I am|I feel] dizzy
+Мы танцевали всю ночь / Ми танцювали всю ніч / We danced all night [|long]
+@ Партнёр на уроке / Партнер на уроці
+> Hi! Is it your first lesson? / Скажи, что не умеешь танцевать / Скажи, що не вмієш танцювати / [Yes I|I] can't dance
+> Don't worry. One, two, three, turn! / Извинись: наступил на ногу / Вибач: наступи{в|ла} на ногу / [Sorry|Oops] I stepped on your foot
+> It's okay! Let's try again. / Попроси показать помедленнее / Попроси показати повільніше / Show me again [slowly|more slowly] [|please]
+> See? Much better! / Скажи, что обожаешь эту песню / Скажи, що обожнюєш цю пісню / I love this song!
+
+# chess / Шахматы / Шахи / Партия с другом / Партія з другом
+Сыграем партию? / Зіграємо партію? / [Shall we|Do you want to|Let's] play a game [|of chess]?
+Ты играешь белыми / Ти граєш білими / You [play|are playing|'re playing] white
+Твой ход / Твій хід / [It's|] your [move|turn]
+Шах! / Шах! / Check!
+Шах и мат / Шах і мат / Checkmate
+Я не заметил{|а} коня / Я не поміти{в|ла} коня / I didn't [notice|see] the knight
+Дай мне подумать / Дай мені подумати / [Let me|Give me time to] think [about it|]
+Можно переходить? / Можна переходити? / Can I take [that|it|my move] back?
+Ничья? / Нічия? / [Is it a|A] draw?
+Реванш! / Реванш! / [I want a|Let's have a|] rematch!
+@ Старик в парке / Дідусь у парку
+> Hello, young friend. Do you play? / Предложи сыграть партию / Запропонуй зіграти партію / [Shall we|Do you want to|Let's] play a game [|of chess]?
+> With pleasure. You play white. / Попроси дать подумать / Попроси дати подумати / Let me think
+> Take your time. Ha, I take your queen! / Скажи, что не заметил коня / Скажи, що не поміти{в|ла} коня / I didn't [notice|see] the knight
+> Checkmate, my friend! / Потребуй реванш / Вимагай реваншу / [I want a|Let's have a|] rematch!
+
+== kids
+
+# kidschool / Я иду в школу / Я йду до школи / Рюкзак, класс, учитель / Рюкзак, клас, учитель
+Это мой рюкзак / Це мій рюкзак / This is my [backpack|schoolbag|bag]
+Можно выйти? / Можна вийти? / [Can|May] I go out?
+Мою учительницу зовут Анна / Мою вчительку звати Анна / My teacher's name is Anna
+Я сижу у окна / Я сиджу біля вікна / I sit [by|near|next to] the window
+Дай, пожалуйста, ластик / Дай, будь ласка, гумку / [Can you|] give me [an|the] [eraser|rubber] please
+Я знаю буквы / Я знаю літери / I know [the|my|] letters
+Два плюс два — четыре / Два плюс два — чотири / Two plus two is four
+Я поднимаю руку / Я піднімаю руку / I [raise|put up] my hand
+Звонок! Пора домой / Дзвінок! Час додому / [The bell|There's the bell] time to go home
+Мне нравится моя школа / Мені подобається моя школа / I like my school
+@ Бабушка спрашивает / Бабуся запитує
+> How was your first day at school? / Скажи, что тебе нравится твоя школа / Скажи, що тобі подобається твоя школа / I like my school
+> Wonderful! Who is your teacher? / Скажи, что её зовут Анна / Скажи, що її звати Анна / [My teacher's|Her] name is Anna
+> And where do you sit? / Скажи, что у окна / Скажи, що біля вікна / I sit [by|near|next to] the window
+> Can you count? / Скажи, сколько будет два плюс два / Скажи, скільки буде два плюс два / Two plus two is four
+
+# kidfeel / Мне весело, мне грустно / Мені весело, мені сумно / Назвать, что чувствуешь / Назвати, що відчуваєш
+Мне весело! / Мені весело! / [I'm|I am] [having fun|happy]!
+Мне грустно / Мені сумно / [I'm|I am|I feel] sad
+Я сержусь / Я серджуся / [I'm|I am] angry
+Мне страшно / Мені страшно / [I'm|I am] scared
+Обними меня / Обійми мене / [Give me a hug|Hug me]
+Она забрала мою игрушку / Вона забрала мою іграшку / She took my toy
+Прости меня / Пробач мені / [I'm|I am|] sorry
+Давай помиримся / Мирімося / Let's [make up|be friends again]
+Не плачь / Не плач / Don't cry
+У меня болит коленка / У мене болить коліно / My knee hurts
+@ Мама / Мама
+> Oh, sweetie, what's wrong? / Скажи, что тебе грустно / Скажи, що тобі сумно / [I'm|I am|I feel] sad
+> Why? What happened? / Скажи, что она забрала твою игрушку / Скажи, що вона забрала твою іграшку / She took my toy
+> I see. Do you need something? / Попроси обнять / Попроси обійняти / [Give me a hug|Hug me] [|please]
+> Of course! And what can you tell your friend? / Скажи: давай помиримся / Скажи: мирімося / Let's [make up|be friends again]
+
+== tale
+
+# talepirate / Пиратский корабль / Піратський корабель / Карта, буря и сокровища / Карта, буря і скарби
+Поднять паруса! / Підняти вітрила! / Raise the sails!
+У меня есть карта / У мене є карта / I have a map
+Крестиком отмечено место / Хрестиком позначено місце / X marks the spot
+Впереди остров! / Попереду острів! / [Island|There's an island] ahead!
+Начинается буря / Починається буря / [A|The] storm is coming
+Все на палубу! / Усі на палубу! / [Everyone|All hands] on deck!
+Мы нашли сокровище! / Ми знайшли скарб! / We found the treasure!
+Сундук пуст! / Скриня порожня! / The chest is empty!
+Кто-то был здесь до нас / Хтось був тут до нас / [Someone|Somebody] was here before us
+Попугай всё знает / Папуга все знає / The parrot knows everything
+@ Капитан корабля / Капітан корабля
+> Arr! Who are you, and why are you on my ship? / Скажи, что у тебя есть карта / Скажи, що в тебе є карта / I have a map
+> A map! Where is the treasure? / Скажи, что место отмечено крестиком / Скажи, що місце позначено хрестиком / X marks the spot
+> Look, the sky is black! / Скажи, что начинается буря / Скажи, що починається буря / [A|The] storm is coming
+> We made it! Now open the chest! / Скажи, что сундук пуст / Скажи, що скриня порожня / The chest is empty!
+
+# taleisland / Один на острове / Сам на острові / Выжить и спастись / Вижити і врятуватися
+Где я? / Де я? / Where am I?
+Здесь никого нет / Тут нікого немає / [There's|There is] [no one|nobody] here
+Надо найти воду / Треба знайти воду / I [need|have] to find water
+Я построю шалаш / Я збудую курінь / [I'll|I will] build a [shelter|hut]
+Как развести огонь? / Як розвести вогонь? / How do I [make|start] a fire?
+Ночью было холодно / Уночі було холодно / It was cold at night
+Что это за следы? / Що це за сліди? / What are these [footprints|tracks]?
+Я здесь не один / Я тут не сам / [I'm|I am] not alone here
+Я вижу корабль! / Я бачу корабель! / I [can see|see] a ship!
+Помогите! Я здесь! / Допоможіть! Я тут! / Help [I'm|I am] [|over] here!
+@ Голос по рации / Голос по рації
+> Hello? Can anyone hear me? / Крикни: помогите, я здесь / Крикни: допоможіть, я тут / Help [I'm|I am] [|over] here!
+> We hear you! Are you alone? / Скажи, что здесь никого нет / Скажи, що тут нікого немає / [There's|There is] [no one|nobody] here
+> Stay calm. How was the night? / Скажи, что ночью было холодно / Скажи, що вночі було холодно / It was cold at night
+> Hold on, we are very close now! / Скажи, что видишь корабль / Скажи, що бачиш корабель / I [can see|see] a ship!
+
+== pupil
+
+# project / Проект в группе / Проєкт у групі / Разделить работу и сдать вовремя / Поділити роботу і здати вчасно
+Кто хочет быть в моей команде? / Хто хоче бути в моїй команді? / Who wants to be [on|in] my team?
+Давай разделим работу / Поділімо роботу / Let's [divide|split] the work
+Я сделаю картинки / Я зроблю картинки / [I'll|I will] [do|make] the pictures
+Ты напишешь текст? / Ти напишеш текст? / [Will you|Can you|Could you] write the text?
+Когда надо сдать? / Коли треба здати? / When is it due?
+Он ничего не делает / Він нічого не робить / He [doesn't do|isn't doing|is not doing] anything
+Созвонимся вечером? / Зідзвонимося ввечері? / [Shall we|Can we|Let's] [call each other|have a call|talk] [tonight|this evening|in the evening]?
+Я скину ссылку в чат / Я скину посилання в чат / [I'll|I will] send the link [in|to] the chat
+Кто будет выступать? / Хто виступатиме? / [Who's|Who is] going to present?
+Мы справились! / Ми впоралися! / We did it!
+@ Одноклассница / Однокласниця
+> We have a big project. What do we do first? / Предложи разделить работу / Запропонуй поділити роботу / Let's [divide|split] the work
+> Good idea. I can write the text. / Скажи, что сделаешь картинки / Скажи, що зробиш картинки / [I'll|I will] [do|make] the pictures
+> Great! I found a cool site. / Попроси скинуть ссылку в чат / Попроси скинути посилання в чат / [Can you send|Send|Please send] the link [in|to] the chat
+> Done! And who will speak? I'm shy. / Скажи, что будешь выступать ты / Скажи, що виступатимеш ти / [I'll|I will] [present|do it|speak]
+
+== calm
+
+# walkwell / Самочувствие и прогулки / Самопочуття і прогулянки / Сон, спина и свежий воздух / Сон, спина і свіже повітря
+Я гуляю каждое утро / Я гуляю щоранку / I [go for a walk|walk|take a walk] every morning
+Сегодня спина болит меньше / Сьогодні спина болить менше / My back hurts less today
+Я плохо сплю в полнолуние / Я погано сплю в повню / I sleep badly [when there's a full moon|during a full moon]
+Давай посидим на скамейке / Посидьмо на лавці / Let's sit on [the|a] bench
+Не спеши, у нас много времени / Не поспішай, у нас багато часу / [Don't rush|Take your time|Don't hurry] we have [plenty of|a lot of|lots of] time
+Врач посоветовал больше ходить / Лікар порадив більше ходити / [My|The] doctor told me to walk more
+Я пью меньше кофе / Я п'ю менше кави / [I'm drinking|I drink] less coffee
+Свежий воздух помогает / Свіже повітря допомагає / Fresh air helps
+Возраст — это просто цифра / Вік — це просто цифра / Age is just a number
+Я чувствую себя на тридцать / Я почуваюся на тридцять / I feel [thirty|like I'm thirty]
+@ Соседка в парке / Сусідка в парку
+> Good morning! You are here again! / Скажи, что гуляешь каждое утро / Скажи, що гуляєш щоранку / I [go for a walk|walk|take a walk] every morning
+> Good for you! How is your back? / Скажи, что сегодня болит меньше / Скажи, що сьогодні болить менше / [It|My back] hurts less today
+> I'm glad. Shall we rest a little? / Предложи посидеть на скамейке / Запропонуй посидіти на лавці / Let's sit on [the|a] bench
+> You look so young! / Скажи, что возраст — просто цифра / Скажи, що вік — просто цифра / Age is just a number
+`;

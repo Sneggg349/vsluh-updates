@@ -1,0 +1,1148 @@
+import { SECTIONS, UNITS, PHRASES, TALKS } from './content.js';
+import { GROUPS, SETS, WORDS } from './words.js';
+import { IPA, SAME } from './ipa.js';
+import { gloss } from './gloss.js';
+import { STORIES } from './stories.js';
+import { SOUNDS, heardWord } from './sounds.js';
+import { LEVEL, levelOf } from './level.js';
+import { STAGES, STEPS, COURSE } from './course.js';
+import { MONO } from './mono.js';
+import { byLetters } from './read.js';
+import { check, checkBest, expand, sample, tokens, schedule, weave, matches, isDue, isWeak, requeue, dayKey, streak, bridge, plural, gendered, shuffle, spoken, ipa, wordAnswers, faults, DAY } from './engine.js';
+import { native, canListen, listen, stopListening, speak, hush, awake, on } from './voice.js';
+import { ART } from './art.js';
+import { UK } from './lang.js';
+import { VERSION } from './version.js';
+
+const N = window.Native;
+const KEY = 'vsluh.v1';
+const fresh = () => ({ cards: {}, days: {}, code: '', proUntil: 0, slow: false, read: 'letters', path: '', course: {}, errors: {}, mono: {}, lessons: 0, set: '', goal: 10, best: 0, best2: 0, spare: 1, kept: [], badges: {}, stories: {}, sounds: {}, level: -1, dialogs: {}, own: [], likes: [], lang: '', fem: false, remind: { on: false, time: '19:00' } });
+let db = fresh();
+try { db = { ...db, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { /* повреждённые данные — начинаем заново */ }
+if (db.lang && !db.path) Object.assign(db, { path: db.likes.includes('zero') || db.level === 0 ? 'zero' : 'some', read: db.ipa === false ? 'none' : 'ipa' }); // прогресс из версий до 0.11
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* приватный режим */ } };
+const guess = /^uk/i.test(navigator.language) ? 'uk' : 'ru';
+
+let server = { ai: false, price: '399 ₽ в месяц', payUrl: '' };
+let store = { pro: false, ready: false, offers: [] }; // состояние покупок Google Play
+let S = { view: db.lang ? 'home' : 'hello' };
+let byText = !canListen; // чем человек отвечал в последний раз
+
+/* ---------- Мелочи ---------- */
+
+const app = document.getElementById('app');
+const $ = (q) => app.querySelector(q);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const lang = () => db.lang || guess;
+// Тексты в коде русские, украинские лежат в lang.js
+const t = (ru, ...args) => ((lang() === 'uk' && UK[ru]) || ru).replace(/#(\d)/g, (_, i) => args[i]);
+const L = (x) => gendered(typeof x === 'string' ? x : x?.[lang()] ?? '', db.fem);
+const count = (n, one, few, many) => `${n} ${t(plural(n, one, few, many))}`;
+const phrases = (n) => count(n, 'фразу', 'фразы', 'фраз');
+const isPro = () => store.pro || db.proUntil > Date.now();
+const open = (u) => u.free || isPro();
+// «Знаешь» — вспомнил не только в день знакомства, но и потом
+const boxOf = (x) => db.cards[x.id]?.box ?? 0;
+const known = (u) => u.phrases.filter((x) => boxOf(x) > 1).length;
+// Слово показываем как в словаре, с маленькой буквы, фразу с большой
+const enOf = (x) => (x.word ? expand(x.en)[0] : sample(x.en));
+const all = () => [...PHRASES, ...COURSE, ...WORDS, ...db.own];
+// Транскрипция и слова, на которые можно нажать
+const ipaText = (en) => { const s = db.read === 'none' ? '' : ipa(en, IPA); return s && db.read === 'letters' ? byLetters(s, lang()) : s; };
+const ipaLine = (en) => { const s = ipaText(en); return s && `<p class="ipa" aria-hidden="true">${s}</p>`; };
+const tap = (en) => en.split(' ').map((w) => { const k = spoken(w).join(' '); return k ? `<button type="button" class="w" data-act="word" data-id="${esc(k)}">${esc(w)}</button>` : esc(w); }).join(' ');
+const GLOSS = '<p class="gloss" id="gloss" aria-live="polite"></p>';
+const say = (text, onEnd, who) => speak(text, { rate: db.slow ? 0.7 : 0.95, onEnd, who });
+const secs = (ms) => (ms / 1000).toFixed(1).replace('.', ',');
+const today = () => (db.days[dayKey(Date.now())] ??= { words: 0, answers: 0, done: 0, think: [] });
+const doneToday = () => db.days[dayKey(Date.now())]?.done ?? 0;
+const tick = () => { const d = today(); d.done = (d.done ?? 0) + 1; };
+const bump = (k) => { const n = (today().n ??= {}); n[k] = (n[k] ?? 0) + 1; };
+const isNew = (x) => !db.cards[x.id];
+// Картинки помощника и разделов: пока файла нет, место просто не занимается
+const LIKE = {}; // раздел без своей картинки может взять чужую: 's-новый': 's-world'
+const art = (id, cls = '', name = ART.includes(id) ? id : LIKE[id]) => (ART.includes(name) ? `<img class="art ${cls}" src="/art/${name}.webp" alt="" width="240" height="240">` : '');
+const failText = (code) => ({
+  'not-allowed': native ? t('Нет доступа к микрофону. Разреши его в настройках телефона или отвечай текстом.') : t('Нет доступа к микрофону. Разреши его в настройках браузера или отвечай текстом.'),
+  'service-not-allowed': native ? t('На телефоне нет распознавания речи. Установи приложение Google или отвечай текстом.') : t('Этот браузер не распознаёт речь. Открой сайт в Chrome или Safari либо отвечай текстом.'),
+  'audio-capture': t('Микрофон не найден. Можно ответить текстом.'),
+  network: t('Распознаванию нужен интернет. Можно ответить текстом.'),
+  language: t('На телефоне нет английского для распознавания речи. Скачай его в настройках приложения Google или отвечай текстом.'),
+  'no-speech': t('Ничего не слышно. Нажми на микрофон и попробуй ещё раз.'),
+}[code] ?? t('Микрофон не сработал. Попробуй ещё раз или ответь текстом.'));
+
+const I = {
+  mic: '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>', sound: '<path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500H4ZM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/>',
+  gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  lock: '<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>', go: '<path d="M5 12h14M13 6l6 6-6 6"/>', find: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/>',
+  back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', check: '<path d="m5 12.5 4.5 4.500L19 7.500"/>', down: '<path d="m7 10 5 5 5-5"/>',
+  home: '<path d="M4 11.500 12 5l8 6.500V19H4z"/><path d="M10 19v-5h4v5"/>', course: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+  topics: '<path d="M4 5h16v11H11l-4 3.500V16H4z"/>', words: '<path d="M5 5h10v14H5zM15 7.500l4 1-2.500 10.500"/><path d="M8 9.500h4"/>', train: '<path d="M4 9.500v5M7 7v10M17 7v10M20 9.500v5M7 12h10"/>',
+  book: '<path d="M12 7v12M12 7C10 5.500 7 5 4 5.500v12c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-12C17 5 14 5.500 12 7Z"/>', ear: '<path d="M7 10a5 5 0 0 1 10 0c0 3-3 4-3 7a2.500 2.500 0 0 1-4.500 1.500M10 10a2 2 0 0 1 4 0"/>', time: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.500 2M9.500 3h5"/>',
+  pairs: '<path d="M4 5h9v10H4zM16 9h4v10h-9v-1"/>', wave: '<path d="M4 10v4M8 7v10M12 9v6M16 5v14M20 10v4"/>', build: '<path d="M4 5h7v6H4zM13 5h7v6h-7zM8 13h8v6H8z"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+  play: '<path d="M8 5.500v13l10.500-6.500Z"/>', pause: '<path d="M8.500 5.500v13M15.500 5.500v13"/>',
+};
+const icon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const btn = (act, label, cls = '', extra = '') => `<button type="button" class="${cls}" data-act="${act}" ${extra}>${label}</button>`;
+const iconBtn = (act, name, label) => btn(act, icon(name), 'icon', `aria-label="${label}"`);
+const say2 = (ru) => gendered(t(ru), db.fem);
+// Картинка предмета, а пока её нет — линейный значок
+const pic = (name, ic) => (ART.includes(name) ? art(name, 'thing') : `<span class="tile2">${icon(ic)}</span>`);
+const pageTop = (title, extra = '') => `<header class="top">${iconBtn('back', 'back', t('Назад'))}<h1>${title}</h1>${extra}</header>`;
+const lessonTop = (bar, right = '') => `<header class="top">${iconBtn('back', 'close', t('Закончить занятие'))}<div class="bar" role="progressbar" aria-label="${t('Пройдено')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${bar}"><i style="width:${bar}%"></i></div>${right}</header>`;
+const line = (act, id, name, ic, label, sub, end = icon('go')) => `<li>${btn(act, `${pic(name, ic)}<span class="name">${label}<small>${sub}</small></span>${end}`, 'row', `data-id="${id}"`)}</li>`;
+const link = (act, id, label, sub) => btn(act, `<span class="name">${label}<small>${sub}</small></span>${icon('go')}`, 'row', `data-id="${id}"`);
+
+async function call(path, data) {
+  const res = await fetch(`/api/${path}`, data && { method: 'POST', headers: { 'content-type': 'application/json', ...(db.code && { 'x-code': db.code }) }, body: JSON.stringify({ ...data, lang: lang(), fem: db.fem }) })
+    .catch(() => { throw new Error(t('Нет связи с сервером. Проверь интернет.')); });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(t(out.error ?? 'Что-то пошло не так. Попробуй ещё раз.')), { status: res.status });
+  return out;
+}
+
+/* ---------- Экраны ---------- */
+
+const choice = (name, value, label) => `<label class="pick"><input type="radio" name="${name}" value="${value}" data-pick="${name}" ${String(name === 'lang' ? lang() : db[name]) === value ? 'checked' : ''}><span>${label}</span></label>`;
+const langPick = () => `<fieldset><legend>${t('Язык подсказок')}</legend>${choice('lang', 'uk', 'Українська')}${choice('lang', 'ru', 'Русский')}</fieldset>`;
+// Что выбрал человек при первом запуске: эти разделы идут первыми
+const LIKES = { kids: ['kids'], school: ['pupil', 'play'], study: ['study'], exam: ['speaking'], career: ['job'], craft: ['craft'], family: ['family', 'love'], abroad: ['abroad', 'serious'], trip: ['trip'], fun: ['play', 'fun', 'tale'], calm: ['calm'] };
+const likeName = (k) => ({ kids: t('Малышу 4–7 лет'), exam: t('Экзамен по говорению'), school: t('Школа'), study: t('Университет'), career: t('Офис и карьера'), craft: t('Рабочая профессия'), family: t('Дети и семья'), abroad: t('Жизнь за границей'), trip: t('Путешествия'), fun: t('Игры и увлечения'), calm: t('Спокойный темп, 50+') })[k];
+const likePick = () => `<fieldset class="likes"><legend>${t('Что тебе ближе? Можно несколько')}</legend>${Object.keys(LIKES).map((k) => `<label class="pick"><input type="checkbox" data-like="${k}" ${db.likes.includes(k) ? 'checked' : ''}><span>${likeName(k)}</span></label>`).join('')}</fieldset>`;
+function sections() {
+  const first = new Set(db.likes.flatMap((k) => LIKES[k] ?? []));
+  return [...SECTIONS.filter((s) => first.has(s.id)), ...SECTIONS.filter((s) => !first.has(s.id))];
+}
+// Порядок новых фраз: после курса и на A1 сначала основа языка, дальше интересы, на A2–B1 ещё и живая речь
+function route() {
+  const list = sections(), get = (...ids) => ids.map((id) => list.find((s) => s.id === id));
+  const order = db.level >= 2 ? [...list.filter((s) => db.likes.some((k) => LIKES[k]?.includes(s.id))), ...get('live', 'job'), ...list.filter((s) => !['start', 'base'].includes(s.id))] : db.level === 1 ? [...get('base'), ...list.filter((s) => s.id !== 'start')] : list;
+  return [...new Set([...order, ...list])];
+}
+const readPick = () => `<fieldset><legend>${t('Как подписывать произношение')}</legend>${choice('read', 'letters', 'найс')}${choice('read', 'ipa', '[naɪs]')}${choice('read', 'none', t('Никак'))}</fieldset>`;
+const goalPick = () => `<fieldset><legend>${t('Цель на день, ответов')}</legend>${['5', '10', '20'].map((n) => choice('goal', n, n)).join('')}</fieldset>`;
+const femPick = () => `<fieldset><legend>${t('О себе говорю')}</legend>${choice('fem', 'false', t('я готов'))}${choice('fem', 'true', t('я готова'))}</fieldset>`;
+
+function hello() {
+  const n = S.step ?? 0, bar = `<div class="steps" role="img" aria-label="${t('Шаг #0 из #1', n + 1, 3)}">${[0, 1, 2].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
+  const top = `<header class="top">${n ? iconBtn('helloback', 'back', t('Назад')) : ''}${bar}</header>`;
+  if (!n) return `${top}<section class="lead">${art('helper-hello')}<h2>${t('Говори по‑английски вслух')}</h2>
+    <p class="how">${t('Слушаешь, повторяешь и говоришь сам. Не знаешь ответа — Гук покажет и спросит ещё раз позже.')}</p></section>${langPick()}<footer class="dock">${btn('hellonext', t('Дальше'), 'main')}</footer>`;
+  if (n === 1) return `${top}<section class="ask2"><h2>${t('С чего начнём?')}</h2><div class="big">${choice('path', 'zero', `${t('Начинаю с нуля')}<small>${t('24 коротких шага: чтение, первые фразы, основа')}</small>`)}${choice('path', 'some', `${t('Уже немного говорю')}<small>${t('12 вопросов покажут, откуда продолжить')}</small>`)}</div></section>${femPick()}
+    <footer class="dock">${btn('hellonext', t('Дальше'), 'main', db.path ? '' : 'disabled')}</footer>`;
+  return `${top}${likePick()}<footer class="dock">${btn('begin', t('Начать'), 'main')}</footer>`;
+}
+
+// Занятие на сегодня: сначала то, что пора вспомнить, потом до пяти новых фраз
+function plan() {
+  const now = Date.now(), zero = db.path === 'zero' ? STEPS.find((s) => !db.course[s.id]) : null;
+  const due = all().filter((x) => isDue(db.cards[x.id], now)).sort((a, b) => db.cards[a.id].due - db.cards[b.id].due);
+  const next = route().flatMap((s) => s.units).find((u) => open(u) && u.phrases.some(isNew));
+  // Много повторений — новых меньше, но совсем без нового занятие бывает, только когда долг большой
+  const room = zero || due.length > 25 ? 0 : due.length > 15 ? 3 : 5, have = room && new Set(all().filter((x) => db.cards[x.id]).map((x) => `${x.ru}|${enOf(x)}`));
+  const word = room === 5 && next && nextSet(), some = word ? word.phrases.filter(isNew).slice(0, 2) : [];
+  const fresh = room && next ? [...next.phrases.filter((x) => isNew(x) && !have.has(`${x.ru}|${enOf(x)}`)).slice(0, room - some.length), ...some] : [];
+  return { step: zero, all: due.length, due: due.slice(0, 15), next, fresh };
+}
+const planText = ({ due, fresh }) => [due.length && t('Повторить: #0', due.length), fresh.length && t('Новых: #0', fresh.length)].filter(Boolean).map((x, i) => (i ? x.toLowerCase() : x)).join(', ');
+
+let update = ''; // скачанная новая версия ждёт включения
+/* Проверка обновлений по кнопке */
+const UPDATES = 'https://raw.githubusercontent.com/Sneggg349/vsluh-updates/main/feed.json', APK = 'https://github.com/Sneggg349/vsluh-updates/releases/latest/download/vsluh.apk';
+let upd = { state: '', name: '' }; // '', wait, loading, latest, apk, reopen, error
+function setUpd(state, name = '') { upd = { state, name }; if (S.view === 'settings') { const box = $('#upd'); if (box) box.innerHTML = updBox(); } }
+async function checkUpdate() {
+  if (['wait', 'loading'].includes(upd.state)) return;
+  setUpd('wait');
+  if (N.checkUpdate) return N.checkUpdate();
+  // Приложение, установленное до 0.9.1, само качает обновление только при запуске
+  try {
+    const res = await fetch(`${UPDATES}?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error(res.status);
+    const f = await res.json();
+    if (!update) setUpd(f.version > VERSION.version ? 'reopen' : 'latest', f.name);
+  } catch { setUpd('error'); }
+}
+function updBox() {
+  const text = update ? t('Новая версия скачана. Прогресс сохранится.') : { wait: t('Проверяю…'), loading: t('Скачиваю версию #0…', esc(upd.name)), latest: t('У тебя последняя версия.'), error: t('Не получилось проверить. Посмотри, есть ли интернет, и попробуй ещё раз.'),
+    apk: t('Вышла версия #0. Её нужно установить заново, прогресс сохранится.', esc(upd.name)), reopen: t('Вышла версия #0. Закрой приложение полностью, открой снова и подожди минуту: на главной появится кнопка «Обновить».', esc(upd.name)) }[upd.state];
+  const busy = ['wait', 'loading'].includes(upd.state);
+  return `<p class="muted">${t('Версия #0', VERSION.name)}</p><p role="status">${text ?? ''}</p>${update ? btn('update', t('Обновить'), 'main') : upd.state === 'apk' ? `<a class="button main" href="${APK}">${t('Скачать')}</a>` : btn('checkupdate', t('Проверить обновления'), '', busy ? 'disabled' : '')}`;
+}
+
+const TABS = { home: ['home', () => t('Сегодня')], course: ['course', () => t('Курс')], topics: ['topics', () => t('Темы')], words: ['words', () => t('Слова')], train: ['train', () => t('Практика')] };
+const tabs = () => `<nav class="tabs" aria-label="${t('Меню')}"><div>${Object.entries(TABS).map(([k, [ic, name]]) => `<button type="button" data-act="tab" data-id="${k}" ${S.view === k ? 'aria-current="page"' : ''}>${icon(ic)}<span>${name()}</span></button>`).join('')}</div></nav>`;
+function home() {
+  const now = Date.now(), saved = keepRun(now), p = plan(), first = p.due[0] ?? p.fresh[0], met = doneToday() >= db.goal;
+  const weak = all().filter((x) => isWeak(db.cards[x.id])), bad = topFault(), again = p.step && p.all > 8;
+  const lead = p.step ? { kick: t('Шаг #0 из #1', p.step.n, STEPS.length), text: L(p.step.title), act: 'stepgo', id: p.step.id, label: p.step.n > 1 ? t('Начать шаг') : t('Начать'), sub: t('Около десяти минут, можно прерваться') }
+    : first ? { kick: t('Как это по-английски?'), text: L(first), act: 'today', label: doneToday() ? t('Ещё занятие') : t('Начать занятие'), sub: planText(p) }
+    : { kick: t('Новых фраз нет'), text: t('На сегодня всё сказано'), act: 'any', label: t('Повторить вразнобой'), sub: '' };
+  return `
+  <header class="top"><h1 class="logo">${t('Вслух')}</h1>${iconBtn('find', 'find', t('Поиск'))}${iconBtn('settings', 'gear', t('Настройки'))}</header>
+  ${update ? `<div class="fresh"><p>${t('Новая версия скачана. Прогресс сохранится.')}</p>${btn('update', t('Обновить'))}</div>` : ''}
+  <section class="hero"><div><p class="kick">${esc(lead.kick)}</p><h2 class="${lead.text.length > 26 || lead.text.split(' ').some((w) => w.length > 9) ? 'long' : ''}">${esc(lead.text)}</h2></div>${art(!p.step && !first ? 'helper-sleep' : met ? 'helper-yes' : 'helper-hello', 'bird')}
+    ${btn(lead.act, lead.label, 'main', `data-id="${lead.id ?? ''}"`)}${lead.sub ? `<p class="under">${esc(lead.sub)}</p>` : ''}</section>
+  ${saved ? `<p class="fresh" role="status">${t('Запасной день сохранил твою серию')}</p>` : ''}${week(now)}
+  ${again || bad || weak.length || (!p.step && p.next) ? `<section><h2>${t('Продолжить')}</h2><ul class="units">
+    ${again ? line('review', '', 'i-cards', 'pairs', t('Повторить пройденное'), t('Пора вспомнить: #0', p.all)) : ''}
+    ${bad ? line('fault', bad, 'i-verdict', 'check', t('Твоя частая ошибка'), FAULT[bad].name()) : ''}
+    ${weak.length ? line('weak', '', 'i-puzzle', 'time', t('Западают: #0', weak.length), esc(weak.slice(0, 2).map(L).join(', '))) : ''}
+    ${!p.step && p.next ? line('unit', p.next.id, `s-${secOf(p.next).id}`, 'topics', esc(L(p.next.title)), p.next.phrases.every(isNew) ? esc(L(p.next.about)) : t('Начато #0 из #1', p.next.phrases.filter((x) => !isNew(x)).length, p.next.phrases.length)) : ''}</ul></section>` : ''}
+  ${tasksBlock()}`;
+}
+const secOf = (u) => SECTIONS.find((x) => x.units.includes(u));
+
+/* Курс с нуля и пути по темам */
+const CALL = ['work', 'tasks', 'team', 'fillers', 'think', 'opinion', 'refuse', 'talk', 'mail', 'raise', 'deal'].map((id) => UNITS.find((u) => u.id === id)).filter(Boolean);
+function course() {
+  const now = STEPS.find((x) => !db.course[x.id]), done = STEPS.filter((x) => db.course[x.id]).length;
+  return `<header class="top"><h1 class="logo">${t('Курс')}</h1><span class="count">${done}<i>/${STEPS.length}</i></span></header>
+  <p class="muted">${db.path === 'zero' ? t('Иди по порядку: каждый шаг опирается на прошлый. Все шаги бесплатные.') : t('Основа английского за 24 шага. Знакомое пропускай, открыть можно любой шаг.')}</p>
+  ${STAGES.map((g) => `<section><h2>${esc(L(g))}</h2><ul class="units path">${g.steps.map((x) => `<li>${btn('step1', `<span class="num ${db.course[x.id] ? 'on' : x === now ? 'now' : ''}">${db.course[x.id] ? icon('check') : x.n}</span><span class="name">${esc(L(x.title))}<small lang="en">${esc(x.examples[0].en)}</small></span>${icon('go')}`, 'row', `data-id="${x.id}"`)}</li>`).join('')}</ul></section>`).join('')}
+  <section><h2>${t('Путь к рабочему созвону')}</h2><p class="muted gap">${t('Для тех, кто уже говорит: от планёрки до торга об условиях.')}</p><ul class="units">${CALL.map(unitRow).join('')}</ul></section>`;
+}
+function step1() {
+  const x = S.lesson;
+  return `${pageTop(t('Шаг #0 из #1', x.n, STEPS.length))}
+  <section class="lead"><h2 class="long">${esc(L(x.title))}</h2>${btn('stepgo', db.course[x.id] ? t('Пройти ещё раз') : t('Начать'), 'main', `data-id="${x.id}"`)}</section>
+  <section><h2>${t('Правило')}</h2><p class="rule">${esc(L(x.rule))}</p>${examples(x)}</section>
+  ${x.read ? `<section><h2>${t('Чтение')}: ${esc(L(x.read.title))}</h2><p class="rule">${esc(L(x.read.tip))}</p></section>` : ''}
+  <section><h2>${t('Фразы шага')}</h2><ul class="mine">${x.phrases.map((y) => phraseRow(y, true)).join('')}</ul></section>`;
+}
+const examples = (x) => `<ul class="mine ex">${x.examples.map((e) => `<li><span><b lang="en">${esc(e.en)}</b>${ipaLine(e.en)}<small>${esc(L(e))}</small></span>${btn('sayit', icon('sound'), 'icon', `data-id="${esc(e.en)}" aria-label="${t('Прослушать')}"`)}</li>`).join('')}</ul>`;
+
+/* Темы: сетка разделов и раздел */
+function topics() {
+  const mineIds = new Set(db.likes.flatMap((k) => LIKES[k] ?? [])), list = sections(), near = list.filter((x) => mineIds.has(x.id)), rest = list.filter((x) => !mineIds.has(x.id));
+  const grid = (a) => `<ul class="grid">${a.map((x) => { const k = x.units.reduce((n, u) => n + known(u), 0); return `<li>${btn('section', `${art(`s-${x.id}`, 'cover')}<span>${esc(L(x))}<small>${k ? t('Знаешь #0 из #1', k, x.units.length * 10) : count(x.units.length, 'тема', 'темы', 'тем')}</small></span>`, 'cardbtn', `data-id="${x.id}"`)}</li>`; }).join('')}</ul>`;
+  return `<header class="top"><h1 class="logo">${t('Темы')}</h1>${iconBtn('find', 'find', t('Поиск'))}</header>
+  ${near.length ? `<section><h2>${t('Тебе ближе')}</h2>${grid(near)}</section><section><h2>${t('Остальные')}</h2>${grid(rest)}</section>` : grid(rest)}`;
+}
+// Сначала открытое, потом одной строкой — сколько ещё в полном доступе
+function openFirst(units) {
+  const yes = units.filter(open), no = units.filter((u) => !open(u));
+  return `<ul class="units">${yes.map(unitRow).join('')}</ul>${no.length ? `<ul class="units more"><li>${btn('pro', `<span class="name">${t('Ещё #0 в полном доступе', no.length)}</span>${icon('go')}`, 'row')}</li>${no.map(unitRow).join('')}</ul>` : ''}`;
+}
+function section() {
+  const x = S.sec;
+  return `${pageTop(esc(L(x)))}${art(`s-${x.id}`, 'wide')}<section>${openFirst(x.units)}</section>`;
+}
+
+/* Практика */
+function train() {
+  return `<header class="top"><h1 class="logo">${t('Практика')}</h1></header>
+  <section><h2>${t('Говорить')}</h2><ul class="units">
+    ${line('monos', '', 'i-megaphone', 'mic', t('Минута вслух'), t('Говоришь на тему без остановки, считаем слова'))}
+    ${line('sounds', '', 'i-waves', 'wave', t('Похожие звуки'), t('ship или sheep: услышать разницу и сказать'))}
+    ${line('walk', '', 'i-speaker', 'sound', t('Без рук'), t('Фразы звучат сами: в дороге, на прогулке, за готовкой'))}</ul></section>
+  <section><h2>${t('Слушать и читать')}</h2><ul class="units">
+    ${line('stories', '', 'i-book', 'book', t('Рассказы'), t('Прочитано #0 из #1', storiesDone(), STORIES.length))}
+    ${line('ear', '', 'i-headphones', 'ear', t('На слух'), t('Слушаешь фразу, выбираешь смысл'))}</ul></section>
+  <section><h2>${t('Быстрые игры')}</h2><ul class="units">
+    ${line('yes', '', 'i-verdict', 'check', t('Верно или нет'), db.best2 ? t('Минута на время. Рекорд: #0', db.best2) : t('Слово и перевод: совпадают или нет'))}
+    ${line('fast', '', 'i-stopwatch', 'time', t('На скорость'), db.best ? t('Минута на время. Рекорд: #0', db.best) : t('Минута на время: сколько фраз узнаешь'))}
+    ${line('order', '', 'i-puzzle', 'build', t('Собери фразу'), t('Ставишь слова по порядку, микрофон не нужен'))}</ul></section>
+  <section><h2>${t('Своё')}</h2><ul class="units">${line('own', '', 'i-cards', 'plus', t('Мои фразы'), db.own.length ? t('Добавлено: #0', db.own.length) : t('Добавь то, что нужно именно тебе'))}</ul></section>
+  ${server.ai ? `<section><h2>${t('Свободный разговор')}</h2><p class="muted">${t('Собеседник отвечает на твои слова и поправляет ошибки.')}</p>
+    <div class="chips">${TALKS.map((x) => btn('talk', L(x.title), '', `data-id="${x.id}"`)).join('')}</div></section>` : ''}`;
+}
+
+/* Минута вслух: тема, слова-опоры, таймер и счёт слов */
+const monos = () => `${pageTop(t('Минута вслух'))}<p class="muted">${t('Выбери тему и говори минуту. Ошибки не считаем: важно не останавливаться.')}</p><ul class="units">${MONO.map((x) => line('mono', x.id, 'i-megaphone', 'mic', esc(L(x.title)), db.mono[x.id] ? t('Лучший результат: #0', words(db.mono[x.id])) : `<span lang="en">${esc(x.q)}</span>`)).join('')}</ul>`;
+function mono() {
+  const x = S.topic, said = [...(S.text ?? []), S.part ?? ''].filter(Boolean).join('. ');
+  const top = S.running ? `<header class="top">${iconBtn('back', 'close', t('Закончить занятие'))}<div class="bar time"><i style="animation-delay:-${(Date.now() - S.from) / 1000}s"></i></div></header>` : pageTop(esc(L(x.title)));
+  return `${top}<section class="card">${S.total === undefined ? '' : `<div class="result ok"><p class="head">${t('Сказано за минуту')}</p><p class="say">${words(S.total)}</p>${S.record ? `<p>${t('Это твой лучший результат на этой теме.')}</p>` : ''}</div>`}
+    <h2 class="long" lang="en">${esc(x.q)}</h2><ul class="cues" lang="en" aria-label="${t('Слова-опоры')}">${x.cues.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+    <p class="spoken" lang="en" id="heard">${esc(said)}</p>${S.error ? `<p class="error" role="alert">${esc(S.error)}</p>` : ''}</section>
+  <footer class="dock">${S.running ? btn('monoend', t('Закончить'), 'wide2') : btn('monogo', S.total === undefined ? t('Начать минуту') : t('Ещё раз'), 'main')}</footer>`;
+}
+function monoGo() {
+  if (!canListen) { S.error = failText('service-not-allowed'); return draw(); }
+  Object.assign(S, { running: true, from: Date.now(), text: [], part: '', total: undefined, record: false, error: '' }); draw();
+  const state = S; S.timer = setTimeout(() => S === state && monoEnd(), MINUTE); monoListen(state);
+}
+function monoListen(state) {
+  const live = () => S === state && S.running, show = () => { const h = $('#heard'); if (h) h.textContent = [...S.text, S.part].filter(Boolean).join('. '); };
+  if (!live()) return;
+  listen({
+    onHeard: (x) => { if (live()) { S.part = x; show(); } },
+    onDone: ([x]) => { if (live()) { S.text.push(x); S.part = ''; show(); monoListen(state); } },
+    onFail: (code) => { if (!live()) return; if (code === 'no-speech') return setTimeout(() => monoListen(state), 300); S.error = failText(code); monoEnd(); },
+  });
+}
+function monoEnd() {
+  if (!S.running) return;
+  clearTimeout(S.timer); stopListening();
+  if (S.part) S.text.push(S.part);
+  const n = S.text.join(' ').split(/\s+/).filter(Boolean).length;
+  Object.assign(S, { running: false, part: '', total: S.error && !n ? undefined : n, record: n > (db.mono[S.topic.id] ?? 0) });
+  if (S.record) db.mono[S.topic.id] = n;
+  if (n) { today().words += n; today().answers++; tick(); bump('game'); award(); }
+  save(); remind(); draw();
+}
+
+/* Частые ошибки: вид ошибки, правило одной строкой, упражнение */
+const FAULT = {
+  article: { name: () => t('Артикли a и the'), rule: () => t('Один предмет без артикля не говорят: a — какой-то один, the — тот самый.'), has: /\b(a|an|the)\b/i, steps: ['article'] },
+  be: { name: () => t('Глагол am, is, are'), rule: () => t('Без am, is или are фразы нет: I am tired, а не «I tired».'), has: /\b(am|is|are|was|were)\b|'(m|re)\b/i, steps: ['iam', 'heis', 'isnot'] },
+  do: { name: () => t('Помощники do, does, did'), rule: () => t('Вопрос и «не» просят помощника: Do you…?, I don’t…, He doesn’t…, Did you…?'), has: /\b(do|does|did|don't|doesn't|didn't)\b/i, steps: ['dont', 'doyou', 'does', 'didnt'] },
+  s: { name: () => t('Окончание -s: he works'), rule: () => t('После he, she, it глагол получает -s: he works, she has.'), has: /\b(he|she|it) \w+s\b/i, steps: ['shes', 'does'] },
+  past: { name: () => t('Прошедшее время'), rule: () => t('Про вчера глагол стоит в прошедшем: go — went, work — worked. После did он снова обычный.'), has: /\b(went|bought|saw|was|were|did|had|\w+ed)\b/i, steps: ['did', 'was', 'didnt'] },
+  ing: { name: () => t('Окончание -ing'), rule: () => t('Прямо сейчас: am, is, are и глагол с -ing. Привычка: глагол без -ing.'), has: /\b\w+ing\b/i, steps: ['now'] },
+  prep: { name: () => t('Предлоги in, on, at'), rule: () => t('Предлог запоминай вместе со словом: at seven, on Monday, in the morning.'), has: /\b(in|on|at|to|for|from)\b/i, steps: ['clock', 'thereis', 'work'] },
+};
+const WEEK = 7 * DAY;
+function topFault() {
+  const now = Date.now(), n = (k) => (db.errors[k] ?? []).filter((x) => now - x.at < WEEK).length;
+  return Object.keys(FAULT).filter((k) => n(k) > 2).sort((a, b) => n(b) - n(a))[0];
+}
+function startFault(k) {
+  const f = FAULT[k], ids = new Set((db.errors[k] ?? []).map((x) => x.id)), base = STEPS.filter((x) => f.steps.includes(x.id));
+  const own = all().filter((x) => ids.has(x.id)), frames = shuffle(base.flatMap((x) => x.swaps).filter((x) => f.has.test(sample(x.en)))), seen = shuffle([...PHRASES, ...COURSE].filter((x) => db.cards[x.id] && !ids.has(x.id) && f.has.test(sample(x.en))));
+  const list = [...own.slice(-3), ...frames, ...seen, ...base.flatMap((x) => x.phrases)], items = [...new Set(list)].slice(0, 8);
+  start([{ kind: 'rule', title: f.name(), rule: f.rule(), examples: base[0].examples }, ...shuffle(items)], { fault: k });
+}
+const locale = () => (lang() === 'uk' ? 'uk-UA' : 'ru-RU');
+const active = (k) => db.days[k]?.answers > 0;
+const dayShift = (now, n) => { const d = new Date(now); d.setDate(d.getDate() + n); return d; };
+// Неделя с понедельника и цель на сегодня; нажатие открывает прогресс
+function week(now) {
+  const n = doneToday(), from = -((new Date(now).getDay() + 6) % 7), run = streak(Object.keys(db.days).filter(active), now, db.kept);
+  const days = Array.from({ length: 7 }, (_, i) => dayShift(now, from + i));
+  return `<button type="button" class="week" data-act="stats"><span class="goal"><b>${n >= db.goal ? t('Цель на сегодня выполнена') : t('Сегодня #0 из #1', n, phrases2(db.goal))}</b>${run > 1 ? `<span>${t('Подряд: #0', count(run, 'день', 'дня', 'дней'))}</span>` : ''}</span>
+    <span class="bar"><i style="width:${Math.min(100, (n / db.goal) * 100)}%"></i></span>
+    <span class="days" aria-hidden="true">${days.map((d) => `<span class="${active(dayKey(d)) ? 'on' : db.kept.includes(dayKey(d)) ? 'kept' : ''} ${dayKey(d) === dayKey(now) ? 'now' : ''}">${d.toLocaleDateString(locale(), { weekday: 'short' })}</span>`).join('')}</span></button>`;
+}
+// Пропуск закрываем запасным днём, если их хватает
+function keepRun(now) {
+  const gap = bridge(Object.keys(db.days).filter(active), db.kept, db.spare, now);
+  if (gap.length) { db.kept = [...db.kept, ...gap].slice(-60); db.spare -= gap.length; save(); }
+  return gap.length > 0;
+}
+
+/* Задания дня: три штуки, набор меняется каждый день */
+const TASK = {
+  aloud: [30, (d) => d.words, () => t('Сказать вслух 30 слов')], goal: [0, (d) => d.done, () => t('Выполнить цель дня')], fresh: [5, (d) => d.n?.fresh, () => t('Начать 5 новых фраз или слов')],
+  step: [1, (d) => d.n?.step, () => t('Пройти шаг курса')], dialog: [1, (d) => d.n?.dialog, () => t('Пройти диалог')], game: [1, (d) => d.n?.game, () => t('Сыграть в любую тренировку')], story: [1, (d) => d.n?.story, () => t('Прочитать рассказ и ответить на вопросы')],
+};
+const need = (k) => TASK[k][0] || db.goal, got = (k) => Math.min(need(k), TASK[k][1](today()) ?? 0);
+function tasks() {
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / DAY), talk = UNITS.some((u) => open(u) && u.phrases.filter(isNew).length <= 5);
+  if (db.path === 'zero' && STEPS.some((x) => !db.course[x.id])) return (today().tasks ??= ['step', canListen ? 'aloud' : 'goal', STEPS.filter((x) => db.course[x.id]).length > 8 && day % 2 ? 'story' : 'game']);
+  return (today().tasks ??= [!canListen ? 'goal' : talk && day % 2 ? 'dialog' : 'aloud', canListen && day % 3 === 0 ? 'goal' : 'fresh', day % 2 ? 'story' : 'game']);
+}
+const spareText = () => t('Запасных дней: #0 из 2', db.spare);
+const TASKGO = { step: 'course', story: 'stories', game: 'train', dialog: 'topics' };
+function tasksBlock() {
+  const list = tasks();
+  return `<section class="tasks"><h2>${t('Задания дня')}</h2><ul class="units">${list.map((k) => { const n = got(k), all = need(k), ok = n >= all; return `<li>${btn('task', `<span class="tickbox ${ok ? 'on' : ''}">${ok ? icon('check') : ''}</span><span class="name">${TASK[k][2]()}</span><span class="count">${ok ? t('готово') : `${n}<i>/${all}</i>`}</span>`, 'row', `data-id="${k}"`)}</li>`; }).join('')}</ul>
+    <p class="muted gap2">${today().prize ? t('Всё выполнено.') : t('За все три — запасной день: он сохранит серию, если пропустишь занятие.')} ${spareText()}</p></section>`;
+}
+
+/* Награды: считаются из прогресса, дата хранится */
+const learntPhrases = () => [...PHRASES, ...COURSE, ...db.own].filter((x) => boxOf(x) > 1).length;
+const aloud = () => Object.values(db.days).reduce((s, x) => s + (x.words ?? 0), 0);
+function bestRun() { const keys = Object.keys(db.days).filter(active); let n = 0; for (const k of keys) n = Math.max(n, streak(keys, new Date(`${k}T12:00`).getTime(), db.kept)); return n; }
+const storiesDone = () => STORIES.filter((s) => db.stories[s.id]).length;
+const BADGES = [
+  ['run', [3, 7, 30, 100], bestRun, (n) => t('Дней подряд: #0', n)], ['phr', [10, 50, 200, 1000], learntPhrases, (n) => t('Фраз по памяти: #0', n)], ['crs', [1, 6, 12, 24], () => STEPS.filter((x) => db.course[x.id]).length, (n) => t('Шагов курса: #0', n)], ['wrd', [20, 100, 500, 2000], () => wordsKnown(), (n) => t('Выучено слов: #0', n)],
+  ['say', [100, 1000, 10000], aloud, (n) => t('Слов сказано вслух: #0', n)], ['dlg', [1, 10, 50], () => Object.keys(db.dialogs).length, (n) => t('Пройдено диалогов: #0', n)], ['sto', [1, 5, 14, 30], storiesDone, (n) => t('Прочитано рассказов: #0', n)],
+];
+// Что нового заработано после занятия
+function award() {
+  const news = [];
+  for (const [id, steps, value, name] of BADGES) { const v = value(); for (const n of steps) if (v >= n && !db.badges[id + n]) { db.badges[id + n] = Date.now(); news.push(name(n)); } }
+  const prize = !today().prize && tasks().every((k) => got(k) >= need(k));
+  if (prize) { today().prize = true; db.spare = Math.min(2, db.spare + 1); }
+  save();
+  return { news, prize };
+}
+const badgesBlock = () => `<section><h2>${t('Награды')}</h2><ul class="parts two">${BADGES.map(([, steps, value, name]) => { const v = value(), n = steps.find((x) => v < x), top = n ?? steps.at(-1); return `<li><span>${name(top)}</span><span class="count">${n ? `${v}<i>/${n}</i>` : t('готово')}</span><span class="bar"><i style="width:${Math.min(100, (v / top) * 100)}%"></i></span></li>`; }).join('')}</ul></section>`;
+
+/* Похожие звуки: сначала различить на слух, потом сказать */
+function soundsPage() {
+  return `${pageTop(t('Похожие звуки'))}
+  <p class="muted">${t('Эти слова легко перепутать. Сначала слушаешь и выбираешь, потом говоришь сам.')}</p>
+  <ul class="units">${SOUNDS.map((s) => `<li>${btn('sound', `<span class="name">${esc(L(s.title))}<small lang="en">${esc(s.pairs.slice(1, 3).map((p) => p.join(' / ')).join(', '))}</small></span>${open(s) ? (db.sounds[s.id] ? `<span class="muted">${t('пройдено')}</span>` : icon('go')) : icon('lock')}`, 'row', `data-id="${s.id}"`)}</li>`).join('')}</ul>`;
+}
+function soundPage() {
+  const s = S.sound, bar = Math.round((Math.max(0, S.at) / S.total) * 100), c = S.cur, done = S.picked !== undefined;
+  const top = `<header class="top">${iconBtn('back', 'close', t('Закончить занятие'))}<div class="bar" role="progressbar" aria-label="${t('Пройдено')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${bar}"><i style="width:${bar}%"></i></div></header>`;
+  const word = (w, act, cls, attr) => btn(act, `${esc(w)}<span class="ipa" aria-hidden="true">[${IPA[w]}]</span><small lang="${lang()}">${esc(L(gloss(w)))}</small>`, cls, attr);
+  if (!c) return `${top}<section class="card"><h2>${esc(L(s.title))}</h2><p class="note">${esc(L(s.tip))}</p><p class="muted">${t('Нажимай на слова и сравнивай, как они звучат.')}</p>
+    <ul class="options two words" lang="en">${s.pairs.flat().map((w) => `<li>${word(w, 'soundhear', '', `data-id="${w}"`)}</li>`).join('')}</ul></section>
+    <footer class="dock">${btn('soundnext', t('Начать'), 'main')}</footer>`;
+  if (!c.aloud) return `${top}<section class="card"><p class="tag">${t('Какое слово звучит?')}</p>${btn('soundagain', icon('sound'), 'mic', `aria-label="${t('Прослушать ещё раз')}"`)}
+    <ul class="options two words" lang="en">${c.pair.map((w, i) => `<li>${word(w, done ? 'soundhear' : 'soundpick', done ? (w === c.word ? 'right' : i === S.picked ? 'wrong' : '') : '', `data-id="${done ? w : i}"`)}</li>`).join('')}</ul>
+    <div aria-live="polite">${done ? `<p class="head ${S.right ? 'ok' : 'no'}">${S.right ? t('Верно') : t('Нажми на оба слова и сравни')}</p>` : ''}</div></section>
+    <footer class="dock">${done ? btn('soundnext', t('Дальше'), 'main') : ''}</footer>`;
+  const other = c.pair.find((w) => w !== c.word), r = S.heard;
+  return `${top}<section class="card"><p class="tag">${t('Скажи вслух')}</p><h2 lang="en">${esc(c.word)}</h2><p class="ipa" aria-hidden="true">[${IPA[c.word]}]</p><p class="line">${esc(L(gloss(c.word)))}</p>
+    <div class="pair start">${btn('soundagain', `${icon('sound')}<span>${t('Послушать')}</span>`)}</div>
+    <div class="answer" aria-live="polite">${r ? `<p class="head ${r === 'ok' ? 'ok' : 'no'}">${r === 'ok' ? t('Хорошо звучит') : r === 'other' ? t('Слышу #0', `<span lang="en">${esc(other)}</span>`) : t('Слышу немного другое')}</p>${r === 'ok' ? '' : S.missed > 1 ? `<p class="muted">${t('Одно короткое слово телефон иногда слышит неверно. Не вышло со второго раза — иди дальше.')}</p>` : `<p class="note">${esc(L(s.tip))}</p>`}` : `<p id="heard" lang="en">${S.listening ? `<em lang="${lang()}">${t('Слушаю…')}</em>` : ''}</p>`}</div>
+    ${S.error ? `<p class="error" role="alert">${esc(S.error)}</p>` : ''}</section>
+  <footer class="dock">${r === 'ok' ? btn('soundnext', t('Дальше'), 'main') : btn('soundmic', icon('mic'), `mic${S.listening ? ' on' : ''}`, `aria-label="${S.listening ? t('Остановить запись') : t('Ответить голосом')}"`)}${r === 'ok' ? '' : `<div class="pair">${btn('soundnext', t('Дальше'))}</div>`}</footer>`;
+}
+function startSound(id) {
+  const s = SOUNDS.find((x) => x.id === id) ?? S.sound;
+  if (!open(s)) return go({ view: 'pro' });
+  const round = shuffle([...s.pairs, ...s.pairs]).slice(0, 8).map((p) => ({ pair: shuffle(p), word: p[Math.random() < 0.5 ? 0 : 1] }));
+  // Вслух: два разных слова пары подряд, чтобы почувствовать разницу
+  const say2 = canListen ? shuffle(s.pairs).slice(0, 2).flatMap((p) => p.map((word) => ({ pair: p, word, aloud: true }))) : [];
+  go({ view: 'sound', sound: s, items: [...round, ...say2], at: -1, total: round.length + say2.length, scored: round.length, firstTry: 0, spoken: 0 });
+}
+function soundNext() {
+  stopListening(); hush();
+  if (++S.at >= S.total) { db.sounds[S.sound.id] = Math.max(db.sounds[S.sound.id] ?? 0, S.firstTry); save(); remind(); return go({ ...S, view: 'finish', game: 'sound', cur: null }); }
+  Object.assign(S, { cur: S.items[S.at], picked: undefined, right: false, heard: '', missed: 0, error: '', listening: false }); draw(); scrollTo(0, 0);
+  say(S.cur.word);
+}
+function soundPick(i) {
+  if (S.picked !== undefined) return;
+  S.picked = +i; S.right = S.cur.pair[i] === S.cur.word; today().answers++; if (S.right) { S.firstTry++; tick(); } save(); draw();
+}
+function soundMic() {
+  if (S.listening) { stopListening(); S.listening = false; return draw(); }
+  const state = S, cur = S.cur, live = () => S === state && S.cur === cur && S.view === 'sound';
+  hush(); Object.assign(S, { listening: true, error: '', heard: '' }); draw();
+  listen({
+    onHeard: () => {},
+    onDone: (options) => { if (!live()) return; S.listening = false; S.heard = heardWord(cur.word, cur.pair.find((w) => w !== cur.word), options, IPA); S.spoken++; today().words++; today().answers++; if (S.heard === 'ok') tick(); else S.missed++; save(); draw(); },
+    onFail: (code) => { if (!live()) return; Object.assign(S, { listening: false, error: failText(code) }); draw(); },
+  });
+}
+
+/* Рассказы: чтение, перевод по нажатию, вопросы */
+const LEVELS = () => ['', t('Простые рассказы'), t('Прошедшее время'), t('Длинные предложения')];
+function storiesPage() {
+  return `${pageTop(t('Рассказы'))}
+  ${[1, 2, 3].map((n) => `<section><h2>${LEVELS()[n]}</h2><ul class="units">${STORIES.filter((s) => s.level === n).map((s) => `<li>${btn('story', `<span class="name">${esc(L(s.title))}<small lang="en">${esc(s.lines[0].en)}</small></span>${open(s) ? (db.stories[s.id] ? `<span class="muted">${t('прочитан')}</span>` : icon('go')) : icon('lock')}`, 'row', `data-id="${s.id}"`)}</li>`).join('')}</ul></section>`).join('')}`;
+}
+function storyPage() {
+  const s = S.story;
+  return `${pageTop(esc(L(s.title)))}<p class="muted">${t('Нажми на любое слово, чтобы увидеть перевод.')}</p>
+  <div class="pair start">${btn('storyplay', `${icon(S.at >= 0 ? 'pause' : 'play')}<span>${S.at >= 0 ? t('Пауза') : t('Слушать')}</span>`)}${btn('storytr', S.tr ? t('Скрыть перевод') : t('Показать перевод'))}</div>
+  <section class="text">${s.lines.map((x, i) => `<div class="${S.at === i ? 'now' : ''}"><p lang="en">${tap(x.en)}</p>${S.tr ? `<p class="muted">${esc(L(x))}</p>` : ''}${iconBtn(`line" data-id="${i}`, 'sound', t('Прослушать'))}</div>`).join('')}</section>
+  <footer class="dock">${GLOSS}${btn('storyquiz', t('Ответить на вопросы'), 'main')}<div class="pair">${btn('storyread', t('Прочитать вслух'))}</div></footer>`;
+}
+function storyPlay(i) {
+  const state = S; S.at = i; hush(); draw();
+  $('.now')?.scrollIntoView({ block: 'center' });
+  if (i >= 0) say(S.story.lines[i].en, () => { if (S === state && S.at === i) storyPlay(i + 1 < S.story.lines.length ? i + 1 : -1); });
+}
+function quiz() {
+  const c = S.items[S.at], done = S.picked !== undefined, bar = Math.round((S.at / S.items.length) * 100);
+  return `<header class="top">${iconBtn('back', 'close', t('Закончить занятие'))}<div class="bar" role="progressbar" aria-label="${t('Пройдено')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${bar}"><i style="width:${bar}%"></i></div></header>
+  <section class="card">${S.story ? '' : `<p class="kick">${t('Что поставить вместо пропуска?')}</p>`}<h2 class="long" ${S.story ? '' : 'lang="en"'}>${esc(S.story ? L(c.q) : c.q.replace('___', '…'))}</h2>
+  <ul class="options" ${S.story ? '' : 'lang="en"'}>${c.options.map((x, i) => `<li>${btn('quizpick', esc(L(x)), done && S.story ? (x === c.right ? 'right' : i === S.picked ? 'wrong' : '') : i === S.picked ? 'sel' : '', `data-id="${i}" ${done ? 'disabled' : ''}`)}</li>`).join('')}</ul></section>
+  <footer class="dock">${done ? btn('quiznext', t('Дальше'), 'main') : S.story ? '' : btn('quizpick', t('Не знаю'), 'quiet', 'data-id="-1"')}</footer>`;
+}
+const startQuiz = (list, extra) => go({ view: 'quiz', items: list.map(({ q, options }) => ({ q, right: options[0], options: shuffle(options) })), at: 0, firstTry: 0, total: list.length, marks: [], ...extra });
+function quizPick(i) {
+  const c = S.items[S.at], right = c.options[i] === c.right;
+  S.picked = +i; S.marks.push(right); if (right) S.firstTry++;
+  if (S.story) { today().answers++; if (right) tick(); save(); }
+  if (!S.story) return quizNext();
+  draw();
+}
+function quizNext() {
+  S.picked = undefined; S.at++;
+  if (S.at < S.items.length) { draw(); return scrollTo(0, 0); }
+  if (S.story) { db.stories[S.story.id] = Date.now(); remind(); return go({ ...S, view: 'finish' }); }
+  db.level = levelOf(S.marks); db.path = db.level ? 'some' : 'zero'; save(); go({ view: 'result' });
+}
+function resultPage() {
+  const n = db.level;
+  return `<header class="top"><h1 class="logo">${t('Вслух')}</h1></header>
+  <section class="lead">${art('helper-done')}<p>${t('Твоя грамматика, примерно')}</p><h2>${['A0–A1', 'A1', 'A2', 'B1'][n]}</h2>
+  <p class="how">${[t('Начнём с курса: 24 коротких шага, от первых слов до рассказа о себе.'), t('Первые фразы ты уже знаешь: занятия начнутся с основы языка.'), t('Основа есть: занятия начнутся с живых ситуаций.'), t('Отлично: бери живые ситуации и длинные рассказы.')][n]} ${t('Пропущенное всегда можно открыть из списка.')}</p>
+  ${btn('home', t('На главную'), 'main')}</section>`;
+}
+const phrases2 = (n) => count(n, 'ответа', 'ответов', 'ответов');
+function unitRow(u) {
+  const k = known(u), ok = open(u), n = u.phrases.length, begun = u.phrases.some((x) => !isNew(x));
+  return `<li>${btn('unit', `<span class="name">${esc(L(u.title))}<small>${u.words ? `<span lang="en">${u.phrases.slice(0, 4).map((x) => esc(enOf(x))).join(', ')}</span>` : esc(L(u.about))}</small></span>${!ok ? icon('lock') : begun ? `<span class="count" aria-label="${t('Знаешь #0 из #1', k, n)}">${k}<i>/${n}</i></span>` : icon('go')}`, `row ${ok ? '' : 'locked'}`, `data-id="${u.id}"`)}</li>`;
+}
+
+function unitPage() {
+  const u = S.unit, ok = open(u), k = known(u), left = u.phrases.filter((x) => !boxOf(x)), fresh = left.filter(isNew).length, sec = secOf(u), passed = db.dialogs[u.id];
+  return `${pageTop(esc(L(sec)))}
+  <section class="lead">${art(`s-${sec.id}`, 'wide')}<h2 class="long">${esc(L(u.title))}</h2><p class="how">${esc(L(u.about))}</p>
+    ${ok ? btn('learn', !left.length ? t('Повторить всё') : fresh === 10 ? t('Начать') : t('Продолжить'), 'main', `data-id="${u.id}"`) : btn('pro', t('Открыть полный доступ'), 'main')}</section>
+  ${ok ? `<section><h2>${t('Диалог')}</h2>${fresh > 5 ? `<p class="muted">${t('Диалог откроется после пяти фраз')}</p>` : `<ul class="units">${line('dialog', u.id, 'i-bubbles', 'topics', esc(L(u.dialog.with)), t('Видишь реплику и отвечаешь'))}${line('blind', u.id, 'i-headphones', 'ear', t('Вслепую'), passed ? t('Реплику слышно, но не видно: как в жизни') : t('Труднее: реплику только слышно'))}</ul>`}</section>` : ''}
+  <section><h2>${ok ? t('Знаешь #0 из #1', k, 10) : t('Что внутри')}</h2>${ok && !k && !left.length ? `<p class="muted gap">${t('Фраза станет выученной, когда вспомнишь её в другой день.')}</p>` : ''}<ul class="mine">${u.phrases.map((x) => phraseRow(x, ok)).join('')}</ul></section>`;
+}
+const phraseRow = (x, ok) => `<li class="${boxOf(x) > 1 ? 'known' : ''}"><span>${esc(L(x))}${ok ? `<small lang="en">${esc(enOf(x))}${x.word && ipaText(enOf(x)) ? ` <span class="ipa" aria-hidden="true">${ipaText(enOf(x))}</span>` : ''}</small>` : ''}</span>${ok ? btn('phrase', icon('sound'), 'icon', `data-id="${x.id}" aria-label="${t('Прослушать')}"`) : ''}</li>`;
+
+/* Слова: блок на главной, список тем, тема */
+const words = (n) => count(n, 'слово', 'слова', 'слов');
+const wordsKnown = () => WORDS.filter((x) => boxOf(x) > 1).length;
+const hasNew = (u) => open(u) && u.phrases.some(isNew);
+const nextSet = () => SETS.find((u) => u.id === db.set && hasNew(u)) ?? SETS.find(hasNew);
+let groupOpen; // какие группы слов раскрыты
+function wordsPage() {
+  const next = nextSet(), k = wordsKnown(), first = next?.phrases.find(isNew);
+  return `<header class="top"><h1 class="logo">${t('Слова')}</h1><span class="count">${k}<i>/${WORDS.length}</i></span></header>
+  ${next ? `<section class="hero"><div><p class="kick">${esc(L(next.title))}</p><h2 lang="en">${esc(enOf(first))}</h2>${ipaLine(enOf(first))}</div>${art('helper-show', 'bird')}${btn('learn', t('Учить пять слов'), 'main', `data-id="${next.id}"`)}</section>` : ''}
+  <section>${GROUPS.map((g) => { const n = g.units.reduce((a, u) => a + known(u), 0); return `<details data-sec="${g.id}" ${groupOpen?.[g.id] ? 'open' : ''}><summary><span>${esc(L(g))}<small>${n ? t('Знаешь #0 из #1', n, g.units.length * 20) : count(g.units.length, 'тема', 'темы', 'тем')}</small></span>${icon('down')}</summary>${openFirst(g.units)}</details>`; }).join('')}</section>`;
+}
+function setPage() {
+  const u = S.unit, ok = open(u), k = known(u), left = u.phrases.some((x) => !boxOf(x));
+  return `${pageTop(esc(L(GROUPS.find((g) => g.units.includes(u)))))}
+  <section class="lead"><h2 class="long">${esc(L(u.title))}</h2>
+    ${ok ? btn('learn', !left ? t('Повторить всё') : k ? t('Продолжить') : t('Начать'), 'main', `data-id="${u.id}"`) : btn('pro', t('Открыть полный доступ'), 'main')}</section>
+  ${ok ? `<section><h2>${t('Закрепить')}</h2><ul class="units">${line('pairs', u.id, 'i-cards', 'pairs', t('Пары'), t('Соедини слово с переводом'))}${line('ear', u.id, 'i-headphones', 'ear', t('На слух'), t('Слушаешь слово, выбираешь смысл'))}${line('spell', u.id, 'i-blocks', 'build', t('По буквам'), t('Собери слово из букв'))}</ul></section>` : ''}
+  <section><h2>${ok ? t('Знаешь #0 из #1', k, u.phrases.length) : t('Что внутри')}</h2><ul class="mine">${u.phrases.map((x) => phraseRow(x, ok)).join('')}</ul></section>`;
+}
+function pairs() {
+  const bar = Math.round((S.firstDone / S.total) * 100), cell = (side, x) => btn('pair', side === 'en' ? `<span lang="en">${esc(enOf(x))}</span>` : esc(L(x)), S.gone.has(x) ? 'gone' : S.miss?.includes(x) && S.miss[side === 'en' ? 0 : 1] === x ? 'wrong' : S.sel?.side === side && S.sel.x === x ? 'sel' : '', `data-id="${side}:${S[side].indexOf(x)}" ${S.gone.has(x) ? 'disabled' : ''}`);
+  return `<header class="top">${iconBtn('back', 'close', t('Закончить занятие'))}<div class="bar" role="progressbar" aria-label="${t('Пройдено')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${bar}"><i style="width:${bar}%"></i></div></header>
+  <section class="card"><h1 class="ask">${t('Соедини слово с переводом')}</h1><div class="duo"><div>${S.en.map((x) => cell('en', x)).join('')}</div><div>${S.tr.map((x) => cell('tr', x)).join('')}</div></div></section>`;
+}
+
+function stats() {
+  const now = Date.now(), keys = Object.keys(db.days).filter(active).sort(), run = streak(keys, now, db.kept), best = bestRun();
+  const words = aloud(), learnt = learntPhrases();
+  const from = -((new Date(now).getDay() + 6) % 7) - 28;
+  const cell = (d) => { const k = dayKey(d), n = db.days[k]?.done ?? 0; return `<li class="${active(k) ? (n >= db.goal ? 'full' : 'on') : db.kept.includes(k) ? 'kept' : ''} ${k === dayKey(now) ? 'now' : ''} ${d > now ? 'next' : ''}"><span aria-label="${d.toLocaleDateString(locale(), { day: 'numeric', month: 'long' })}${active(k) ? `, ${phrases2(n)}` : ''}">${d.getDate()}</span></li>`; };
+  const list = sections().map((s) => ({ s, k: s.units.reduce((n, u) => n + known(u), 0), n: s.units.length * 10 }));
+  return `${pageTop(t('Прогресс'))}
+  <section class="lead"><p>${t('Знаешь')}</p><h2>${count(learnt, 'фразу', 'фразы', 'фраз')}</h2><p class="how">${learnt ? t('Столько ты уже говоришь по памяти.') : t('Пройди занятие с фразами, и они появятся здесь.')}</p></section>
+  <dl class="facts"><div><dt>${t('Дней подряд')}</dt><dd>${run}</dd></div><div><dt>${t('Лучшая серия')}</dt><dd>${best}</dd></div><div><dt>${t('Знаешь слов')}</dt><dd>${wordsKnown()}</dd></div><div><dt>${t('Слов вслух')}</dt><dd>${words}</dd></div>${pace()}</dl>
+  <section><h2>${t('Пять недель')}</h2><ol class="cal">${Array.from({ length: 35 }, (_, i) => cell(dayShift(now, from + i))).join('')}</ol><p class="muted">${spareText()}</p></section>
+  ${badgesBlock()}
+  <section><h2>${t('Разделы')}</h2>${list.every((x) => !x.k) ? `<p class="muted">${t('Разделы появятся здесь, когда выучишь первые фразы.')}</p>` : ''}<ul class="parts">${list.filter((x) => x.k).map(({ s, k, n }) => `<li><span>${esc(L(s))}</span><span class="count">${k}<i>/${n}</i></span><span class="bar"><i style="width:${(k / n) * 100}%"></i></span></li>`).join('')}</ul></section>`;
+}
+
+function find() {
+  return `${pageTop(t('Поиск'))}
+  <div><label class="sr" for="q">${t('Слово или тема')}</label><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="${t('Слово или тема')}" value="${esc(S.q ?? '')}"></div>
+  <section id="found" aria-live="polite">${found()}</section>`;
+}
+function found() {
+  const q = (S.q ?? '').trim();
+  if (q.length < 2) return `<p class="muted">${t('Ищи на своём языке или по-английски: «врач», «билет», «sorry».')}</p>`;
+  const units = [...UNITS, ...SETS].filter((u) => matches(q, L(u.title), L(u.about))).slice(0, 8);
+  const found = all().filter((x) => matches(q, L(x), expand(x.en).join(' '))), hits = found.filter((x) => !x.word), list = found.filter((x) => x.word);
+  if (!units.length && !found.length) return `<p>${t('Ничего не нашлось. Нужную фразу можно добавить в «Мои фразы».')}</p>${btn('own', t('Мои фразы'))}`;
+  const opened = (x) => !x.unit || open(unit(x.unit));
+  return `${units.length ? `<ul class="units">${units.map(unitRow).join('')}</ul>` : ''}${list.length ? `<h2>${t('Слова')}: ${list.length}</h2><ul class="mine">${list.slice(0, 15).map((x) => phraseRow(x, opened(x))).join('')}</ul>` : ''}${hits.length ? `<h2>${t('Фразы')}: ${hits.length}</h2><ul class="mine">${hits.slice(0, 30).map((x) => phraseRow(x, opened(x))).join('')}</ul>${hits.length > 30 ? `<p class="muted">${t('Показаны первые 30. Уточни запрос.')}</p>` : ''}` : ''}`;
+}
+
+/* На скорость и «Без рук» */
+function fast() {
+  const c = S.cur, done = S.picked !== undefined, yes = S.game === 'yes';
+  return `<header class="top">${iconBtn('back', 'close', t('Закончить занятие'))}<div class="bar time"><i style="animation-delay:-${(Date.now() - S.from) / 1000}s"></i></div><span class="count" aria-label="${t('Верных')}">${S.firstTry}</span></header>
+  <section class="card">${yes ? `<h2 lang="en">${esc(enOf(c))}</h2><p class="line">${esc(L(S.shown))}</p>
+  <ul class="options two">${[t('Верно'), t('Неверно')].map((x, i) => `<li>${btn('quick', x, done ? (S.options[i] ? 'right' : i === S.picked ? 'wrong' : '') : '', `data-id="${i}" ${done ? 'disabled' : ''}`)}</li>`).join('')}</ul></section>`
+    : `<h2 class="${L(c).length > 34 ? 'long' : ''}">${esc(L(c))}</h2>
+  <ul class="options" lang="en">${S.options.map((x, i) => `<li>${btn('quick', esc(enOf(x)), done ? (x === c ? 'right' : i === S.picked ? 'wrong' : '') : '', `data-id="${i}" ${done ? 'disabled' : ''}`)}</li>`).join('')}</ul></section>`}`;
+}
+function walk() {
+  const c = S.cur;
+  return `<header class="top">${iconBtn('back', 'close', t('Закончить занятие'))}<h1>${t('Без рук')}</h1></header>
+  <section class="card"><h2 class="${L(c).length > 34 ? 'long' : ''}">${esc(L(c))}</h2><p class="line" lang="en">${S.reveal ? esc(enOf(c)) : ''}</p>${S.reveal ? ipaLine(enOf(c)) : ''}
+  <p class="muted">${S.mute ? t('На устройстве нет голоса для твоего языка: фраза видна на экране, ответ прозвучит.') : t('После фразы есть пауза: успей сказать её по-английски. Экран должен быть включён.')}</p></section>
+  <footer class="dock">${btn('walkpause', icon(S.playing ? 'pause' : 'play'), 'mic', `aria-label="${S.playing ? t('Пауза') : t('Продолжить')}"`)}<div class="pair">${btn('walknext', t('Следующая'))}</div></footer>`;
+}
+function pace() {
+  const mid = (a) => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
+  const days = Object.keys(db.days).sort().map((k) => db.days[k].think).filter((x) => x?.length >= 5);
+  return days.length ? `<div><dt>${t('Пауза перед ответом')}</dt><dd>${secs(mid(days.at(-1)))}<i> ${t('с')}</i></dd></div>` : '';
+}
+
+function drill() {
+  const c = S.cur, bar = Math.round((S.doneCount / S.total) * 100);
+  if (c.intro) return intro();
+  if (c.kind) return KIND[c.kind](c, lessonTop(bar), S.picked !== undefined);
+  const r = S.result, ru = L(c), words = enOf(c).split(' '), hidden = S.blind && !r;
+  return `${lessonTop(bar)}
+  <section class="card">
+    ${c.them ? `<div class="them"><small>${esc(S.unit?.dialog ? L(S.unit.dialog.with) : t('Собеседник'))}</small>${hidden ? `<p>${S.asked ? t('Повторяю медленнее') : t('Слушай реплику')}</p>` : `<p lang="en">${tap(c.them)}</p>`}<div>${iconBtn('them', 'sound', t('Прослушать реплику'))}${btn('themslow', t('Медленно'), 'mini')}</div></div>${r ? '' : GLOSS}` : ''}
+    ${c.base ? `<div class="base"><p lang="en">${esc(c.base)}</p>${iconBtn(`sayit" data-id="${esc(c.base)}`, 'sound', t('Прослушать'))}</div>` : ''}
+    <p class="kick">${c.base ? t('А теперь скажи так') : c.them ? t('Ответь') : c.word ? t('Скажи это слово') : t('Скажи по-английски')}</p>
+    <h2 class="${ru.length > 34 ? 'long' : ''}">${esc(ru)}</h2>
+    <div class="answer" aria-live="polite">${r ? verdict(r) : S.hint ? `<p class="slots" lang="en">${words.map((w, i) => `<span style="--n:${w.length}">${esc(i < 2 && words.length > 2 ? w : w[0])}</span>`).join(' ')}</p>` : ''}${r ? '' : heardLine()}</div>
+    ${S.error ? `<p class="error" role="alert">${esc(S.error)}</p>` : ''}
+  </section>
+  <footer class="dock">${r ? `
+      ${r.verdict === 'no' && !r.gaveUp ? btn('accept', S.judging ? t('Проверяю…') : t('Мой вариант тоже верный'), 'quiet', S.judging ? 'disabled' : '') : ''}
+      ${r.verdict === 'no' && canListen && !S.typing ? btn('echo', S.listening ? t('Слушаю…') : S.echo ? `${S.echo === 'ok' ? t('Хорошо звучит') : t('Сказать ещё раз')}` : t('Повторить вслух'), 'wide2') : ''}
+      ${btn('next', t('Дальше'), 'main')}`
+    : `${S.typing ? `<form data-form="answer"><label class="sr" for="say">${t('Ответ по-английски')}</label><input id="say" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${t('По-английски')}"><button class="main">${t('Проверить')}</button></form>`
+      : micBtn('mic', t('Ответить голосом'))}
+      <div class="pair three">${btn('giveup', t('Не знаю'))}${btn('hint', t('Подсказка'), '', S.hint ? 'disabled' : '')}${canListen ? btn('typing', S.typing ? t('Голосом') : t('Текстом')) : ''}</div>`}
+  </footer>`;
+}
+const novice = () => db.path === 'zero' || db.lessons < 3;
+const heardLine = () => `<div class="hearing">${S.listening ? art('helper-listen', 'mini2') : ''}<p id="heard" lang="en">${S.listening ? `<em lang="${lang()}">${t('Слушаю…')}</em>` : ''}</p></div>`;
+const micBtn = (act, label) => `${btn(act, icon('mic'), `mic${S.listening ? ' on' : ''}`, `aria-label="${S.listening ? t('Остановить запись') : label}"`)}${novice() ? `<p class="under">${S.listening ? t('Говори, я слушаю') : t('Нажми и говори')}</p>` : ''}`;
+// Задания курса, где говорить ещё не нужно
+const KIND = {
+  rule: (c, top) => `${top}<section class="card"><p class="kick">${t('Правило')}</p><h2 class="long">${esc(c.title)}</h2><p class="rule">${esc(c.rule)}</p>${examples(c)}</section><footer class="dock">${btn('next', t('Понятно'), 'main')}</footer>`,
+  read: (c, top) => `${top}<section class="card"><p class="kick">${t('Учимся читать')}</p><h2 class="long">${esc(L(c.title))}</h2><p class="rule">${esc(L(c.tip))}</p>
+    <ul class="options two words" lang="en">${c.words.map((w) => `<li>${btn('sayit', `${esc(w)}<span class="ipa" aria-hidden="true">${ipaText(w)}</span><small lang="${lang()}">${esc(L(gloss(w)))}</small>`, '', `data-id="${w}"`)}</li>`).join('')}</ul><p class="muted">${t('Нажми на каждое слово и повтори за голосом.')}</p></section><footer class="dock">${btn('next', t('Дальше'), 'main')}</footer>`,
+  which: (c, top, done) => `${top}<section class="card"><p class="kick">${t('Какое слово звучит?')}</p>${btn('again', icon('sound'), 'play', `aria-label="${t('Прослушать ещё раз')}"`)}
+    <ul class="options two words" lang="en">${S.options.map((w, i) => `<li>${btn('pick', esc(w), done ? (w === c.en ? 'right' : i === S.picked ? 'wrong' : '') : '', `data-id="${i}" ${done ? 'disabled' : ''}`)}</li>`).join('')}</ul></section><footer class="dock">${done ? btn('next', t('Дальше'), 'main') : ''}</footer>`,
+  ear: (c, top, done) => `${top}${earBody(c, done)}<footer class="dock">${done ? btn('next', t('Дальше'), 'main') : ''}</footer>`,
+  build: (c, top, done) => `${top}${buildBody(c, done)}<footer class="dock">${done ? btn('next', t('Дальше'), 'main') : btn('checktiles', t('Проверить'), 'main', S.built.length ? '' : 'disabled')}</footer>`,
+};
+const earBody = (c, done) => `<section class="card"><p class="kick">${t('Что ты слышишь?')}</p>${btn('again', icon('sound'), 'play', `aria-label="${t('Прослушать ещё раз')}"`)}
+    <div class="shown" aria-live="polite">${done ? `<p class="line" lang="en">${tap(enOf(c))}</p>${ipaLine(enOf(c))}` : ''}</div>
+    <ul class="options">${S.options.map((x, i) => `<li>${btn('pick', esc(L(x)), done ? (x.id === c.id ? 'right' : i === S.picked ? 'wrong' : '') : '', `data-id="${i}" ${done ? 'disabled' : ''}`)}</li>`).join('')}</ul>${GLOSS}</section>`;
+const buildBody = (c, done, spell) => `<section class="card"><p class="kick">${spell ? t('Собери слово из букв') : t('Собери фразу')}</p><h2 class="${L(c).length > 34 ? 'long' : ''}">${esc(L(c))}</h2>
+    <div class="built ${spell ? 'letters' : ''}" lang="en" aria-label="${spell ? t('Твоё слово') : t('Твоя фраза')}">${S.built.map((i, at) => btn('untile', esc(S.tiles[i]), '', `data-id="${at}" ${done ? 'disabled' : ''}`)).join('')}</div>
+    <div aria-live="polite">${done ? `<div class="result ${S.picked ? 'ok' : 'no'}"><p class="head">${S.picked ? t('Верно') : t('Вот как правильно')}</p><div class="right2"><p class="say" lang="en">${tap(enOf(c))}</p>${iconBtn('again', 'sound', t('Прослушать ещё раз'))}</div>${ipaLine(enOf(c))}</div>${L(c.note) ? `<p class="note">${esc(L(c.note))}</p>` : ''}${GLOSS}` : ''}</div>
+    ${done ? '' : `<div class="tiles ${spell ? 'letters' : ''}" lang="en">${S.tiles.map((w, i) => btn('tile', esc(w), '', `data-id="${i}" ${S.built.includes(i) ? 'disabled' : ''}`)).join('')}</div>`}</section>`;
+const tilesOf = (x) => shuffle(enOf(x).replace(/[?!.,]/g, '').split(' ').map((w, i) => (i || /^I('|$)/.test(w) ? w : w.toLowerCase())));
+function intro() {
+  const c = S.cur, r = S.result, en = enOf(c), note = L(c.note);
+  return `${lessonTop(Math.round((S.doneCount / S.total) * 100))}
+  <section class="card intro"><div class="meet"><div><p class="kick">${S.reading ? t('Повтори за голосом') : c.word ? t('Новое слово') : t('Новая фраза')}</p><p class="mean">${esc(L(c))}</p></div>${art('helper-show', 'bird')}</div>
+    <h2 lang="en" class="${en.length > 34 ? 'long' : ''}">${c.word ? esc(en) : tap(en)}</h2>${ipaLine(en)}
+    <div class="pair start">${btn('introhear', `${icon('sound')}<span>${t('Ещё раз')}</span>`)}${btn('introslow', t('Медленно'))}</div>
+    ${c.ex ? `<div class="exline"><p class="note" lang="en">${tap(c.ex)}</p>${iconBtn('hearex', 'sound', t('Послушать пример'))}</div>` : note ? `<p class="note">${esc(note)}</p>` : ''}${GLOSS}
+    <div class="answer" aria-live="polite">${r ? `<div class="result ${r.verdict === 'no' ? 'almost' : 'ok'}"><p class="head">${r.verdict === 'no' ? t('Слышу немного другое') : t('Хорошо звучит')}</p>${r.verdict === 'no' ? `<p lang="en">${esc(r.said)}</p>` : ''}</div>` : heardLine()}</div>
+    ${S.error ? `<p class="error" role="alert">${esc(S.error)}</p>` : ''}</section>
+  <footer class="dock">${r || S.typing ? btn('next', S.typing && !r ? t('Запомню') : t('Дальше'), 'main') : micBtn('mic', t('Повторить вслух'))}
+    <div class="pair">${r?.verdict === 'no' ? btn('introagain', t('Сказать ещё раз')) : ''}${!r && c.word ? btn('knowit', t('Уже знаю')) : ''}${!r && !S.typing ? btn('next', t('Без микрофона')) : ''}</div></footer>`;
+}
+const MOOD = { ok: 'helper-yes', almost: 'helper-almost', no: 'helper-show' };
+function verdict(r) {
+  const cls = r.gaveUp ? 'shown2' : r.verdict, model = r.trust ? r.said : r.text;
+  const head = r.judged ? t('Засчитано') : { ok: t('Верно'), almost: t('Почти: следи за артиклем'), no: r.gaveUp ? t('Вот как это сказать') : t('Не совсем') }[r.verdict];
+  const far = r.ops.filter((o) => o.t === 'hit').length * 2 < r.ops.length;
+  const diff = far || r.judged ? esc(r.said) : r.ops.map((o) => (o.t === 'hit' ? `<span>${esc(o.w)}</span>` : o.t === 'extra' ? `<del>${esc(o.got)}</del>` : `${o.got ? `<del>${esc(o.got)}</del> ` : ''}<ins>${esc(o.w)}</ins>`)).join(' ');
+  const rule = !S.why && r.tags?.length ? FAULT[r.tags[0]].rule() : '', note = S.why || L(S.cur.note);
+  return `<div class="result ${cls}"><div class="rtop">${art(r.verdict === 'no' && !r.gaveUp ? 'helper-almost' : MOOD[r.verdict], 'mini2')}<p class="head">${head}</p></div>
+    <div class="right2"><p class="say" lang="en">${tap(model)}</p>${iconBtn('hear', 'sound', t('Прослушать ответ'))}</div>${ipaLine(model)}
+    ${!r.gaveUp && (r.verdict !== 'ok' || (r.judged && !r.trust)) ? `<p class="saidline">${say2('Ты сказал{|а}')}: <span lang="en">${diff}</span></p>` : ''}
+    ${r.slow ? `<p class="saidline">${t('Пауза была #0 с, поэтому фраза вернётся раньше.', secs(r.think))}</p>` : ''}</div>
+    ${rule ? `<p class="note">${rule}</p>` : ''}${S.cur.ex ? `<div class="exline"><p class="note" lang="en">${tap(S.cur.ex)}</p>${iconBtn('hearex', 'sound', t('Послушать пример'))}</div>` : note ? `<p class="note">${esc(note)}</p>` : ''}${GLOSS}`;
+}
+
+function finish() {
+  const u = S.unit, n = doneToday(), fast = S.view2 === 'fast', x = S.lesson, p = (S.today || x) && plan(), left = u && !S.isDialog && u.phrases.some(isNew), run = streak(Object.keys(db.days).filter(active), Date.now(), db.kept);
+  const talk = u?.dialog && !S.isDialog && u.phrases.filter(isNew).length <= 5, base = S.scored ?? S.total;
+  const title = x ? t('Шаг #0 пройден', x.n) : S.isDialog ? t('Диалог пройден') : S.reading ? t('Рассказ прочитан вслух') : fast ? t('#0 за минуту', S.game === 'yes' ? words(S.firstTry) : phrases(S.firstTry)) : !base ? t('Всё это ты уже знаешь') : S.firstTry === base ? t('Без единой ошибки') : S.firstTry * 2 >= base ? t('Хорошее занятие') : t('Трудное занятие, и ты его прош{ёл|ла}');
+  const next = p?.step, nextUp = x && next && next !== x ? btn('stepgo', t('Следующий шаг'), 'main', `data-id="${next.id}"`) : left ? btn('learn', u.words ? t('Следующие слова') : t('Следующие фразы'), 'main', `data-id="${u.id}"`) : S.game ? btn(S.game, t('Ещё круг'), 'main', `data-id="${S.sound?.id ?? S.set?.id ?? ''}"`) : S.today && (p.due.length || p.fresh.length) ? btn('today', t('Ещё занятие'), 'main') : '';
+  const how = x ? t('Фразы шага вернутся завтра в начале занятия.') : S.isDialog ? (S.blind ? t('На слух и без текста: это уже настоящий разговор.') : t('Теперь попробуй вслепую: реплики слышно, но не видно.')) : S.story ? t('Слова из рассказа можно сохранить: нажми на слово в тексте.') : S.sound ? t('Повтори эту пару завтра: ухо привыкает не за один раз.') : S.game ? t('Можно начать ещё один круг, фразы будут другие.') : u?.words ? t('Эти слова вернутся завтра, потом через три дня и через неделю.') : t('Эти фразы вернутся завтра, потом через три дня и через неделю.');
+  return `<section class="lead done">${art('helper-done', 'rise')}<h2 class="long">${gendered(title, db.fem)}</h2><p class="how">${fast && S.record ? `${t('Новый рекорд')}. ` : ''}${how}</p></section>
+  <dl class="three">${base ? `<div><dd>${S.firstTry}${fast ? '' : `<i>/${base}</i>`}</dd><dt>${fast ? t('верных') : t('с первого раза')}</dt></div>` : ''}${S.spoken ? `<div><dd>${S.spoken}</dd><dt>${t('слов вслух')}</dt></div>` : ''}<div><dd>${run}</dd><dt>${t(plural(run, 'день подряд', 'дня подряд', 'дней подряд'))}</dt></div></dl>
+  <div class="goalbox"><p><b>${n >= db.goal ? t('Цель на сегодня выполнена') : t('Сегодня #0 из #1', n, phrases2(db.goal))}</b></p><span class="bar grow"><i style="width:${Math.min(100, (n / db.goal) * 100)}%"></i></span></div>
+  ${S.prize ? `<p class="fresh">${t('Все задания дня выполнены.')} ${spareText()}</p>` : ''}${S.news?.length ? `<div class="won"><p class="kick">${t('Новая награда')}</p>${S.news.map((y) => `<p>${y}</p>`).join('')}</div>` : ''}
+  <div class="acts">${nextUp}
+  ${S.isDialog && u && !S.blind ? btn('blind', t('Пройти вслепую'), nextUp ? '' : 'main', `data-id="${u.id}"`) : ''}
+  ${S.story && !S.reading ? btn('storyread', t('Прочитать вслух'), 'main') : ''}${S.story ? btn('stories', t('Все рассказы'), S.reading ? 'main' : '') : ''}
+  ${talk ? btn('dialog', `${t('Диалог')}: ${esc(L(u.dialog.with))}`, nextUp ? '' : 'main', `data-id="${u.id}"`) : ''}
+  ${u?.words ? btn('pairs', t('Закрепить: пары'), '', `data-id="${u.id}"`) : ''}
+  ${S.sound ? btn('sounds', t('Все звуки')) : ''}${btn('home', t('На главную'), nextUp || talk || S.story || (S.isDialog && !S.blind) ? '' : 'main')}</div>`;
+}
+
+/* Тренировки: «На слух» и «Собери фразу» */
+function game() {
+  const c = S.cur, bar = Math.round((S.at / S.total) * 100), done = S.picked !== undefined;
+  if (S.game === 'ear') return `${lessonTop(bar)}${earBody(c, done)}<footer class="dock">${done ? btn('step', t('Дальше'), 'main') : ''}</footer>`;
+  return `${lessonTop(bar)}${buildBody(c, done, S.game === 'spell')}<footer class="dock">${done ? btn('step', t('Дальше'), 'main') : btn('checktiles', t('Проверить'), 'main', S.built.length ? '' : 'disabled')}</footer>`;
+}
+
+function own() {
+  return `${pageTop(t('Мои фразы'))}
+  <form data-form="own" class="own"><label for="own-ru">${t('На твоём языке')}</label><input id="own-ru" maxlength="120" autocomplete="off" required>
+  <label for="own-en">${t('По-английски')}</label><input id="own-en" lang="en" maxlength="160" autocomplete="off" autocapitalize="sentences" required>
+  ${S.error ? `<p class="error" role="alert">${esc(S.error)}</p>` : ''}<button class="main">${t('Добавить')}</button></form>
+  ${db.own.length ? `${btn('ownrun', t('Отработать #0', phrases(Math.min(db.own.length, 15))))}<ul class="mine">${db.own.map((x) => `<li><span>${esc(L(x))}<small lang="en">${esc(x.en)}</small></span>${btn('ownhear', icon('sound'), 'icon', `data-id="${x.id}" aria-label="${t('Прослушать')}"`)}${btn('owndel', icon('close'), 'icon', `data-id="${x.id}" aria-label="${t('Удалить')}"`)}</li>`).join('')}</ul>`
+    : `<p class="muted">${t('Сюда хорошо добавлять то, что уже понадобилось: фразу из письма, из созвона, из фильма. Она вернётся на повторение вместе с остальными.')}</p>`}`;
+}
+
+function talk() {
+  return `<header class="top">${iconBtn('back', 'close', t('Закончить разговор'))}<h1>${esc(L(S.scene.title))}</h1></header>
+  <section class="chat" aria-live="polite">${S.log.map((m, i) => `<div class="msg ${m.me ? 'me' : ''}"><p lang="en">${esc(m.text)}</p>${m.me ? '' : iconBtn(`replay" data-i="${i}`, 'sound', t('Прослушать'))}
+    ${m.fix ? `<p class="fix"><b lang="en">${esc(m.fix.better)}</b>${esc(m.fix.why)}</p>` : ''}</div>`).join('')}
+    ${S.busy ? `<p class="muted">${t('Думает…')}</p>` : ''}
+    ${S.error ? `<p class="error" role="alert">${esc(S.error)}</p>${S.retry ? btn('retry', t('Отправить ещё раз')) : ''}${S.limit && !isPro() ? btn('pro', t('Открыть полный доступ')) : ''}` : ''}
+    ${S.showHint && S.tip ? `<p class="muted">${t('Можно сказать')}: <span lang="en">${esc(S.tip)}</span></p>` : ''}</section>
+  <footer class="dock">${S.busy || S.retry || S.limit ? '' : `<p id="heard" lang="en">${S.listening ? `<em lang="${lang()}">${t('Слушаю…')}</em>` : ''}</p>
+    ${S.typing ? `<form data-form="talk"><label class="sr" for="say">${t('Твоя реплика')}</label><input id="say" lang="en" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder="${t('По-английски')}"><button class="main">${t('Отправить')}</button></form>`
+      : btn('mic', icon('mic'), `mic${S.listening ? ' on' : ''}`, `aria-label="${S.listening ? t('Остановить запись') : t('Ответить голосом')}"`)}
+    <div class="pair">${S.tip && !S.showHint ? btn('tip', t('Что сказать?')) : ''}${canListen ? btn('typing', S.typing ? t('Голосом') : t('Текстом')) : ''}</div>`}</footer>`;
+}
+
+const OFFERS = { month: 'На месяц', year: 'На год', forever: 'Навсегда, один платёж' };
+function pro() {
+  const free = UNITS.filter((u) => u.free).length, paid = UNITS.length - free;
+  const pay = native
+    ? store.offers.length ? `<ul class="offers">${store.offers.map((o) => `<li>${btn('buy', `<span>${t(OFFERS[o.id] ?? o.id)}</span><b>${esc(o.price)}</b>`, o.id === 'year' ? 'main' : '', `data-id="${o.id}"`)}</li>`).join('')}</ul>
+      <p class="muted">${t('Подписка продлевается сама. Отменить её можно в Google Play в любой момент.')}</p>`
+      : `<p class="how">${t('Google Play сейчас не отдаёт цены. Проверь интернет и вход в аккаунт Google.')}</p>${btn('restore', t('Попробовать ещё раз'))}`
+    : server.payUrl ? `<a class="button main" href="${esc(server.payUrl)}" target="_blank" rel="noopener">${t('Оплатить')}</a><p class="how">${t('После оплаты придёт код. Введи его ниже.')}</p>` : `<p class="how">${t('Оплата на сайте пока не открыта. Если код уже есть, введи его ниже.')}</p>`;
+  return `${pageTop(t('Полный доступ'))}
+  <section class="lead">${art('helper-show')}<h2>${native ? t('Все ситуации') : esc(server.price)}</h2>
+  <ul class="gives"><li>${t('Ещё #0 к #1 бесплатным', count(paid, 'ситуация', 'ситуации', 'ситуаций'), free)}</li><li>${t('Школа, учёба, работа, семья, поездки, жизнь за границей, увлечения')}</li><li>${t('Диалог к каждой ситуации')}</li><li>${t('Все рассказы с озвучкой и вопросами')}</li><li>${t('#0 слов с транскрипцией, #1 тем', WORDS.length, SETS.length)}</li>${server.ai ? `<li>${t('До 100 реплик в день в свободном разговоре вместо 8')}</li>` : ''}</ul>
+  ${pay}${S.error && native ? `<p class="error" role="alert">${esc(S.error)}</p>` : ''}</section>${native ? '' : codeForm()}`;
+}
+const codeForm = () => `<form data-form="code" class="code"><label for="code">${t('Код доступа')}</label><div><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(S.codeText ?? '')}"><button>${t('Включить')}</button></div>${S.error ? `<p class="error" role="alert">${esc(S.error)}</p>` : ''}</form>`;
+
+function settings() {
+  const toggle = (key, title, sub, value) => `<label class="switch"><span>${title}<small>${sub}</small></span><input type="checkbox" data-set="${key}" ${value ? 'checked' : ''}></label>`;
+  const status = store.pro ? t('Полный доступ открыт') : t('Полный доступ до #0', new Date(db.proUntil).toLocaleDateString(lang() === 'uk' ? 'uk-UA' : 'ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }));
+  return `${pageTop(t('Настройки'))}
+  ${langPick()}${readPick()}${goalPick()}${femPick()}
+  <ul class="units"><li>${link('likes', '', t('Что тебе ближе'), db.likes.length ? db.likes.map(likeName).join(', ') : t('Выбери темы, они пойдут первыми'))}</li><li>${link('level', '', t('Проверить уровень'), db.level < 0 ? t('12 коротких вопросов') : t('Сейчас примерно #0. Можно пройти ещё раз', ['A0–A1', 'A1', 'A2', 'B1'][db.level]))}</li></ul>
+  ${toggle('slow', t('Медленное произношение'), t('Образцы звучат на четверть медленнее'), db.slow)}
+  ${native ? `${toggle('remind', t('Напоминать каждый день'), t('В уведомлении будет фраза, которую пора вспомнить'), db.remind.on)}${db.remind.on ? `<label class="switch"><span>${t('Время напоминания')}</span><input type="time" data-set="time" value="${esc(db.remind.time)}"></label>` : ''}${S.error ? `<p class="error" role="alert">${esc(S.error)}</p>` : ''}` : ''}
+  ${isPro() ? `<p class="muted">${status}</p>` : `${btn('pro', t('Открыть полный доступ'), 'main')}${native ? '' : codeForm()}`}
+  ${native ? `<section class="weak"><h2>${t('Обновления')}</h2><div id="upd">${updBox()}</div></section>` : ''}
+  <section class="weak"><h2>${t('Данные')}</h2><p class="muted">${native ? t('Прогресс хранится на этом телефоне. Речь распознаёт служба телефона, обычно это Google: записи голоса приложение не сохраняет.') : t('Прогресс хранится только в этом браузере. Речь распознаёт сервис браузера: у Chrome это Google, у Safari — Apple.')}${server.ai ? ` ${t('Реплики свободного разговора обрабатывает ИИ-модель Claude компании Anthropic.')}` : ''}</p>
+  <p><a href="/privacy.html">${t('Политика конфиденциальности')}</a></p>${btn('reset', S.sure ? t('Точно стереть весь прогресс?') : t('Стереть прогресс'), S.sure ? 'danger' : '')}</section>`;
+}
+
+const likesPage = () => `${pageTop(t('Что тебе ближе'))}${likePick()}`;
+const VIEWS = { course, step1, topics, section, train, monos, mono, mylikes: likesPage, sounds: soundsPage, sound: soundPage, stories: storiesPage, story: storyPage, quiz, result: resultPage, hello, home, unit: unitPage, words: wordsPage, set: setPage, pairs, stats, find, fast, walk, drill, finish, game, own, talk, pro, settings };
+function draw() {
+  document.documentElement.lang = lang();
+  document.title = t('Вслух');
+  app.className = `${S.view}${TABS[S.view] ? ' root' : ''}`;
+  app.innerHTML = VIEWS[S.view]() + (TABS[S.view] ? tabs() : '');
+  if (S.typing && !S.result && !S.cur?.kind) $('#say')?.focus();
+  else if (S.result || S.picked !== undefined) $('.dock .main')?.focus({ preventScroll: true });
+  if (S.result && S.view === 'drill') $('.result')?.scrollIntoView({ block: 'nearest' });
+  if (S.view === 'talk') scrollTo(0, document.body.scrollHeight);
+}
+// Путь назад: экраны просмотра складываем в стопку, уроки в неё не попадают
+let trail = [];
+const BROWSE = new Set([...Object.keys(TABS), 'step1', 'section', 'unit', 'set', 'stories', 'story', 'sounds', 'monos', 'own', 'stats', 'settings', 'mylikes', 'find', 'pro']);
+const push = () => { if (BROWSE.has(S.view)) trail.push({ state: S, y: scrollY }); };
+function go(state, y = 0, keep) {
+  const from = S.view;
+  if (state.view === 'finish') {
+    db.lessons++;
+    if (state.isDialog) bump('dialog'); else if (state.game) bump('game'); else if (state.story && !state.reading) bump('story');
+    Object.assign(state, award(), { view2: from });
+  }
+  if (TABS[state.view] && !keep) trail = []; else if (!keep && from !== state.view) push();
+  clearTimeout(S.timer); if (from === 'walk' && state.view !== 'walk') awake(false);
+  stopListening(); hush(); S = state; draw();
+  if (S.view !== 'talk') scrollTo(0, y);
+}
+function back() {
+  const last = trail.pop();
+  if (!last) return go({ view: 'home' });
+  go(Object.assign(last.state, { error: '', listening: false, sure: false }), last.y, true);
+}
+
+/* ---------- Занятие ---------- */
+
+function start(items, extra = {}) {
+  if (!items.length) return go({ view: 'home' });
+  push(); clearTimeout(S.timer);
+  S = { view: 'drill', items, queue: items.map((_, i) => i), tries: {}, total: items.length, scored: items.filter((x) => !x.intro && !x.first && !x.kind).length, doneCount: 0, firstTry: 0, spoken: 0, typing: byText, ...extra };
+  scrollTo(0, 0);
+  step(false);
+}
+function step(auto) {
+  stopListening(); hush();
+  if (S.cur && (S.cur.intro || ['rule', 'read'].includes(S.cur.kind))) S.doneCount++;
+  if (!S.queue.length) {
+    if (S.isDialog) db.dialogs[S.unit.id] = Date.now();
+    if (S.lesson) { db.course[S.lesson.id] = Date.now(); bump('step'); if (db.path === 'zero' && STEPS.every((x) => db.course[x.id])) Object.assign(db, { path: 'some', level: Math.max(1, db.level) }); }
+    if (S.fault) db.errors[S.fault] = [];
+    save(); remind();
+    return go({ ...S, view: 'finish', result: null, picked: undefined });
+  }
+  S.idx = S.queue.shift();
+  const cur = S.items[S.idx];
+  Object.assign(S, { cur, result: null, picked: undefined, echo: '', asked: false, error: '', why: '', hint: false, listening: false, judging: false, shown: performance.now(), spokeAt: 0 });
+  if (cur.kind === 'ear') S.options = shuffle([cur, ...shuffle(cur.near.filter((x) => x.id !== cur.id)).slice(0, 3)]);
+  if (cur.kind === 'which') S.options = shuffle(cur.words);
+  if (cur.kind === 'build') Object.assign(S, { tiles: tilesOf(cur), built: [] });
+  draw(); scrollTo(0, 0);
+  // Новичку микрофон сам не включаем: сначала пусть прочитает и решится
+  const begin = () => { if (S.cur === cur && !S.result && !S.listening) { S.shown = performance.now(); if (auto && !S.typing && !novice()) mic(); } };
+  if (cur.kind) { if (['ear', 'which'].includes(cur.kind)) say(enOf(cur)); } else if (cur.intro) say(enOf(cur), begin); else if (cur.them) say(cur.them, begin, 'm'); else begin();
+}
+/* Шаг курса: правило, чтение, шесть фраз от узнавания к речи, «скажи иначе», старые фразы, короткий диалог */
+function startStep(id) {
+  const x = STEPS.find((y) => y.id === id), at = Date.now(), items = [{ kind: 'rule', title: L(x.title), rule: L(x.rule), examples: x.examples }];
+  if (x.read) { items.push({ kind: 'read', ...x.read }); for (const en of shuffle(x.read.words).slice(0, 2)) items.push({ kind: 'which', en, word: true, words: x.read.words }); }
+  for (let i = 0; i < x.phrases.length; i += 2) {
+    const two = x.phrases.slice(i, i + 2);
+    for (const y of two) items.push({ ...y, intro: true }, { ...y, kind: 'ear', near: x.phrases });
+    for (const y of two) if (enOf(y).split(' ').length > 2) items.push({ ...y, kind: 'build' });
+    items.push(...two.map((y) => ({ ...y, first: true })));
+  }
+  const old = all().filter((y) => isDue(db.cards[y.id], at) && !x.phrases.includes(y)).sort((a, b) => db.cards[a.id].due - db.cards[b.id].due).slice(0, 5);
+  start([...old, ...items, ...x.swaps, ...shuffle(x.phrases), ...x.talk], { lesson: x });
+}
+// Ответ в задании без речи
+function kindDone(right, picked) {
+  S.picked = picked; today().answers++;
+  const n = S.tries[S.idx] = (S.tries[S.idx] ?? 0) + 1, q = right ? S.queue : requeue(S.queue, S.idx, n);
+  if (q === S.queue) S.doneCount++; S.queue = q;
+  save(); draw(); if (S.cur.kind === 'build' || !right) say(enOf(S.cur));
+}
+function echo() {
+  if (S.listening) { stopListening(); S.listening = false; return draw(); }
+  const state = S, cur = S.cur, r = S.result, live = () => S === state && S.cur === cur && S.result === r;
+  hush(); S.listening = true; draw();
+  listen({ onHeard: () => {}, onDone: (o) => { if (!live()) return; S.listening = false; S.echo = checkBest(r.text, cur.word ? wordAnswers(r.text, o, SAME) : o, true).verdict === 'no' ? 'no' : 'ok'; S.spoken++; draw(); }, onFail: (code) => { if (!live()) return; Object.assign(S, { listening: false, error: failText(code) }); draw(); } });
+}
+function mic() {
+  if (S.listening) { stopListening(); S.listening = false; return draw(); }
+  const state = S;
+  Object.assign(S, { listening: true, error: '' });
+  draw();
+  listen({
+    onHeard: (x) => { if (S !== state) return; S.spokeAt ||= performance.now(); const h = $('#heard'); if (h) h.textContent = x; },
+    onDone: (options) => { if (S !== state) return; S.listening = false; S.view === 'talk' ? send(options[0]) : answer(options, true); },
+    onFail: (code) => { if (S !== state) return; Object.assign(S, { listening: false, error: failText(code) }); if (code !== 'no-speech' && code !== 'aborted') S.typing = true; draw(); },
+  });
+}
+function answer(options, voice) {
+  // В разговоре вслепую можно переспросить, как в жизни
+  if (S.blind && S.cur.them && !S.asked && options.some((x) => /^(sorry|pardon|(sorry )?(can|could) you (please )?(repeat|say)|(please )?repeat|say (it|that) again|slowly|more slowly|i don'?t understand|i didn'?t (catch|hear))/i.test(x.trim()))) { Object.assign(S, { asked: true, listening: false, error: '' }); draw(); return speak(S.cur.them, { rate: 0.65, who: 'm' }); }
+  if (S.cur.word) options = wordAnswers(S.cur.en, options, voice ? SAME : {});
+  const r = checkBest(S.cur.en, options, voice);
+  if (S.cur.word) r.text = expand(S.cur.en).find((w) => w.toLowerCase() === r.text.toLowerCase()) ?? r.text;
+  if (r.verdict === 'empty') { S.error = voice ? t('Не получилось разобрать английскую речь. Попробуй ещё раз.') : t('Напиши ответ по-английски.'); return draw(); }
+  byText = !voice;
+  if (S.cur.intro) { S.spoken += r.said.split(/\s+/).length; today().words += r.said.split(/\s+/).length; today().answers++; Object.assign(S, { result: r, listening: false, error: '' }); save(); return draw(); }
+  if (voice) {
+    const n = r.said.split(/\s+/).length;
+    S.spoken += n; today().words += n;
+    r.think = Math.max(0, (S.spokeAt || performance.now()) - S.shown);
+    if (!S.cur.intro && r.verdict !== 'no' && r.think < 30_000) today().think = [...today().think, Math.round(r.think)].slice(-200);
+  }
+  settle(r);
+}
+function giveUp() { settle({ verdict: 'no', gaveUp: true, ops: [], text: enOf(S.cur) }); }
+function settle(r) {
+  stopListening();
+  const id = S.cur.id, n = S.tries[S.idx] ?? 0;
+  today().answers++; if (id && isNew(S.cur) && !S.cur.first) bump('fresh');
+  if (r.verdict !== 'ok' && !r.gaveUp && !S.cur.word) for (const k of (r.tags = faults(r.ops))) db.errors[k] = [...(db.errors[k] ?? []), { at: Date.now(), id }].slice(-20);
+  S.undo = { queue: S.queue, card: id && db.cards[id], n };
+  S.tries[S.idx] = n + 1;
+  if (r.verdict === 'no') {
+    if (id) db.cards[id] = schedule(db.cards[id], 'no', Date.now());
+    const q = requeue(S.queue, S.idx, n + 1);
+    if (q === S.queue) S.doneCount++;
+    S.queue = q;
+  } else pass(r.verdict, n, r);
+  Object.assign(S, { result: r, listening: false, error: '' });
+  save(); draw();
+  if (!/^ok$/.test(r.verdict) || !S.cur.them) say(r.text);
+}
+function pass(v, n, r) {
+  const id = S.cur.id, c = id && db.cards[id];
+  S.doneCount++; if (S.cur.first) return;
+  tick(); if (!n) S.firstTry++;
+  if (!id) return;
+  // Знакомую фразу надо говорить сразу: с долгой паузой она не идёт дальше по срокам
+  if (r?.think && c?.box > 2 && r.think > 2500 + L(S.cur).length * 60) r.slow = true;
+  // После ошибки в этом же занятии фраза остаётся в начале пути и вернётся завтра
+  db.cards[id] = n ? schedule({ ...c, box: 0 }, 'ok', Date.now()) : schedule(r?.slow ? { ...c, box: c.box - 1 } : c, v, Date.now());
+}
+async function accept() {
+  const state = S, cur = S.cur, r = S.result;
+  let j;
+  if (server.ai && cur.unit && !cur.word) {
+    S.judging = true; draw();
+    try { j = await call('judge', { id: cur.id, said: r.said }); } catch { /* без сервера верим ученику */ }
+    if (S !== state || S.cur !== cur || S.result !== r) return;
+    S.judging = false;
+    if (j) S.why = j.why;
+    if (j && !j.ok) return draw();
+  }
+  const requeued = S.queue !== S.undo.queue, was = S.undo.card;
+  S.queue = S.undo.queue;
+  if (!requeued) S.doneCount--;
+  if (cur.id) { if (was) db.cards[cur.id] = was; else delete db.cards[cur.id]; }
+  for (const k of r.tags ?? []) db.errors[k] = db.errors[k].slice(0, -1);
+  pass('ok', S.undo.n, r);
+  // Проверить ответ некому — верим, но дальше по срокам фразу не двигаем и показываем образец
+  if (!j && was && cur.id) db.cards[cur.id] = { ...was, due: Date.now() + DAY };
+  S.result = { ...r, verdict: 'ok', judged: true, trust: !!j };
+  save(); draw(); if (!j) say(r.text);
+}
+
+/* ---------- Тренировки ---------- */
+
+const ROUND = 8;
+// Сначала уже встречавшиеся фразы, при нехватке добавляем из открытых ситуаций
+function pool(fits = () => true) {
+  const items = [...sections().flatMap((s) => s.units).filter(open).flatMap((u) => u.phrases), ...db.own].filter(fits);
+  const seen = shuffle(items.filter((x) => db.cards[x.id]));
+  return [...seen, ...items.filter((x) => !db.cards[x.id])].slice(0, ROUND);
+}
+function startGame(name, id) {
+  const set = id ? unit(id) : undefined;
+  const fits = (x) => name !== 'spell' || /^[a-z]{3,10}$/i.test(enOf(x));
+  const items = set ? shuffle(set.phrases.filter(fits)).sort((a, b) => isNew(a) - isNew(b)).slice(0, ROUND) : pool(name === 'order' ? (x) => { const n = enOf(x).split(' ').length; return n > 2 && n < 10; } : undefined);
+  push(); stopListening();
+  S = { view: 'game', game: name, set, items: shuffle(items), at: -1, total: items.length, firstTry: 0 };
+  gameStep();
+}
+function gameStep() {
+  hush();
+  if (++S.at >= S.total) { remind(); return go({ ...S, view: 'finish' }); }
+  S.cur = S.items[S.at]; S.picked = undefined;
+  if (S.game === 'ear') {
+    const base = S.cur.word ? WORDS : PHRASES, near = shuffle(base.filter((x) => x.unit === S.cur.unit && x !== S.cur));
+    const far = shuffle(base.filter((x) => x.unit !== S.cur.unit));
+    S.options = shuffle([S.cur, ...near.slice(0, S.cur.word ? 3 : 2), ...far].slice(0, 4));
+  } else if (S.game === 'spell') {
+    S.tiles = shuffle([...enOf(S.cur).toLowerCase()]); S.built = [];
+  } else {
+    S.tiles = tilesOf(S.cur);
+    S.built = [];
+  }
+  draw(); scrollTo(0, 0);
+  if (S.game === 'ear') say(enOf(S.cur));
+}
+function gameDone(right, picked) {
+  S.picked = picked; if (right) { S.firstTry++; tick(); }
+  today().answers++; save(); draw();
+  if (S.game !== 'ear') say(enOf(S.cur));
+}
+
+/* Пары: по пять слов на экране */
+function startPairs(id) {
+  const set = unit(id), items = shuffle(set.phrases).sort((a, b) => isNew(a) - isNew(b)).slice(0, 10);
+  go({ view: 'pairs', game: 'pairs', set, items, total: items.length, firstTry: 0, firstDone: 0, bad: new Set(), en: [], tr: [], gone: new Set() });
+  pairsNext(); draw();
+}
+function pairsNext() { const five = S.items.slice(S.firstDone, S.firstDone + 5); Object.assign(S, { en: shuffle(five), tr: shuffle(five), gone: new Set(), sel: null, miss: null }); }
+function pair(key) {
+  const [side, i] = key.split(':'), x = S[side][+i], state = S;
+  if (side === 'en') say(enOf(x));
+  S.miss = null;
+  if (!S.sel || S.sel.side === side) { S.sel = { side, x }; return draw(); }
+  const other = S.sel.x; S.sel = null; today().answers++;
+  if (other === x) {
+    S.gone.add(x); S.firstDone++; if (!S.bad.has(x)) { S.firstTry++; tick(); }
+    if (S.gone.size === S.en.length) {
+      if (S.firstDone >= S.total) { save(); remind(); draw(); return setTimeout(() => S === state && go({ ...S, view: 'finish' }), 500); }
+      setTimeout(() => { if (S === state) { pairsNext(); draw(); } }, 450);
+    }
+  } else { S.bad.add(x).add(other); S.miss = side === 'en' ? [x, other] : [other, x]; }
+  save(); draw();
+}
+
+/* На скорость: минута, три варианта, счёт верных */
+const MINUTE = 60_000;
+function startFast(game = 'fast') {
+  const yes = game === 'yes', seen = shuffle((yes ? WORDS : PHRASES).filter((x) => db.cards[x.id])), rest = shuffle((yes ? SETS : sections().flatMap((s) => s.units)).filter(open).slice(0, 6).flatMap((u) => u.phrases).filter(isNew));
+  go({ view: 'fast', game, items: [...seen, ...rest], at: -1, firstTry: 0, from: Date.now(), ...fastNext({ game, items: [...seen, ...rest], at: -1 }) });
+  const state = S;
+  setTimeout(() => { if (S.from !== state.from || S.view !== 'fast') return; const key = yes ? 'best2' : 'best', record = S.firstTry > db[key]; if (record) db[key] = S.firstTry; save(); remind(); go({ ...S, view: 'finish', record }); }, MINUTE);
+}
+function fastNext({ game, items, at }) {
+  const i = (at + 1) % items.length, cur = items[i], near = shuffle((cur.word ? WORDS : PHRASES).filter((x) => x.unit === cur.unit && x !== cur));
+  if (game === 'yes') { const truth = Math.random() < 0.5; return { at: i, cur, picked: undefined, shown: truth ? cur : near[0], options: [truth, !truth] }; }
+  return { at: i, cur, picked: undefined, options: shuffle([cur, near[0], near[1]]) };
+}
+function quick(i) {
+  const right = S.game === 'yes' ? S.options[i] : S.options[i] === S.cur, state = S, cur = S.cur;
+  S.picked = +i; today().answers++; if (right) { S.firstTry++; tick(); } save(); draw();
+  setTimeout(() => { if (S !== state || S.cur !== cur || S.view !== 'fast') return; Object.assign(S, fastNext(S)); draw(); }, right ? 250 : 1300);
+}
+
+/* Без рук: фраза на своём языке, пауза, ответ дважды */
+function startWalk() {
+  const seen = shuffle(all().filter((x) => db.cards[x.id])), rest = sections().flatMap((s) => s.units).filter(open).flatMap((u) => u.phrases).filter(isNew);
+  const items = [...seen, ...rest].slice(0, 40);
+  go({ view: 'walk', items, at: -1, cur: items[0], playing: true });
+  awake(true); walkNext();
+}
+function walkNext() {
+  const state = S, turn = (S.turn = (S.turn ?? 0) + 1), live = () => S === state && S.turn === turn && S.playing;
+  const later = (ms, fn) => { clearTimeout(S.timer); S.timer = setTimeout(() => live() && fn(), ms); };
+  hush(); S.at = (S.at + 1) % S.items.length;
+  Object.assign(S, { cur: S.items[S.at], reveal: false }); draw();
+  const en = enOf(S.cur), read = (fn) => say(en, () => live() && fn());
+  speak(L(S.cur), { lang: lang(), rate: 1, onEnd: (ok) => {
+    if (!live()) return;
+    if (!ok && !S.mute) { S.mute = true; draw(); }
+    later((ok ? 2200 : 3500) + en.length * 70, () => { S.reveal = true; draw(); read(() => later(1200, () => read(() => later(1500, walkNext)))); });
+  } });
+}
+function walkPause() {
+  S.playing = !S.playing; awake(S.playing);
+  if (S.playing) { S.at--; walkNext(); } else { clearTimeout(S.timer); hush(); draw(); }
+}
+
+/* ---------- Разговор ---------- */
+
+function startTalk(scene) {
+  go({ view: 'talk', scene, log: [{ text: scene.open }], typing: byText });
+  say(scene.open);
+}
+function send(text) {
+  if (!text.trim()) return;
+  byText = S.typing;
+  if (!S.typing) { today().words += text.split(/\s+/).length; }
+  today().answers++; save();
+  S.log.push({ me: true, text: text.trim() });
+  request();
+}
+async function request() {
+  const state = S;
+  Object.assign(S, { busy: true, error: '', retry: false, showHint: false });
+  draw();
+  try {
+    const r = await call('talk', { scene: S.scene.id, history: S.log.slice(-21).map(({ me, text }) => ({ me: !!me, text })) });
+    if (S !== state) return;
+    if (!r.ok && r.better) S.log.at(-1).fix = { better: r.better, why: r.why };
+    S.log.push({ text: r.reply });
+    Object.assign(S, { busy: false, tip: r.hint });
+    draw(); say(r.reply);
+  } catch (e) {
+    if (S !== state) return;
+    Object.assign(S, { busy: false, error: e.message, limit: e.status === 429, retry: e.status !== 429 });
+    draw();
+  }
+}
+
+/* ---------- Напоминания и покупки в Android ---------- */
+
+function remind() {
+  if (!N) return;
+  const now = Date.now(), items = all();
+  const list = [...items.filter((x) => db.cards[x.id]).sort((a, b) => db.cards[a.id].due - db.cards[b.id].due), ...sections().flatMap((s) => s.units).filter(open).flatMap((u) => u.phrases).filter((x) => !db.cards[x.id])];
+  const [hour, minute] = db.remind.time.split(':').map(Number);
+  N.remind(JSON.stringify({ on: db.remind.on, hour, minute, title: t('Как это сказать по-английски?'), items: list.slice(0, 14).map((x) => L(x)), now }));
+}
+on('store', (d) => { store = d; if ([...Object.keys(TABS), 'pro', 'settings'].includes(S.view)) { if (d.error && S.view === 'pro') S.error = t('Покупка не прошла. Деньги не списаны, попробуй ещё раз.'); else if (S.view === 'pro' && d.pro) return go({ view: 'home' }); draw(); } });
+on('update', (d) => { update = d.name || '1'; if (S.view === 'home') draw(); setUpd(''); });
+on('checked', (d) => setUpd(d.state, d.name));
+on('notify', (d) => { if (d.ok) return; db.remind = { ...db.remind, on: false }; save(); remind(); if (S.view === 'settings') { S.error = t('Телефон не разрешает уведомления. Включи их для приложения в настройках телефона.'); draw(); } });
+on('pause', () => { if (S.view === 'mono') return monoEnd(); if (S.view === 'walk' && S.playing) return walkPause(); if (S.listening) { stopListening(); S.listening = false; draw(); } hush(); });
+// Кнопка «Назад»: true — экран закрыт, false — можно выходить из приложения
+window.onBack = () => {
+  if (S.view === 'home' || (S.view === 'hello' && !S.step)) return false;
+  if (S.view === 'hello') { S.step--; draw(); } else if (TABS[S.view] || S.view === 'finish') go({ view: 'home' }); else back();
+  return true;
+};
+
+/* ---------- События ---------- */
+
+const unit = (id) => UNITS.find((u) => u.id === id) ?? SETS.find((u) => u.id === id);
+const mine = (id) => db.own.find((x) => x.id === id);
+const ACT = {
+  hellonext: () => { S.step = (S.step ?? 0) + 1; draw(); scrollTo(0, 0); }, helloback: () => { S.step--; draw(); },
+  begin: () => { db.lang = lang(); if (db.path === 'some') db.read = 'ipa'; save(); remind(); if (db.path === 'some') { S = { view: 'home' }; startQuiz(LEVEL); } else go({ view: 'home' }); },
+  tab: (id) => go({ view: id }), back, task: (k) => { const p = plan(); if (TASKGO[k]) return go({ view: TASKGO[k] }); if (p.step) return startStep(p.step.id); ACT.today(); },
+  step1: (id) => go({ view: 'step1', lesson: STEPS.find((x) => x.id === id) }), stepgo: startStep, section: (id) => go({ view: 'section', sec: SECTIONS.find((x) => x.id === id) }),
+  monos: () => go({ view: 'monos' }), mono: (id) => go({ view: 'mono', topic: MONO.find((x) => x.id === id) }), monogo: monoGo, monoend: monoEnd,
+  fault: startFault, likes: () => go({ view: 'mylikes' }), sayit: (x) => say(x), echo, themslow: () => speak(S.cur.them, { rate: 0.65, who: 'm' }),
+  blind: (id) => start(unit(id).dialog.lines, { unit: unit(id), isDialog: true, blind: true }),
+  home: () => go({ view: 'home' }), settings: () => go({ view: 'settings' }), pro: () => { N?.refreshStore(); go({ view: 'pro' }); },
+  unit: (id) => go({ view: unit(id).words ? 'set' : 'unit', unit: unit(id) }), words: () => go({ view: 'words' }),
+  pairs: startPairs, pair, spell: (id) => startGame('spell', id),
+  word: (w) => { const x = gloss(w), p = ipa(w, IPA); $('#gloss').innerHTML = `<b lang="en">${esc(w)}</b>${p ? ` <span class="ipa">${p}</span>` : ''}${x ? ` ${esc(L(x))}` : ''}${x && !db.own.some((o) => o.en === w) ? ` ${btn('addword', t('Сохранить слово'), 'add', `data-id="${esc(w)}"`)}` : ''}`; if (S.view === 'story') { if (S.at >= 0) { S.at = -1; const html = $('#gloss').innerHTML; hush(); draw(); $('#gloss').innerHTML = html; } } else $('#gloss').scrollIntoView({ block: 'center' }); say(w); },
+  knowit: () => {
+    const id = S.cur.id, left = S.queue.filter((i) => S.items[i].id !== id), cut = S.queue.length - left.length;
+    db.cards[id] = { box: 3, misses: 0, due: Date.now() + 7 * DAY }; save();
+    Object.assign(S, { queue: left, total: S.total - cut, scored: S.scored - cut }); step(false);
+  }, stats: () => go({ view: 'stats' }), find: () => { go({ view: 'find', q: '' }); $('#q').focus(); },
+  today: () => { const p = plan(); if (p.step) return startStep(p.step.id); if (!p.due.length && !p.fresh.length) return ACT.any(); start(weave([...p.due, ...p.fresh], isNew), { today: true }); },
+  learn: (id) => {
+    const u = unit(id); if (u.words) { db.set = id; save(); }
+    const rest = u.phrases.filter((x) => !boxOf(x)).sort((a, b) => isNew(a) - isNew(b)).slice(0, 5);
+    start(rest.length ? weave(rest, isNew) : shuffle(u.phrases).slice(0, 10), { unit: u });
+  },
+  phrase: (id) => say(enOf(all().find((x) => x.id === id))),
+  introhear: () => say(enOf(S.cur)), introslow: () => speak(enOf(S.cur), { rate: 0.6 }),
+  introagain: () => { S.result = null; draw(); mic(); },
+  fast: () => startFast(), yes: () => startFast('yes'), quick,
+  level: () => startQuiz(LEVEL), quizpick: quizPick, quiznext: quizNext,
+  sounds: () => go({ view: 'sounds' }), sound: startSound, soundnext: soundNext, soundpick: soundPick, soundmic: soundMic, soundhear: (w) => say(w), soundagain: () => say(S.cur.word),
+  stories: () => go({ view: 'stories' }),
+  story: (id) => { const s = STORIES.find((x) => x.id === id); go(open(s) ? { view: 'story', story: s, at: -1 } : { view: 'pro' }); },
+  storyplay: () => storyPlay(S.at >= 0 ? -1 : 0), storytr: () => { S.tr = !S.tr; draw(); }, line: (i) => { if (S.at >= 0) storyPlay(-1); say(S.story.lines[i].en); },
+  storyquiz: () => startQuiz(S.story.quiz.map((q) => ({ q, options: q.options })), { story: S.story }),
+  storyread: () => start(S.story.lines.map((x) => ({ ...x, intro: true })), { story: S.story, reading: true }),
+  addword: (w, el) => { const x = gloss(w); db.own.unshift({ id: `own-${Date.now()}`, ru: x.ru, uk: x.uk, en: w }); save(); el.outerHTML = `<span class="muted">${t('Добавлено в «Мои фразы»')}</span>`; }, walk: startWalk, walkpause: walkPause, walknext: () => { S.playing = true; clearTimeout(S.timer); walkNext(); },
+  dialog: (id) => start(unit(id).dialog.lines, { unit: unit(id), isDialog: true }),
+  review: () => start(all().filter((x) => isDue(db.cards[x.id], Date.now())).sort((a, b) => db.cards[a.id].due - db.cards[b.id].due).slice(0, 15)),
+  weak: () => start(shuffle(all().filter((x) => isWeak(db.cards[x.id]))).slice(0, 15)),
+  any: () => start(shuffle(all().filter((x) => db.cards[x.id])).slice(0, 10)),
+  mic, giveup: giveUp, accept, next: () => step(true),
+  hint: () => { S.hint = true; draw(); },
+  typing: () => { stopListening(); Object.assign(S, { typing: !S.typing, listening: false, error: '' }); draw(); },
+  hear: () => say(S.result.trust ? S.result.said : S.result.text), them: () => say(S.cur.them, null, 'm'), hearex: () => say(S.cur.ex),
+  ear: (id) => startGame('ear', id), order: () => startGame('order'), step: gameStep, again: () => say(enOf(S.cur)),
+  pick: (i) => { if (S.picked !== undefined) return; const o = S.options[i]; return S.view === 'drill' ? kindDone(S.cur.kind === 'which' ? o === S.cur.en : o.id === S.cur.id, +i) : gameDone(o === S.cur, +i); },
+  tile: (i) => { S.built.push(+i); draw(); }, untile: (at) => { S.built.splice(+at, 1); draw(); },
+  checktiles: () => { const ok = S.game === 'spell' ? S.built.map((i) => S.tiles[i]).join('') === enOf(S.cur).toLowerCase() : check(S.cur.en, S.built.map((i) => S.tiles[i]).join(' ')).verdict === 'ok'; S.view === 'drill' ? kindDone(ok, ok) : gameDone(ok, ok); },
+  own: () => go({ view: 'own' }), ownrun: () => start(shuffle(db.own).slice(0, 15)), ownhear: (id) => say(mine(id).en),
+  owndel: (id) => { db.own = db.own.filter((x) => x.id !== id); delete db.cards[id]; save(); draw(); },
+  talk: (id) => startTalk(TALKS.find((x) => x.id === id)),
+  replay: (_, el) => say(S.log[+el.dataset.i].text), retry: request,
+  tip: () => { S.showHint = true; draw(); },
+  update: () => N.applyUpdate(), checkupdate: checkUpdate,
+  buy: (id) => { S.error = ''; N.buy(id); }, restore: () => N.refreshStore(),
+  reset: () => {
+    if (!S.sure) { S.sure = true; return draw(); }
+    db = { ...fresh(), code: db.code, proUntil: db.proUntil, lang: db.lang, fem: db.fem, likes: db.likes, goal: db.goal, slow: db.slow, read: db.read, path: db.path, remind: db.remind }; save(); remind(); go({ view: 'home' });
+  },
+};
+app.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (el && !el.disabled) ACT[el.dataset.act](el.dataset.id, el);
+});
+app.addEventListener('toggle', (e) => {
+  const id = e.target.dataset?.sec;
+  if (!id) return;
+  const now = Object.fromEntries([...app.querySelectorAll('details')].map((d) => [d.dataset.sec, d.open]));
+  groupOpen = now;
+}, true);
+app.addEventListener('change', (e) => {
+  const { set, pick, like } = e.target.dataset, v = e.target.checked;
+  if (pick === 'lang') db.lang = e.target.value;
+  else if (like) { db.likes = v ? [...db.likes, like] : db.likes.filter((k) => k !== like); return save(); }
+  else if (pick === 'goal') db.goal = +e.target.value;
+  else if (pick === 'path' || pick === 'read') db[pick] = e.target.value;
+  else if (pick === 'fem') db.fem = e.target.value === 'true';
+  else if (set === 'slow') db.slow = v;
+  else if (set === 'remind') { db.remind = { ...db.remind, on: v }; S.error = ''; if (v) N.askNotify(); }
+  else if (set === 'time' && e.target.value) db.remind = { ...db.remind, time: e.target.value };
+  else return;
+  save(); remind();
+  if (set !== 'time') draw();
+});
+app.addEventListener('input', (e) => { if (e.target.id === 'q') { S.q = e.target.value; $('#found').innerHTML = found(); } });
+app.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const kind = e.target.dataset.form;
+  if (kind === 'answer') return answer([$('#say').value], false);
+  if (kind === 'talk') return send($('#say').value);
+  if (kind === 'own') {
+    const text = $('#own-ru').value.trim(), en = $('#own-en').value.replace(/[[\]|]/g, '').trim();
+    if (!text || !tokens(en).length) { S.error = t('Заполни оба поля. Во втором нужен английский текст.'); return draw(); }
+    db.own.unshift({ id: `own-${Date.now()}`, ru: text, uk: text, en }); save(); remind();
+    S.error = ''; draw(); return $('#own-ru').focus();
+  }
+  const text = $('#code').value;
+  S.codeText = text;
+  try {
+    const { until } = await call('code', { code: text });
+    Object.assign(db, { code: text.trim().toUpperCase(), proUntil: until }); save();
+    back();
+  } catch (err) { S.error = err.message; draw(); }
+});
+addEventListener('keydown', (e) => {
+  if (S.view !== 'drill' || S.typing || S.result || S.cur.kind || e.repeat || e.code !== 'Space' || e.target.closest('button')) return;
+  e.preventDefault(); mic();
+});
+
+draw();
+if (native) { N.booted?.(); N.refreshStore(); if (db.lang) remind(); }
+else {
+  call('status').then((s) => { server = s; if ([...Object.keys(TABS), 'pro', 'settings'].includes(S.view)) draw(); }).catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js');
+}

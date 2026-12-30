@@ -1,0 +1,235 @@
+export default String.raw`
+# doyou / Ты любишь кофе? / Ти любиш каву?
+! Вопрос начинаем с do: Do you like coffee? Отвечаем коротко: Yes, I do или No, I don't. Do не переводится, оно просто показывает, что это вопрос. / Питання починаємо з do: Do you like coffee? Відповідаємо коротко: Yes, I do або No, I don't. Do не перекладається, воно просто показує, що це питання.
+= Do you like tea? / Ты любишь чай? / Ти любиш чай?
+= Yes, I do. / Да / Так
+= No, I don't. / Нет / Ні
+~ ar, or, er / ar, or, er / ar — «ар», or — «ор», а er, ir и ur звучат одинаково: средний звук, похожий на «ё» без «й». / ar — «ар», or — «ор», а er, ir та ur звучать однаково: середній звук, схожий на «ьо». / car door girl nurse
+Ты говоришь по-английски? / Ти розмовляєш англійською? / Do you speak English?
+Ты любишь кофе? / Ти любиш каву? / Do you [like|love] coffee?
+У тебя есть время? / У тебе є час? / [Do you have|Have you got] [|some|any] time?
+Ты живёшь здесь? / Ти живеш тут? / Do you live here?
+Тебе нужна помощь? / Тобі потрібна допомога? / Do you need [|any|some] help?
+Ты меня понимаешь? / Ти мене розумієш? / Do you understand me?
+% You like coffee / Ты любишь чай? / Ти любиш чай? / Do you [like|love] tea?
+% You have a car / У тебя есть машина? / У тебе є машина? / [Do you have|Have you got] a car?
+% You work here / Ты здесь работаешь? / Ти тут працюєш? / Do you work here?
+% They speak English / Они говорят по-английски? / Вони розмовляють англійською? / Do they speak English?
+> Hi! Do you need help? / Спроси, говорит ли он по-украински / Запитай, чи він розмовляє українською / Do you speak Ukrainian?
+> Sorry, no. Only English. / Спроси, есть ли у него время / Запитай, чи має він час / [Do you have time|Have you got time|Do you have any time|Do you have a minute|Have you got a minute]?
+> Sure! Do you like coffee? There is a cafe here. / Скажи: да, люблю / Скажи: так, люблю / Yes [I do|I like coffee|I love coffee|]
+
+# shes / Она работает / Вона працює
+! После he, she, it глагол получает -s: she works, he lives. Это главная ошибка всех, кто учит английский: буква s легко теряется, говори её чётко. / Після he, she, it дієслово отримує -s: she works, he lives. Це головна помилка всіх, хто вчить англійську: літера s легко губиться, вимовляй її чітко.
+= She works in a bank. / Она работает в банке / Вона працює в банку
+= He lives in Odesa. / Он живёт в Одессе / Він живе в Одесі
+= It costs ten dollars. / Это стоит десять долларов / Це коштує десять доларів
+~ Окончание -s / Закінчення -s / После глухих звуков — «с»: works. После звонких и гласных — «з»: lives. После ш, ч, с — «из»: washes. / Після глухих звуків — «с»: works. Після дзвінких і голосних — «з»: lives. Після ш, ч, с — «из»: washes. / works likes lives goes
+Мой муж работает в офисе / Мій чоловік працює в офісі / My husband works in an office
+Она любит собак / Вона любить собак / She [likes|loves] dogs
+Он много говорит / Він багато говорить / He talks a lot / «Много» с глаголом — a lot. / «Багато» з дієсловом — a lot.
+Она живёт одна / Вона живе сама / She lives [alone|by herself|on her own]
+Фильм начинается в восемь / Фільм починається о восьмій / The [movie|film] starts at eight [|o'clock]
+Он всё знает / Він усе знає / He knows everything
+% I work in a bank / Она работает в банке / Вона працює в банку / She works [in|at|for] a bank
+% They live alone / Он живёт один / Він живе сам / He lives [alone|by himself|on his own]
+% I like dogs / Мой сын любит кошек / Мій син любить котів / My son [likes|loves] cats
+% We start at nine / Фильм начинается в семь / Фільм починається о сьомій / The [movie|film] starts at seven [|o'clock]
+> Is your sister at home? / Скажи, что она живёт одна / Скажи, що вона живе сама / [No|] she lives [alone|by herself|on her own]
+> Oh! And where does she work? / Скажи, что она работает в офисе / Скажи, що вона працює в офісі / [She works|] in an office
+> Does she have a cat? / Скажи, что она любит собак / Скажи, що вона любить собак / [No|] she [likes|loves] dogs
+
+# does / Он не работает. Он работает? / Він не працює. Він працює?
+! С he, she, it помощник do превращается в does и забирает себе букву s: She works — She doesn't work — Does she work? После does глагол уже без s. / З he, she, it помічник do стає does і забирає собі літеру s: She works — She doesn't work — Does she work? Після does дієслово вже без s.
+= He doesn't drink. / Он не пьёт / Він не п'є
+= Does she speak English? / Она говорит по-английски? / Вона розмовляє англійською?
+= Yes, she does. / Да / Так
+Он не ест мясо / Він не їсть м'яса / He [doesn't|does not] eat meat
+Она здесь не работает / Вона тут не працює / She [doesn't|does not] work here
+Телефон не работает / Телефон не працює / The phone [doesn't|does not] work
+Он говорит по-английски? / Він розмовляє англійською? / Does he speak English?
+Сколько это стоит? / Скільки це коштує? / [How much is it|How much is this|How much does it cost|How much does this cost]?
+Она тебя знает? / Вона тебе знає? / Does she know you?
+% She works here / Она здесь не работает / Вона тут не працює / She [doesn't|does not] work here
+% He speaks English / Он говорит по-английски? / Він розмовляє англійською? / Does he speak English?
+% He eats meat / Он не ест рыбу / Він не їсть риби / He [doesn't|does not] eat fish
+% Do you like tea? / Она любит чай? / Вона любить чай? / Does she [like|love] tea?
+> Hello! Is Maria here? / Скажи, что она здесь не работает / Скажи, що вона тут не працює / [Sorry|No|] she [doesn't|does not] work here
+> Oh. Do you have her phone number? / Скажи, что её телефон не работает / Скажи, що її телефон не працює / [Yes but|No|Sorry|But|] her phone [doesn't|does not] work
+> And her husband? / Спроси, говорит ли он по-английски / Запитай, чи він розмовляє англійською / Does he speak English?
+
+# questions / Где, когда, почему / Де, коли, чому
+! Вопросительное слово ставим первым, дальше порядок тот же: Where do you live? Where is he? What — что, where — где, when — когда, why — почему, who — кто, how — как. / Питальне слово ставимо першим, далі порядок той самий: Where do you live? Where is he? What — що, where — де, when — коли, why — чому, who — хто, how — як.
+= Where do you live? / Где ты живёшь? / Де ти живеш?
+= Why are you here? / Почему ты здесь? / Чому ти тут?
+= Who is this? / Кто это? / Хто це?
+Где туалет? / Де туалет? / [Where's|Where is] the [toilet|bathroom|restroom]?
+Откуда ты? / Звідки ти? / Where are you from? / from стоит в самом конце вопроса. / from стоїть у самому кінці питання.
+Когда ты работаешь? / Коли ти працюєш? / When do you work?
+Почему ты грустишь? / Чому ти сумуєш? / Why are you sad?
+Что это значит? / Що це означає? / What does [it|this|that] mean?
+Как дела? / Як справи? / [How are you|How are you doing]?
+% Where do you live? / Где ты работаешь? / Де ти працюєш? / Where do you work?
+% Where are you from? / Откуда она? / Звідки вона? / [Where's|Where is] she from?
+% What do you want? / Что она хочет? / Що вона хоче? / What does she want?
+% When do you work? / Когда ты завтракаешь? / Коли ти снідаєш? / When do you [have|eat] breakfast?
+> Hi, I'm Mia. I'm new here. / Поздоровайся и спроси, откуда она / Привітайся і запитай, звідки вона / [Hi|Hello|Hey|] [|Mia] where are you from?
+> I'm from Spain. And you? / Скажи, что ты из Украины / Скажи, що ти з України / [I'm|I am] from Ukraine
+> Great! So, how are you today? / Скажи: хорошо, спасибо / Скажи: добре, дякую / [I'm|I am|] [fine|good|well|great] [thank you|thanks]
+
+== В городе / У місті
+# can / Могу и можно / Можу і можна
+! Can — и «могу», и «умею», и «можно». После can глагол голый: без to и без s. She can swim. Вопрос — Can I…?, отказ — I can't. / Can — і «можу», і «вмію», і «можна». Після can дієслово голе: без to і без s. She can swim. Питання — Can I…?, відмова — I can't.
+= I can swim. / Я умею плавать / Я вмію плавати
+= She can't come. / Она не может прийти / Вона не може прийти
+= Can I sit here? / Можно здесь сесть? / Можна тут сісти?
+Можно мне кофе, пожалуйста? / Можна мені каву, будь ласка? / [Can|Could|May] I [have|get] [a|some|] coffee [please|]?
+Можно счёт, пожалуйста? / Можна рахунок, будь ласка? / [Can|Could|May] [I|we] [have|get] the [bill|check] [please|]?
+Можешь мне помочь? / Можеш мені допомогти? / [Can|Could] you help me [please|]?
+Я не могу найти ключи / Я не можу знайти ключі / I [can't|cannot] find [my|the] keys
+Можно заплатить картой? / Можна заплатити карткою? / [Can|Could|May] I pay [by|with a|with] card?
+Она умеет готовить / Вона вміє готувати / She can cook
+% Can I have a coffee? / Можно мне воды? / Можна мені води? / [Can|Could|May] I [have|get] [some|a|] water [please|]?
+% I can swim / Я не умею плавать / Я не вмію плавати / I [can't|cannot] swim
+% She can cook / Она умеет готовить? / Вона вміє готувати? / Can she cook?
+% I can't find my keys / Я не могу найти телефон / Я не можу знайти телефон / I [can't|cannot] find [my|the] phone
+> Good morning! What can I get you? / Попроси кофе / Попроси каву / [Can|Could|May] I [have|get] [a|some|] coffee [please|]?
+> Of course. Anything else? / Скажи: нет, спасибо / Скажи: ні, дякую / No [thank you|thanks] [|that's all]
+> That's three dollars. / Спроси, можно ли картой / Запитай, чи можна карткою / [Can|Could|May] I pay [by|with a|with] card?
+
+# thereis / Здесь есть… / Тут є…
+! «Где-то что-то есть» начинаем со слова there: There is a cafe here. Много предметов — there are. Место ставим в конец: in — внутри, on — сверху, under — под. / «Десь щось є» починаємо зі слова there: There is a cafe here. Багато предметів — there are. Місце ставимо в кінець: in — усередині, on — зверху, under — під.
+= There is a park near my house. / Возле моего дома есть парк / Біля мого дому є парк
+= There are two chairs. / Здесь два стула / Тут два стільці
+= The cat is under the bed. / Кот под кроватью / Кіт під ліжком
+Здесь есть аптека? / Тут є аптека? / Is there a [pharmacy|drugstore|chemist] [|near] here?
+На столе есть яблоко / На столі є яблуко / [There's|There is] an apple on the table
+В комнате два окна / У кімнаті два вікна / There are two windows in the room
+Ключи в сумке / Ключі в сумці / The keys are in the bag
+Телефон на столе / Телефон на столі / The phone is on the table
+Здесь никого нет / Тут нікого немає / [There's|There is] [nobody|no one] here / Одно «нет» на фразу: nobody уже отрицание. / Одне «ні» на речення: nobody вже заперечення.
+% There is a cafe here / Здесь есть кафе? / Тут є кафе? / Is there a cafe [|near] here?
+% There is an apple on the table / На столе книга / На столі книжка / [There's|There is] a book on the table
+% The keys are in the bag / Ключи под стулом / Ключі під стільцем / The keys are under the chair
+% There are two windows / Здесь три комнаты / Тут три кімнати / There are three rooms [|here]
+> Hello! Can I help you? / Спроси, есть ли здесь аптека / Запитай, чи є тут аптека / [Yes|] is there a [pharmacy|drugstore|chemist] [|near] here?
+> Yes, it's near the bank. Where is your bag? / Скажи, что она под столом / Скажи, що вона під столом / [It's|It is] under the table
+> Oh, good. And your keys? / Скажи, что ключи в сумке / Скажи, що ключі в сумці / [The keys are|They're|They are|My keys are] in [the|my] bag
+
+== Сейчас, вчера, завтра / Зараз, учора, завтра
+# now / Я сейчас читаю / Я зараз читаю
+! Прямо сейчас — am, is или are плюс глагол с -ing: I am reading. Привычка — без -ing: I read every day. Не забудь am: «I reading» — ошибка. / Просто зараз — am, is або are плюс дієслово з -ing: I am reading. Звичка — без -ing: I read every day. Не забудь am: «I reading» — помилка.
+= I'm working now. / Я сейчас работаю / Я зараз працюю
+= She is sleeping. / Она спит / Вона спить
+= What are you doing? / Что ты делаешь? / Що ти робиш?
+Я готовлю ужин / Я готую вечерю / [I'm|I am] [cooking|making] dinner
+Дети спят / Діти сплять / The [children|kids] are sleeping
+Идёт дождь / Іде дощ / [It's|It is] raining / «Дождь идёт» — это it is raining, без слова go. / «Дощ іде» — це it is raining, без слова go.
+Что ты делаешь? / Що ти робиш? / What are you doing [|now]?
+Я тебя не слушаю / Я тебе не слухаю / [I'm|I am] not listening [|to you]
+Ты меня ждёшь? / Ти мене чекаєш? / Are you waiting for me? / wait всегда с for. / wait завжди з for.
+% I'm cooking dinner / Она готовит ужин / Вона готує вечерю / [She's|She is] [cooking|making] dinner
+% I read every day / Я сейчас читаю / Я зараз читаю / [I'm|I am] reading [|now]
+% The children are sleeping / Дети не спят / Діти не сплять / The [children|kids] [aren't|are not] sleeping
+% What are you doing? / Что он делает? / Що він робить? / [What's|What is] he doing?
+> Hi! What are you doing? / Скажи, что готовишь ужин / Скажи, що готуєш вечерю / [I'm|I am] [cooking|making] dinner
+> Mmm! And the children? / Скажи, что дети спят / Скажи, що діти сплять / [The children are|The kids are|They're|They are] sleeping
+> Can we go for a walk? / Скажи: нет, идёт дождь / Скажи: ні, йде дощ / [No|Sorry|] [it's|it is] raining
+
+# was / Я был дома / Я був удома
+! Прошедшее от am и is — was, от are — were. I was at home. You were right. Не было — wasn't, weren't. Вопрос — опять меняем местами: Were you there? / Минуле від am та is — was, від are — were. I was at home. You were right. Не було — wasn't, weren't. Питання — знову міняємо місцями: Were you there?
+= I was at work. / Я был{|а} на работе / Я бу{в|ла} на роботі
+= They were happy. / Они были счастливы / Вони були щасливі
+= Were you at home? / Ты был{|а} дома? / Ти бу{в|ла} вдома?
+Вчера я был{|а} дома / Учора я бу{в|ла} вдома / I was [|at] home yesterday
+Было вкусно / Було смачно / It was [delicious|tasty|very good]
+Мы были в Польше / Ми були в Польщі / We were in Poland
+Где ты был{|а}? / Де ти бу{в|ла}? / Where were you?
+Я не был{|а} готов{|а} / Я не бу{в|ла} готов{ий|а} / I [wasn't|was not] ready
+Погода была хорошая / Погода була гарна / The weather was [good|nice|great]
+% I am at home / Я был{|а} дома / Я бу{в|ла} вдома / I was [|at] home
+% We are in Poland / Они были в Польше / Вони були в Польщі / They were in Poland
+% It is cold / Было холодно / Було холодно / It was cold
+% Where are you? / Где она была? / Де вона була? / Where was she?
+> Hello! Where were you yesterday? / Скажи, что вчера был{|а} дома / Скажи, що вчора бу{в|ла} вдома / I was [|at] home [|yesterday]
+> We were in a new restaurant! / Спроси, было ли вкусно / Запитай, чи було смачно / Was it [delicious|tasty|good]?
+> Yes, very! / Спроси, была ли там Анна / Запитай, чи була там Анна / Was Anna there?
+
+# did / Вчера я купил / Учора я купи{в|ла}
+! В прошлом глагол меняется раз и для всех: work — worked. Но самые частые меняются по-своему: go — went, buy — bought, see — saw. Их просто запоминаем, по нескольку в день. / У минулому дієслово змінюється раз і для всіх: work — worked. Але найчастіші змінюються по-своєму: go — went, buy — bought, see — saw. Їх просто запам'ятовуємо, по кілька на день.
+= I worked yesterday. / Я вчера работал{|а} / Я вчора працюва{в|ла}
+= We went home. / Мы пошли домой / Ми пішли додому
+= She saw him. / Она его видела / Вона його бачила
+~ Окончание -ed / Закінчення -ed / worked — «т» на конце, played — «д». Отдельный слог «ид» — только после t и d: wanted. / worked — «т» у кінці, played — «д». Окремий склад «ид» — лише після t і d: wanted. / worked played wanted called
+Я купил{|а} хлеб / Я купи{в|ла} хліб / I bought [some|the|] bread
+Мы ходили в парк / Ми ходили в парк / We went to [the|a] park
+Я видел{|а} Тома вчера / Я бачи{в|ла} Тома вчора / I saw Tom yesterday
+Она мне позвонила / Вона мені зателефонувала / She called me / Без to: called me. / Без to: called me.
+Я забыл{|а} телефон / Я забу{в|ла} телефон / I forgot my phone
+Мы хорошо провели время / Ми гарно провели час / We had a [good|great|nice] time
+% I buy bread / Вчера я купил{|а} молоко / Учора я купи{в|ла} молоко / I bought [some|the|] milk yesterday
+% We go to the park / Мы ходили в кино / Ми ходили в кіно / We went to the [cinema|movies]
+% She calls me / Он мне вчера позвонил / Він мені вчора зателефонував / He called me yesterday
+% I see Tom / Они видели Тома / Вони бачили Тома / They saw Tom
+> Hi! How was your weekend? / Скажи, что вы хорошо провели время / Скажи, що ви гарно провели час / [It was great|] we had a [good|great|nice] time
+> Where did you go? / Скажи, что вы ходили в парк / Скажи, що ви ходили в парк / We went to [the|a] park
+> Why didn't you call me? / Скажи, что забыл{|а} телефон / Скажи, що забу{в|ла} телефон / [Sorry|] I forgot my phone
+
+# didnt / Я не видел. Ты видел? / Я не бачи{в|ла}. Ти бачи{в|ла}?
+! Помощник прошлого — did. Он забирает прошлое себе, и глагол возвращается в обычный вид: I went — I didn't go — Did you go? «I didn't went» — ошибка. / Помічник минулого — did. Він забирає минуле собі, і дієслово повертається до звичайного вигляду: I went — I didn't go — Did you go? «I didn't went» — помилка.
+= I didn't see it. / Я этого не видел{|а} / Я цього не бачи{в|ла}
+= Did you call? / Ты звонил{|а}? / Ти телефонува{в|ла}?
+= Where did you go? / Куда ты ходил{|а}? / Куди ти ходи{в|ла}?
+Я не спал{|а} / Я не спа{в|ла} / I [didn't|did not] sleep
+Она не пришла / Вона не прийшла / She [didn't|did not] come
+Ты поел{|а}? / Ти поїв{|ши}? / Did you eat?
+Ты видел{|а} мой телефон? / Ти бачи{в|ла} мій телефон? / Did you see my phone?
+Что ты сказал{|а}? / Що ти сказа{в|ла}? / What did you say?
+Я не хотел{|а} / Я не хоті{в|ла} / I didn't [want to|mean to|mean it]
+% I saw it / Я этого не видел{|а} / Я цього не бачи{в|ла} / I [didn't|did not] see [it|this|that]
+% She came / Она пришла? / Вона прийшла? / Did she come?
+% We went home / Мы не пошли домой / Ми не пішли додому / We [didn't|did not] go home
+% What do you want? / Что ты купил{|а}? / Що ти купи{в|ла}? / What did you buy?
+> You look tired. Did you sleep? / Скажи: нет, я не спал{|а} / Скажи: ні, я не спа{в|ла} / No I [didn't|did not] [|sleep]
+> Oh no. Anna was here. / Спроси, что она сказала / Запитай, що вона сказала / What did she say?
+> She wants to see you. / Скажи, что не видел{|а} её вчера / Скажи, що не бачи{в|ла} її вчора / I [didn't|did not] see her yesterday
+
+# future / Завтра я… / Завтра я…
+! Планы — I'm going to: I'm going to call him. Решил прямо сейчас или обещаешь — I'll: I'll help you. Обе формы говорят про будущее. / Плани — I'm going to: I'm going to call him. Вирішив просто зараз або обіцяєш — I'll: I'll help you. Обидві форми говорять про майбутнє.
+= I'm going to buy a car. / Я собираюсь купить машину / Я збираюся купити машину
+= I'll call you. / Я тебе позвоню / Я тобі зателефоную
+= It will be fun. / Будет весело / Буде весело
+Я тебе помогу / Я тобі допоможу / [I'll|I will] help you
+Я позвоню тебе завтра / Я зателефоную тобі завтра / [I'll|I will] call you tomorrow
+Мы собираемся в отпуск / Ми збираємося у відпустку / [We're|We are] going [on|to go on] [vacation|holiday]
+Что ты будешь делать завтра? / Що ти робитимеш завтра? / What [are you going to do|will you do|are you doing] tomorrow?
+Я не буду есть / Я не буду їсти / [I won't|I'm not going to|I will not] eat
+Всё будет хорошо / Усе буде добре / [Everything will be|It'll be|It will be|Everything is going to be] [fine|okay|all right|good]
+% I'll help you / Она тебе поможет / Вона тобі допоможе / [She'll|She will] help you
+% I'm going to buy a car / Я собираюсь купить телефон / Я збираюся купити телефон / [I'm|I am] going to buy a [|new] phone
+% I'll call you tomorrow / Я не позвоню / Я не зателефоную / [I won't|I will not|I'm not going to] call [|you]
+% It is cold / Завтра будет холодно / Завтра буде холодно / [It'll|It will|It's going to] be cold tomorrow
+> What are you going to do tomorrow? / Скажи, что собираешься работать / Скажи, що збираєшся працювати / [I'm|I am] going to work
+> Again? I need your help on Sunday. / Скажи, что поможешь / Скажи, що допоможеш / [Okay|Sure|] [I'll|I will] help you
+> Thank you! Will you call me? / Скажи, что позвонишь завтра / Скажи, що зателефонуєш завтра / [Yes|] [I'll|I will] call you tomorrow
+
+== Рассказываю о себе / Розповідаю про себе
+# aboutme / Минута о себе / Хвилина про себе
+! Ты уже умеешь всё, что нужно для знакомства. Соберём рассказ о себе: кто ты, где живёшь, что любишь, что было вчера и что будет завтра. Потом расскажи то же самое про настоящего себя. / Ти вже вмієш усе, що потрібно для знайомства. Зберемо розповідь про себе: хто ти, де живеш, що любиш, що було вчора і що буде завтра. Потім розкажи те саме про справжнього себе.
+= I live in a small town. / Я живу в маленьком городе / Я живу в маленькому місті
+= In the evening I read. / Вечером я читаю / Увечері я читаю
+= See you tomorrow! / До завтра! / До завтра!
+Я учу английский / Я вчу англійську / [I'm learning|I am learning|I learn|I study|I'm studying] English
+Я живу в маленьком городе / Я живу в маленькому місті / I live in a small [town|city]
+У меня большая семья / У мене велика родина / [I have|I've got] a big family
+По вечерам я смотрю фильмы / Вечорами я дивлюся фільми / In the [evening|evenings] I watch [movies|films]
+Вчера я много работал{|а} / Учора я багато працюва{в|ла} / [I worked a lot yesterday|Yesterday I worked a lot|I worked hard yesterday]
+Завтра я буду отдыхать / Завтра я відпочиватиму / [I'm going to rest tomorrow|Tomorrow I'm going to rest|I'll rest tomorrow|Tomorrow I'll rest|I will rest tomorrow|I'm going to relax tomorrow]
+% I live in a small town / Я живу в большом городе / Я живу у великому місті / I live in a big [city|town]
+% I have a big family / У неё маленькая семья / У неї маленька родина / [She has|She's got] a small family
+% I watch movies / Он смотрит фильмы / Він дивиться фільми / He watches [movies|films]
+% I worked a lot / Я много работаю / Я багато працюю / I work [a lot|hard]
+> Tell me about yourself. Where do you live? / Скажи, что живёшь в маленьком городе / Скажи, що живеш у маленькому місті / I live in a small [town|city]
+> What do you do in the evening? / Скажи, что смотришь фильмы / Скажи, що дивишся фільми / [In the evening|In the evenings|] I watch [movies|films]
+> Your English is good! / Поблагодари и скажи, что учишь английский / Подякуй і скажи, що вчиш англійську / [Thank you|Thanks] [I'm learning|I am learning|I learn|I study|I'm studying] English
+`;

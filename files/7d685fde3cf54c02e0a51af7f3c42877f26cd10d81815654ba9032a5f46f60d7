@@ -1,0 +1,243 @@
+export default String.raw`
+== Первые слова / Перші слова
+# hello / Привет, меня зовут… / Привіт, мене звати…
+! Начнём с того, что нужно в первую минуту: поздороваться, назвать себя, поблагодарить. Разбирать правила не надо, просто повторяй вслух. / Почнемо з того, що потрібно в першу хвилину: привітатися, назвати себе, подякувати. Розбирати правила не треба, просто повторюй уголос.
+= Hello! / Привет! Здравствуйте! / Привіт! Вітаю!
+= Thank you! / Спасибо! / Дякую!
+= Bye! / Пока! / Бувай!
+~ Буквы-обманки / Літери-обманки / Эти буквы похожи на наши, но звучат иначе: H — это «х», P — «п», C — чаще «к», B — «б», Y — «й». / Ці літери схожі на наші, але звучать інакше: H — це «х», P — «п», C — частіше «к», B — «б», Y — «й». / hat pen cat bus
+Привет / Привіт / [Hello|Hi|Hey]
+Меня зовут Анна / Мене звати Анна / My name is Anna / Дословно «моё имя есть Анна». Потом подставишь своё имя. / Дослівно «моє ім'я є Анна». Потім підставиш своє ім'я.
+Как тебя зовут? / Як тебе звати? / [What's your name|What is your name]?
+Приятно познакомиться / Приємно познайомитися / [Nice|Good|Great|Pleased] to meet you
+Спасибо / Дякую / [Thank you|Thanks]
+Пока / Бувай / [Bye|Goodbye]
+% My name is Anna / Меня зовут Том / Мене звати Том / My name is Tom
+% My name is Tom / Его зовут Том / Його звати Том / [His name is|He is] Tom
+% Thank you / Спасибо, Том / Дякую, Томе / [Thank you|Thanks] Tom
+> Hello! / Поздоровайся / Привітайся / [Hello|Hi|Hey]
+> My name is Tom. What's your name? / Скажи, что тебя зовут Анна / Скажи, що тебе звати Анна / [My name is|I'm|I am] Anna
+> Nice to meet you, Anna! / Скажи, что тебе тоже приятно / Скажи, що тобі теж приємно / [Nice to meet you too|You too|Nice to meet you]
+
+# rescue / Я не понимаю / Я не розумію
+! Пять спасательных фраз. С ними не страшно говорить с кем угодно: всегда можно попросить повторить или сказать медленнее. / П'ять рятівних фраз. З ними не страшно говорити з будь-ким: завжди можна попросити повторити або сказати повільніше.
+= Sorry? / Простите, что? / Перепрошую, що?
+= Slowly, please. / Медленно, пожалуйста / Повільно, будь ласка
+= I don't know. / Я не знаю / Я не знаю
+~ Ещё обманки / Ще обманки / W — это губы трубочкой, почти «у». X — «кс». R — язык не дрожит. V — «в», зубы касаются губы. / W — це губи трубочкою, майже «у». X — «кс». R — язик не тремтить. V — «в», зуби торкаються губи. / we six red van
+Да / Так / [Yes|Yeah]
+Нет, спасибо / Ні, дякую / No [thank you|thanks]
+Я не понимаю / Я не розумію / [I don't understand|I don't get it]
+Повторите, пожалуйста / Повторіть, будь ласка / [Repeat please|Please repeat|Can you repeat that please|Can you repeat please|Say it again please|Again please]
+Говори помедленнее, пожалуйста / Говори повільніше, будь ласка / [Please speak slowly|Speak slowly please|Slowly please|Please speak more slowly|Please speak slower]
+Извините / Вибачте / [Sorry|Excuse me|I'm sorry] / Sorry — если виноват или не расслышал. Excuse me — чтобы обратиться. / Sorry — якщо винен або не розчув. Excuse me — щоб звернутися.
+% I don't understand / Я не знаю / Я не знаю / I [don't|do not] know
+% Thank you / Нет, спасибо / Ні, дякую / No [thank you|thanks]
+% Repeat please / Помогите, пожалуйста / Допоможіть, будь ласка / [Help please|Help me please|Please help|Please help me]
+> Excuse me, where is the station? / Извинись и скажи, что не понимаешь / Вибачся і скажи, що не розумієш / [Sorry|I'm sorry|] I don't understand
+> The train station. Do you know? / Попроси говорить медленнее / Попроси говорити повільніше / [Please speak slowly|Speak slowly please|Slowly please|Please speak more slowly]
+> Where is the station? / Скажи, что не знаешь / Скажи, що не знаєш / [Sorry|I'm sorry|] I don't know
+
+== Кто я и какой я / Хто я і який я
+# iam / Я дома, я врач / Я вдома, я лікар
+! По-русски говорим «я дома», без глагола. В английском глагол нужен всегда: I am — «я есть». Без am фраза разваливается. / Українською кажемо «я вдома», без дієслова. В англійській дієслово потрібне завжди: I am — «я є». Без am речення розвалюється.
+= I am happy. / Я счастлив{|а} / Я щаслив{ий|а}
+= I'm Tom. / Я Том / Я Том
+= I'm from Kyiv. / Я из Киева / Я з Києва
+~ Короткое a / Коротке a / В закрытом слоге a звучит как широкое «э»: рот открой шире, чем для русского «э». / У закритому складі a звучить як широке «е»: рот відкрий ширше, ніж для українського «е». / cat map bag man
+Я дома / Я вдома / [I'm|I am] [|at] home
+Я уста{л|ла} / Я втоми{вся|лася} / [I'm|I am] tired
+Я голод{ный|ная} / Я голодн{ий|а} / [I'm|I am] hungry
+Я готов{|а} / Я готов{ий|а} / [I'm|I am] ready
+Я из Украины / Я з України / [I'm|I am] from Ukraine / from — «из». / from — «з».
+Я здесь / Я тут / [I'm|I am] here
+% I'm hungry / Я устал{|а} / Я втоми{вся|лася} / [I'm|I am] tired
+% I'm at home / Я на работе / Я на роботі / [I'm|I am] at work
+% I'm from Ukraine / Я из Киева / Я з Києва / [I'm|I am] from Kyiv
+% I'm here / Я готов{|а} / Я готов{ий|а} / [I'm|I am] ready
+> Hi! Where are you? / Скажи, что ты дома / Скажи, що ти вдома / [I'm|I am] [|at] home
+> Are you hungry? / Скажи: да, я голод{ный|ная} / Скажи: так, я голодн{ий|а} / [Yes|Yeah] [I'm|I am] [|hungry]
+> Pizza in ten minutes! / Скажи, что ты готов{|а} / Скажи, що ти готов{ий|а} / [|Okay|Great] [I'm|I am] ready
+
+# heis / Он, она, мы: is и are / Він, вона, ми: is і are
+! Глагол меняется: I am, но he is, she is, it is. Для «ты, мы, они» — are. It — про вещи, животных и погоду. / Дієслово змінюється: I am, але he is, she is, it is. Для «ти, ми, вони» — are. It — про речі, тварин і погоду.
+= He is at home. / Он дома / Він удома
+= You are right. / Ты прав{|а} / Ти маєш рацію
+= It is cold. / Холодно / Холодно
+~ Короткое i / Коротке i / Короткое i — между «и» и «ы», быстро и без улыбки. / Коротке i — як українське «и», швидко й без усмішки. / big sit fish milk
+Она врач / Вона лікарка / [She's|She is] a doctor
+Он мой друг / Він мій друг / [He's|He is] my friend
+Мы готовы / Ми готові / [We're|We are] ready
+Они на работе / Вони на роботі / [They're|They are] at work
+Это моя сумка / Це моя сумка / This is my bag / this — «это», про то, что рядом. / this — «це», про те, що поруч.
+Холодно / Холодно / [It's|It is] cold
+% She is a doctor / Он врач / Він лікар / [He's|He is] a doctor
+% He is at work / Они дома / Вони вдома / [They're|They are] [|at] home
+% We are ready / Она готова / Вона готова / [She's|She is] ready
+% It is cold / Жарко / Спекотно / [It's|It is] hot
+> Who is she? / Скажи, что она твой друг / Скажи, що вона твоя подруга / [She's|She is] my friend
+> Is she a teacher? / Скажи, что она врач / Скажи, що вона лікарка / [|No] [she's|she is] a doctor
+> And where are Tom and Max? / Скажи, что они на работе / Скажи, що вони на роботі / [They're|They are] at work
+
+# isnot / Не и вопрос / Не і питання
+! «Не» ставим после am, is, are: I am not. Чтобы спросить, меняем местами: You are ready — Are you ready? Других слов не нужно. / «Не» ставимо після am, is, are: I am not. Щоб запитати, міняємо місцями: You are ready — Are you ready? Інших слів не треба.
+= I'm not ready. / Я не готов{|а} / Я не готов{ий|а}
+= Is he at home? / Он дома? / Він удома?
+= They are not here. / Их здесь нет / Їх тут немає
+~ Короткие e и o / Короткі e та o / e — как «э» в «эхо». o в американском — почти «а». / e — як «е» в «небо». o в американській — майже «а». / bed ten hot box
+Я не занят{|а} / Я не зайнят{ий|а} / [I'm|I am] not busy
+Это не моё / Це не моє / [It's not|It isn't|This is not|This isn't|It is not] [mine|my] / mine — «моё» без предмета, my — «моя сумка». / mine — «моє» без предмета, my — «моя сумка».
+Ты готов{|а}? / Ти готов{ий|а}? / Are you ready?
+Она дома? / Вона вдома? / Is she [|at] home?
+Это далеко? / Це далеко? / Is it far?
+Я не ребёнок / Я не дитина / [I'm|I am] not a [child|kid]
+% I'm ready / Я не готов{|а} / Я не готов{ий|а} / [I'm|I am] not ready
+% She is at home / Она дома? / Вона вдома? / Is she [|at] home?
+% It is cold / Не холодно / Не холодно / [It's not|It isn't|It is not] cold
+% They are here / Они здесь? / Вони тут? / Are they here?
+> Hello? Is Anna there? / Скажи, что её нет дома / Скажи, що її немає вдома / [No|Sorry|] [she's not|she isn't|she is not] [|at] home
+> Oh. Are you busy now? / Скажи, что не занят{|а} / Скажи, що не зайнят{ий|а} / [No|] [I'm|I am] not busy
+> Good! Let's go to the cafe. / Спроси, далеко ли это / Запитай, чи це далеко / Is it far?
+
+# article / Зачем a и the / Навіщо a і the
+! A — «какой-то один», впервые в разговоре: a car. The — «тот самый», оба понимаем какой: the car. Перед гласным звуком a превращается в an: an apple. / A — «якийсь один», уперше в розмові: a car. The — «той самий», обоє розуміємо який: the car. Перед голосним звуком a стає an: an apple.
+= I have a dog. / У меня есть собака / У мене є собака
+= The dog is big. / Эта собака большая / Цей собака великий
+= It's an apple. / Это яблоко / Це яблуко
+~ Короткое u / Коротке u / В закрытом слоге u звучит как короткое «а»: cup — «кап». / У закритому складі u звучить як коротке «а»: cup — «кап». / cup sun bus run
+Я водитель / Я водій / [I'm|I am] a driver / Профессию называем с a. / Професію називаємо з a.
+Это хорошая идея / Це гарна ідея / [It's|It is|This is|That's|That is] a good idea
+Где ключ? / Де ключ? / [Where's|Where is] the key? / Тот самый ключ, о котором оба знаем. / Той самий ключ, про який обоє знаємо.
+Дверь открыта / Двері відчинені / The door is open
+Это яблоко / Це яблуко / [It's|It is|This is] an apple
+Она учитель / Вона вчителька / [She's|She is] a teacher
+% I'm a driver / Я студент{|ка} / Я студент{|ка} / [I'm|I am] a student
+% The door is open / Окно открыто / Вікно відчинене / The window is open
+% It's a cat / Это яйцо / Це яйце / [It's|It is|This is] an egg
+% Where is the key? / Где машина? / Де машина? / [Where's|Where is] the car?
+> What do you do? / Скажи, что ты водитель / Скажи, що ти водій / [I'm|I am] a driver
+> Cool! Is your wife a driver too? / Скажи, что она учитель / Скажи, що вона вчителька / [No|] [she's|she is] a teacher
+> Let's go home. Where is the key? / Скажи, что дверь открыта / Скажи, що двері відчинені / The door is open
+
+== Моё и моя семья / Моє і моя родина
+# numbers / Числа и возраст / Числа і вік
+! Возраст по-английски — тоже через «быть»: I am thirty, а не I have. От 13 до 19 слово кончается на -teen, десятки — на -ty. / Вік англійською — теж через «бути»: I am thirty, а не I have. Від 13 до 19 слово закінчується на -teen, десятки — на -ty.
+= I'm thirty. / Мне тридцать / Мені тридцять
+= He is five. / Ему пять / Йому п'ять
+= My number is two seven one. / Мой номер два семь один / Мій номер два сім один
+~ Немая e на конце / Німа e в кінці / Буква e в конце молчит, зато гласная перед ней звучит как в алфавите: a — «эй», i — «ай». / Літера e в кінці мовчить, зате голосна перед нею звучить як в алфавіті: a — «ей», i — «ай». / name five nine home
+Мне двадцать пять / Мені двадцять п'ять / [I'm|I am] twenty five [|years old]
+Сколько тебе лет? / Скільки тобі років? / How old are you? / Дословно «насколько ты стар». Звучит нормально, не обидно. / Дослівно «наскільки ти старий». Звучить нормально, не образливо.
+Моему сыну семь / Моєму синові сім / My son is seven [|years old]
+Один кофе, пожалуйста / Одну каву, будь ласка / One coffee please
+Два билета, пожалуйста / Два квитки, будь ласка / Two tickets please / Больше одного — добавь s: ticket, tickets. / Більше одного — додай s: ticket, tickets.
+Десять минут / Десять хвилин / Ten minutes
+% I'm twenty five / Мне сорок / Мені сорок / [I'm|I am] forty [|years old]
+% My son is seven / Моей дочери десять / Моїй доньці десять / My daughter is ten [|years old]
+% Two tickets please / Три билета, пожалуйста / Три квитки, будь ласка / Three tickets please
+% Ten minutes / Пятнадцать минут / П'ятнадцять хвилин / Fifteen minutes
+> Is this your son? How old is he? / Скажи, что ему семь / Скажи, що йому сім / [He's|He is] seven [|years old]
+> And how old are you? / Скажи, что тебе сорок / Скажи, що тобі сорок / [I'm|I am] forty [|years old]
+> Okay! How many tickets? / Попроси два билета / Попроси два квитки / Two [|tickets] please
+
+# clock / Который час / Котра година
+! Время и погоду говорим через it: It's five — «пять часов». «В пять» — at five. С часами всегда at. / Час і погоду кажемо через it: It's five — «п'ята година». «О п'ятій» — at five. З годинами завжди at.
+= It's five o'clock. / Пять часов / П'ята година
+= At seven. / В семь / О сьомій
+= It's ten thirty. / Половина одиннадцатого / Пів на одинадцяту
+~ sh и ch / sh і ch / Две буквы — один звук: sh — «ш» помягче, ch — «ч». / Дві літери — один звук: sh — м'якше «ш», ch — «ч». / she shop chair lunch
+Который час? / Котра година? / [What time is it|What's the time|What is the time] [|now]?
+Сейчас восемь часов / Зараз восьма година / [It's|It is] eight [|o'clock]
+Встреча в три / Зустріч о третій / The meeting is at three [|o'clock]
+Магазин открыт? / Магазин відчинений? / Is the [shop|store] open?
+Сегодня понедельник / Сьогодні понеділок / [Today is|It's|It is|Today it's] Monday
+Я опаздываю / Я запізнююся / [I'm|I am] late
+% It's eight o'clock / Сейчас шесть часов / Зараз шоста година / [It's|It is] six [|o'clock]
+% The meeting is at three / Обед в час / Обід о першій / Lunch is at one [|o'clock]
+% Today is Monday / Сегодня пятница / Сьогодні п'ятниця / [Today is|It's|It is] Friday
+% I'm late / Ты не опаздываешь / Ти не запізнюєшся / [You're not|You are not|You aren't] late
+> Good morning! What day is it? / Скажи, что сегодня понедельник / Скажи, що сьогодні понеділок / [Today is|It's|It is] Monday
+> Oh no! What time is it? / Скажи, что восемь часов / Скажи, що восьма година / [It's|It is] eight [|o'clock]
+> When is our meeting? / Скажи, что встреча в три / Скажи, що зустріч о третій / [The meeting is|It's|It is|] at three [|o'clock]
+
+# have / У меня есть / У мене є
+! «У меня есть» — I have, дословно «я имею». «У неё, у него» — has. Нет — I don't have. / «У мене є» — I have, дослівно «я маю». «У неї, у нього» — has. Немає — I don't have.
+= I have a car. / У меня есть машина / У мене є машина
+= She has a cat. / У неё есть кошка / У неї є кішка
+= I don't have time. / У меня нет времени / У мене немає часу
+~ Звук th / Звук th / Кончик языка между зубами. В this — со звоном, в three — просто воздух. Не «с» и не «з». / Кінчик язика між зубами. У this — дзвінко, у three — просто повітря. Не «с» і не «з». / this that three thank
+У меня есть брат / У мене є брат / [I have|I've got] a brother
+У меня двое детей / У мене двоє дітей / [I have|I've got] two [children|kids]
+У меня есть вопрос / У мене є запитання / [I have|I've got] a question
+У неё есть машина / У неї є машина / [She has|She's got] a car
+У меня нет денег / У мене немає грошей / I [don't have|haven't got] [|any] money
+Это моя семья / Це моя родина / This is my family
+% I have a brother / У меня есть сестра / У мене є сестра / [I have|I've got] a sister
+% She has a car / У него есть собака / У нього є собака / [He has|He's got] a dog
+% I have time / У меня нет времени / У мене немає часу / I [don't have|haven't got] [|any] time
+% I have two children / У меня один ребёнок / У мене одна дитина / [I have|I've got] one [child|kid]
+> Do you have a big family? / Скажи, что у тебя двое детей / Скажи, що в тебе двоє дітей / [Yes|] [I have|I've got] two [children|kids]
+> Nice! Do you have any brothers? / Скажи, что у тебя есть брат / Скажи, що в тебе є брат / [Yes|] [I have|I've got] [a|one] brother
+> Is this a photo? Who are they? / Скажи, что это твоя семья / Скажи, що це твоя родина / This is my family
+
+# want / Хочу и нужно / Хочу і треба
+! I want — хочу, I need — нужно. Если дальше действие, между ними встаёт to: I want to sleep. С предметом to не нужно: I want tea. / I want — хочу, I need — треба. Якщо далі дія, між ними стає to: I want to sleep. З предметом to не треба: I want tea.
+= I want tea. / Я хочу чай / Я хочу чаю
+= I want to sleep. / Я хочу спать / Я хочу спати
+= I need help. / Мне нужна помощь / Мені потрібна допомога
+~ ee и ea / ee та ea / ee и чаще всего ea — долгое «ии», с улыбкой. Долгота важна: sheep — овца, ship — корабль. / ee і найчастіше ea — довге «іі», з усмішкою. Довжина важлива: sheep — вівця, ship — корабель. / tea see need sleep
+Я хочу воды / Я хочу води / I want [some|] water
+Я хочу домой / Я хочу додому / I want to go home / «Домой» — go home, без to перед home. / «Додому» — go home, без to перед home.
+Мне нужен врач / Мені потрібен лікар / I need a doctor
+Мне нужно идти / Мені треба йти / I [need to|have to|must|should|have got to] go
+Я не хочу спать / Я не хочу спати / I don't want to sleep
+Что ты хочешь? / Що ти хочеш? / What do you want?
+% I want water / Я хочу кофе / Я хочу кави / I want [some|a|] coffee
+% I want to go home / Я хочу есть / Я хочу їсти / [I want to eat|I'm hungry|I am hungry]
+% I need a doctor / Мне нужен билет / Мені потрібен квиток / I need a ticket
+% I want to sleep / Я не хочу работать / Я не хочу працювати / I don't want to work
+> You look tired. What do you want? / Скажи, что хочешь домой / Скажи, що хочеш додому / I want to go home
+> Do you need a taxi? / Скажи: да, пожалуйста / Скажи: так, будь ласка / [Yes please|Yes|Yes I do|Yes I need a taxi]
+> Do you want some water? / Скажи: нет, спасибо / Скажи: ні, дякую / No [thank you|thanks]
+
+== Мой день / Мій день
+# work / Я работаю, я люблю / Я працюю, я люблю
+! О привычках и фактах — просто глагол: I work, you work, we work, they work. Ничего не меняется, окончаний учить не надо. / Про звички й факти — просто дієслово: I work, you work, we work, they work. Нічого не змінюється, закінчень учити не треба.
+= I work every day. / Я работаю каждый день / Я працюю щодня
+= We live in Lviv. / Мы живём во Львове / Ми живемо у Львові
+= They like music. / Они любят музыку / Вони люблять музику
+~ oo / oo / Обычно долгое «уу»: food. Но в book, good, look — короткое «у». / Зазвичай довге «уу»: food. Але в book, good, look — коротке «у». / food moon book good
+Я работаю дома / Я працюю вдома / I work [at|from] home
+Я живу с родителями / Я живу з батьками / I live with my parents
+Я люблю музыку / Я люблю музику / I [like|love] music
+Я встаю в семь / Я встаю о сьомій / I [get up|wake up] at seven [|o'clock]
+Мы говорим по-украински / Ми розмовляємо українською / We speak Ukrainian
+Я иду на работу / Я йду на роботу / [I go|I'm going] to work / go to work — без артикля. / go to work — без артикля.
+% I work at home / Я работаю в школе / Я працюю в школі / I work [at|in] [a|the|] school
+% I like music / Мы любим кофе / Ми любимо каву / We [like|love] coffee
+% I live with my parents / Я живу с сестрой / Я живу із сестрою / I live with my sister
+% I get up at seven / Они встают в шесть / Вони встають о шостій / They [get up|wake up] at six [|o'clock]
+> Where do you work? / Скажи, что работаешь дома / Скажи, що працюєш удома / I work [at|from] home
+> Lucky you! When do you get up? / Скажи, что встаёшь в семь / Скажи, що встаєш о сьомій / [I get up|I wake up|] at seven [|o'clock]
+> Do you live alone? / Скажи, что живёшь с родителями / Скажи, що живеш із батьками / [No|] I live with my parents
+
+# dont / Я не ем мясо / Я не їм м'яса
+! «Не» с обычным глаголом — через помощника: I don't work. Нельзя сказать «I not work». Don't — это do not, сам глагол не меняется. / «Не» зі звичайним дієсловом — через помічника: I don't work. Не можна сказати «I not work». Don't — це do not, саме дієслово не змінюється.
+= I don't know. / Я не знаю / Я не знаю
+= We don't have time. / У нас нет времени / У нас немає часу
+= I don't eat meat. / Я не ем мясо / Я не їм м'яса
+~ igh и y / igh та y / igh звучит как «ай», g и h молчат. y в конце короткого слова — тоже «ай». / igh звучить як «ай», g і h мовчать. y в кінці короткого слова — теж «ай». / night right my fly
+Я не курю / Я не палю / I don't smoke
+Я не помню / Я не пам'ятаю / I [don't|can't] remember
+Мне это не нравится / Мені це не подобається / I don't like [it|this|that]
+Мы не работаем в воскресенье / Ми не працюємо в неділю / We don't work on [Sunday|Sundays]
+Я плохо говорю по-английски / Я погано розмовляю англійською / [I don't speak English well|I speak English badly|My English is bad|My English isn't good|I don't speak good English]
+Не волнуйся / Не хвилюйся / [Don't worry|Do not worry]
+% I like it / Мне это не нравится / Мені це не подобається / I don't like [it|this]
+% I smoke / Я не курю / Я не палю / I don't smoke
+% We work on Monday / Мы не работаем в понедельник / Ми не працюємо в понеділок / We don't work on [Monday|Mondays]
+% I know / Они не знают / Вони не знають / They don't know
+> Do you want some meat? / Поблагодари и скажи, что не ешь мясо / Подякуй і скажи, що не їси м'яса / [No thank you|No thanks|Thank you|Sorry|No|] I don't eat meat
+> Oh, sorry! Fish? / Скажи: да, пожалуйста / Скажи: так, будь ласка / [Yes please|Yes]
+> Do you speak English with your friends? / Скажи, что плохо говоришь по-английски / Скажи, що погано розмовляєш англійською / [No|] [I don't speak English well|I speak English badly|My English is bad|My English isn't good]
+`;

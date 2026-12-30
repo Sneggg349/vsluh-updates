@@ -1,0 +1,11 @@
+// Темы для «Минуты вслух»: вопрос и слова-опоры
+export const MONO = [
+  { id: 'me', title: { ru: 'О себе', uk: 'Про себе' }, q: 'Tell me about yourself', cues: ['I live', 'I work', 'I like', 'my family'] },
+  { id: 'day', title: { ru: 'Мой обычный день', uk: 'Мій звичайний день' }, q: 'What is your usual day like?', cues: ['I get up', 'then', 'usually', 'in the evening'] },
+  { id: 'weekend', title: { ru: 'Прошлые выходные', uk: 'Минулі вихідні' }, q: 'What did you do last weekend?', cues: ['I went', 'we had', 'after that', 'it was'] },
+  { id: 'job', title: { ru: 'Моя работа или учёба', uk: 'Моя робота чи навчання' }, q: 'What do you do?', cues: ['my job is', 'I have to', 'the best part', 'because'] },
+  { id: 'home', title: { ru: 'Место, где я живу', uk: 'Місце, де я живу' }, q: 'Describe the place where you live', cues: ['there is', 'near', 'quiet', 'I would change'] },
+  { id: 'plans', title: { ru: 'Планы на год', uk: 'Плани на рік' }, q: 'What are your plans for this year?', cues: ['I am going to', 'I hope', 'maybe', 'first'] },
+  { id: 'film', title: { ru: 'Фильм или книга', uk: 'Фільм чи книжка' }, q: 'Talk about a film or a book you like', cues: ['it is about', 'the main character', 'I liked', 'the end'] },
+  { id: 'opinion', title: { ru: 'Телефон: польза или вред', uk: 'Телефон: користь чи шкода' }, q: 'Are phones good or bad for us?', cues: ['I think', 'on the other hand', 'for example', 'that is why'] },
+];

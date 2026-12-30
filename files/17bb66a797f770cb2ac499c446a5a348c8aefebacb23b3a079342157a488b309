@@ -1,0 +1,29 @@
+// Курс с нуля. Тексты в course/*.js:
+//   == этап ru / uk     # шаг / название ru / uk     ! правило ru / uk     = пример en / ru / uk
+//   ~ чтение: название ru / uk / подсказка ru / uk / четыре слова
+//   ru / uk / английский / пояснение ru / uk — новая фраза     % образец en / задание ru / uk / ответ — «скажи иначе»
+//   > реплика / задание ru / uk / ответ
+// Порядок фраз внутри шага не меняй: по нему хранится прогресс.
+import { PHRASES } from './content.js';
+import { sample } from './engine.js';
+import one from './course/1-zero.js';
+import two from './course/2-zero.js';
+
+export const STAGES = [], STEPS = [];
+// Если такая же фраза уже есть в ситуациях, карточка повторения у них общая
+const same = new Map(PHRASES.map((x) => [`${x.ru}|${sample(x.en)}`, x]));
+for (const raw of [one, two].join('\n').split('\n')) {
+  const line = raw.trim();
+  if (!line) continue;
+  const mark = /^(==|#|!|=|~|%|>) /.exec(line)?.[1] ?? '', f = line.slice(mark && mark.length + 1).split(' / ').map((x) => x.trim()), s = STEPS.at(-1);
+  if (mark === '==') STAGES.push({ ru: f[0], uk: f[1], steps: [] });
+  else if (mark === '#') { const step = { id: f[0], title: { ru: f[1], uk: f[2] }, n: STEPS.length + 1, rule: null, examples: [], read: null, phrases: [], swaps: [], talk: [] }; STEPS.push(step); STAGES.at(-1).steps.push(step); }
+  else if (mark === '!') s.rule = { ru: f[0], uk: f[1] };
+  else if (mark === '=') s.examples.push({ en: f[0], ru: f[1], uk: f[2] });
+  else if (mark === '~') s.read = { title: { ru: f[0], uk: f[1] }, tip: { ru: f[2], uk: f[3] }, words: f[4].split(' ') };
+  else if (mark === '%') s.swaps.push({ base: f[0], ru: f[1], uk: f[2], en: f[3] });
+  else if (mark === '>') s.talk.push({ them: f[0], ru: f[1], uk: f[2], en: f[3] });
+  else s.phrases.push(same.get(`${f[0]}|${sample(f[2])}`) ?? { id: `c-${s.id}-${s.phrases.length}`, step: s.id, ru: f[0], uk: f[1], en: f[2], ...(f[3] && { note: { ru: f[3], uk: f[4] } }) });
+}
+// Фразы, которых нет в ситуациях
+export const COURSE = STEPS.flatMap((s) => s.phrases).filter((x) => x.step);
