@@ -1,0 +1,20 @@
+// Похожие звуки: id free? / название / подсказка ru / подсказка uk / пары слов
+export const SOUNDS = `ship free / ship и sheep / В ship звук короткий и расслабленный, между «и» и «ы». В sheep он долгий, губы тянутся в улыбку. / У ship звук короткий і розслаблений, між «и» та «і». У sheep він довгий, губи тягнуться в усмішку. / ship sheep, live leave, sit seat, bit beat, fill feel, chip cheap
+think free / think и sink / Для th кончик языка чуть высуни между зубами и подуй. Для s язык остаётся за зубами. / Для th кінчик язика трохи висунь між зубами й подуй. Для s язик залишається за зубами. / think sink, thick sick, mouth mouse, thing sing, path pass, tenth tense
+bed / bed и bad / В bed рот приоткрыт немного. В bad открой его широко, челюсть идёт вниз. / У bed рот відкритий трохи. У bad відкрий його широко, щелепа йде вниз. / bed bad, men man, pen pan, said sad, dead dad, beg bag
+west / west и vest / Для w вытяни губы трубочкой, зубы не касаются. Для v верхние зубы на нижней губе. / Для w витягни губи трубочкою, зуби не торкаються. Для v верхні зуби на нижній губі. / west vest, wet vet, wine vine, worse verse, went vent, whale veil
+cup / cup и cap / В cup звук короткий, как безударное «а». В cap рот широко открыт. / У cup звук короткий, як ненаголошене «а». У cap рот широко відкритий. / cup cap, cut cat, hut hat, bug bag, fun fan, run ran
+pool / pool и pull / В pool губы круглые, звук долгий. В pull он короткий, губы почти расслаблены. / У pool губи круглі, звук довгий. У pull він короткий, губи майже розслаблені. / pool pull, fool full, food foot, suit soot
+cold / cold и called / В cold звук скользит от «о» к «у». В called он ровный и долгий. / У cold звук ковзає від «о» до «у». У called він рівний і довгий. / cold called, boat bought, hole hall, bowl ball, so saw, won't want
+bag / bag и back / Звонкий звук в конце не глуши: bag, а не «бэк». Гласная перед ним чуть длиннее. / Дзвінкий звук у кінці не глуши: bag, а не «бек». Голосна перед ним трохи довша. / bag back, bad bat, eyes ice, pig pick, have half, peas peace
+they / they и day / Для th в they язык между зубами, и голос звучит. Для d язык упирается за зубами. / Для th у they язик між зубами, і голос звучить. Для d язик упирається за зубами. / they day, then den, those doze, there dare, breathe breed
+hair / hair и air / Звук h — лёгкий выдох, как на стекло. Без него выходит другое слово. / Звук h — легкий видих, як на скло. Без нього виходить інше слово. / hair air, heat eat, hear ear, hold old, hill ill, hat at
+sing / sing и sin / В конце sing звук идёт в нос, язык внизу. Буква g отдельно не звучит. / У кінці sing звук іде в ніс, язик унизу. Літера g окремо не звучить. / sing sin, thing thin, wing win, king kin, rang ran, bang ban
+work / work и walk / В work губы почти не двигаются, язык оттянут назад. В walk рот открыт, а буква l не читается. / У work губи майже не рухаються, язик відтягнутий назад. У walk рот відкритий, а літера l не читається. / work walk, bird board, first forced, shirt short, worm warm, girl goal`
+  .split('\n').map((l) => { const [head, title, ru, uk, pairs] = l.split(' / '), [id, free] = head.split(' '); return { id, free: !!free, title: { ru: title, uk: title.replace(' и ', ' і ') }, tip: { ru, uk }, pairs: pairs.split(', ').map((p) => p.split(' ')) }; });
+// Что услышал телефон: 'ok' — нужное слово (или звучит так же), 'other' — второе слово пары, 'no' — что-то другое
+export function heardWord(want, other, options, dict) {
+  const all = options.map((o) => o.toLowerCase().replace(/[^a-z' ]/g, '').trim().split(/ +/)).filter((w) => w.length <= 2).flat();
+  const same = (a, b) => a === b || (dict[a] && dict[a] === dict[b]);
+  return all.some((w) => same(w, want)) ? 'ok' : all.some((w) => same(w, other)) ? 'other' : 'no';
+}

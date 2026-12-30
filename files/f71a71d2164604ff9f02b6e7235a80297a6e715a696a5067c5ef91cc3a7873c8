@@ -1,0 +1,13 @@
+// Рассказы. Тексты в stories/*.js: # id free? уровень / название ru / uk, затем предложения «английский / ru / uk»
+// и вопросы «? вопрос ru / uk / верный ответ ru / uk / неверный ru / uk / неверный ru / uk».
+import first from './stories/1-first.js';
+import more from './stories/2-more.js';
+export const STORIES = [];
+for (const raw of [first, more].join('\n').split('\n')) {
+  const line = raw.trim(), s = STORIES.at(-1);
+  if (!line) continue;
+  const f = line.replace(/^[#?] /, '').split(' / ').map((x) => x.trim());
+  if (line.startsWith('# ')) { const m = f[0].split(' '); STORIES.push({ id: m[0], free: m.includes('free'), level: +m.at(-1), title: { ru: f[1], uk: f[2] }, lines: [], quiz: [] }); }
+  else if (line.startsWith('? ')) s.quiz.push({ ru: f[0], uk: f[1], options: [2, 4, 6].map((i) => ({ ru: f[i], uk: f[i + 1] })) });
+  else s.lines.push({ en: f[0], ru: f[1], uk: f[2] });
+}
