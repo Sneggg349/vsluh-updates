@@ -1,0 +1,153 @@
+// Чистая логика: проверка ответа и повторения. Без DOM, покрыта тестами.
+export function expand(pattern) {
+  const m = pattern.match(/\[([^\]]*)\]/);
+  if (!m) return [pattern.replace(/\s+/g, ' ').replace(/ ([?!.,])/g, '$1').trim()];
+  return m[1].split('|').flatMap((o) => expand(pattern.slice(0, m.index) + o + pattern.slice(m.index + m[0].length)));
+}
+export const sample = (pattern) => {
+  const s = expand(pattern)[0];
+  return s[0].toUpperCase() + s.slice(1);
+};
+
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+Object.assign(ONES, { 30: 'thirty', 40: 'forty', 50: 'fifty', 60: 'sixty', 70: 'seventy', 80: 'eighty', 90: 'ninety' });
+const IRREGULAR = { "won't": 'will not', "can't": 'can not', cannot: 'can not', "let's": 'let us', wifi: 'wi fi', "wi-fi": 'wi fi', ok: 'okay', yeah: 'yes', gonna: 'going to', wanna: 'want to', gotta: 'have to', alright: 'all right', '1st': 'first', '2nd': 'second' };
+export function tokens(text) {
+  return text.toLowerCase().replace(/[’`ʼ]/g, "'").replace(/[^a-z0-9'\- ]+/g, ' ').split(/\s+/).filter(Boolean)
+    .map((w) => IRREGULAR[w] ?? (/^\d+$/.test(w) ? ONES[+w] ?? w : w))
+    .join(' ')
+    .replace(/n't\b/g, ' not').replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have')
+    .replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would').replace(/'s\b/g, ' is')
+    .replace(/[-']/g, ' ').split(/\s+/).filter(Boolean);
+}
+
+// Слова, которые распознавание речи не может различить на слух
+const SOUND = { too: 'to', two: 'to', four: 'for', there: 'their', write: 'right', buy: 'by', bye: 'by', hear: 'here', know: 'no', meat: 'meet', whether: 'weather', weak: 'week', wear: 'where', brake: 'break', peace: 'piece', son: 'sun', hole: 'whole', weight: 'wait', knew: 'new', male: 'mail' };
+const snd = (w, voice) => (voice ? SOUND[w] ?? w : w);
+
+function align(want, got, voice) {
+  const eq = (a, b) => snd(a, voice) === snd(b, voice);
+  const n = want.length, m = got.length;
+  const d = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => (i ? (j ? 0 : i) : j)));
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    d[i][j] = eq(want[i - 1], got[j - 1]) ? d[i - 1][j - 1] : 1 + Math.min(d[i - 1][j - 1], d[i - 1][j], d[i][j - 1]);
+  const ops = [];
+  for (let i = n, j = m; i || j;) {
+    if (i && j && eq(want[i - 1], got[j - 1])) { ops.unshift({ t: 'hit', w: want[--i] }); j--; }
+    else if (i && j && d[i][j] === d[i - 1][j - 1] + 1) ops.unshift({ t: 'swap', w: want[--i], got: got[--j] });
+    else if (i && d[i][j] === d[i - 1][j] + 1) ops.unshift({ t: 'miss', w: want[--i] });
+    else ops.unshift({ t: 'extra', got: got[--j] });
+  }
+  return { cost: d[n][m], ops };
+}
+
+const SMALL = new Set(['a', 'an', 'the']);
+// verdict: ok — верно; almost — смысл верный, ошибка только в артикле; no — неверно
+export function check(pattern, said, voice = false) {
+  const got = tokens(said);
+  if (!got.length) return { verdict: 'empty', ops: [] };
+  let best;
+  for (const text of expand(pattern)) {
+    const r = align(tokens(text), got, voice);
+    if (!best || r.cost < best.cost) best = { ...r, text };
+  }
+  const slips = best.ops.filter((o) => o.t !== 'hit');
+  const small = slips.length === 1 && slips.every((o) => (!o.w || SMALL.has(o.w)) && (!o.got || SMALL.has(o.got)));
+  const text = best.text[0].toUpperCase() + best.text.slice(1);
+  return { verdict: !slips.length ? 'ok' : small ? 'almost' : 'no', ops: best.ops, text };
+}
+export function checkBest(pattern, options, voice) {
+  const rank = { ok: 0, almost: 1, no: 2, empty: 3 };
+  return options.map((said) => ({ ...check(pattern, said, voice), said }))
+    .sort((a, b) => rank[a.verdict] - rank[b.verdict])[0];
+}
+
+export const DAY = 864e5;
+const GAPS = [0, 1, 3, 7, 16, 35]; // дни до следующего повторения
+export function schedule(card, verdict, now) {
+  const c = card ?? { box: 0, misses: 0 };
+  if (verdict === 'no') return { box: 0, misses: c.misses + 1, due: now };
+  const box = verdict === 'ok' ? Math.min(c.box + 1, GAPS.length - 1) : Math.max(1, c.box);
+  return { box, misses: c.misses, due: now + GAPS[box] * DAY };
+}
+export const isDue = (c, now) => !!c && c.due <= now;
+export const isWeak = (c) => !!c && c.misses > 0 && c.box < 3;
+
+// Ошибка возвращается через две фразы; после трёх промахов отпускаем до завтра
+export function requeue(queue, id, tries) {
+  if (tries >= 3) return queue;
+  const q = [...queue];
+  q.splice(Math.min(2, q.length), 0, id);
+  return q;
+}
+
+// Новую фразу сначала показываем и даём повторить, а спрашиваем через шаг: знакомство 1, знакомство 2, вопрос 1…
+export function weave(items, isNew) {
+  const out = [], later = [];
+  for (const x of items) {
+    if (!isNew(x)) { out.push(x); continue; }
+    out.push({ ...x, intro: true }); later.push(x);
+    if (later.length > 1) out.push(later.shift());
+  }
+  return [...out, ...later];
+}
+// Поиск без учёта регистра, ё и апострофов; все слова запроса должны встретиться
+const plain = (s) => s.toLowerCase().replace(/ё/g, 'е').replace(/[’'`ʼ]/g, '');
+export const matches = (query, ...texts) => { const hay = plain(texts.join(' ')); return plain(query).split(/\s+/).filter(Boolean).every((w) => hay.includes(w)); };
+
+export const dayKey = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+// Серия дней подряд; запасные дни (kept) не рвут её, но и не прибавляют
+export function streak(days, now, kept = []) {
+  const set = new Set(days), spare = new Set(kept), d = new Date(now);
+  if (!set.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  for (let k = dayKey(d); set.has(k) || spare.has(k); d.setDate(d.getDate() - 1), k = dayKey(d)) if (set.has(k)) n++;
+  return n;
+}
+// Пропущенные дни, которые можно закрыть запасными: все разом или ни одного
+export function bridge(days, kept, spare, now) {
+  const set = new Set([...days, ...kept]), d = new Date(now), gap = [];
+  for (d.setDate(d.getDate() - 1); gap.length <= spare; d.setDate(d.getDate() - 1)) { if (set.has(dayKey(d))) return gap; gap.push(dayKey(d)); }
+  return [];
+}
+export function plural(n, one, few, many) {
+  const a = n % 100, b = n % 10;
+  return a > 10 && a < 15 ? many : b === 1 ? one : b > 1 && b < 5 ? few : many;
+}
+
+// {л|ла}: мужской или женский вариант
+export const gendered = (text, fem) => text.replace(/\{([^|}]*)\|([^}]*)\}/g, (_, m, f) => (fem ? f : m));
+export const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+
+/* Транскрипция: словарь даёт слова по отдельности, здесь собираем фразу со слабыми формами */
+export const spoken = (text) => text.toLowerCase().replace(/[’`ʼ]/g, "'").replace(/\b(\d+):(\d+)\b/g, '$1 $2').replace(/\d+/g, (d) => ONES[+d] ?? (+d > 20 && +d < 100 ? `${ONES[d - (d % 10)]} ${ONES[d % 10]}` : d)).replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).map((w) => w.replace(/^'+|'+$/g, '')).filter(Boolean);
+const LIGHT = { and: 'ənd', to: 'tə', for: 'fər', from: 'frəm', can: 'kən', at: 'ət', of: 'əv', as: 'əz', than: 'ðən', was: 'wəz', were: 'wər' };
+const isVowel = (s) => /^[ˈˌ]?[ɑæʌəɔaeɜɪioʊu]/.test(s ?? '');
+// Имя файла с записью: одинаково считают приложение и store/voice.mjs
+export function voiceFile(who, text) {
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (const c of `${who}|${text}`) { const n = c.codePointAt(0); a = Math.imul(a ^ n, 2654435761); b = Math.imul(b ^ n, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+}
+export function ipa(text, dict) {
+  const parts = text.split(/[?!.,;:]+(?=\s|$)/).map(spoken).filter((p) => p.length);
+  const out = parts.map((ws) => {
+    const base = ws.map((w) => (Object.hasOwn(dict, w) ? dict[w] : null));
+    if (base.includes(null)) return null;
+    if (ws.length === 1) return base[0];
+    return ws.map((w, i) => { const last = i === ws.length - 1; if (last) return base[i]; if (w === 'the') return isVowel(base[i + 1]) ? 'ði' : 'ðə'; if (w === 'to' && isVowel(base[i + 1])) return 'tu'; if (w === 'used' && ws[i + 1] === 'to') return 'juːst'; if (w === 'read' && /'ve$|^have$/.test(ws[i - 1] ?? '')) return 'red'; return LIGHT[w] ?? base[i]; }).join(' ');
+  });
+  return out.length && !out.includes(null) ? `[${out.join(' | ')}]` : '';
+}
+// Ответ голосом на одно слово: артикль и to не мешают, одинаково звучащие слова равны
+export function wordAnswers(pattern, options, same) {
+  const want = expand(pattern);
+  return options.map((o) => {
+    const s = o.trim(), bare = s.replace(/^(a|an|the|to) (?=\S)/i, '');
+    const pick = want.find((w) => (same[w.toLowerCase()] ?? []).includes(bare.toLowerCase()));
+    if (pick) return pick;
+    return want.some((w) => tokens(w).join(' ') === tokens(bare).join(' ')) ? bare : s;
+  });
+}

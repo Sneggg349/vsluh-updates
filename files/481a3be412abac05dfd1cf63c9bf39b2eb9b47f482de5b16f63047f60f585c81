@@ -1,0 +1,351 @@
+export default String.raw`
+== core
+
+# w-where / Где и куда / Де і куди
+through / сквозь, через / крізь / walk through the park
+across / через, на другую сторону / через, на інший бік / run across the street
+along / вдоль / уздовж / walk along the river
+towards / по направлению к / у напрямку до / walk towards the light
+onto / на (куда) / на (куди) / jump onto the bed
+into / внутрь, в (куда) / усередину, у (куди) / come into the room
+against / против / проти / lean against the wall
+among / среди / серед / among my friends
+opposite / напротив / навпроти / opposite the bank
+beside / рядом с, сбоку от / поряд із, збоку від / sit beside me
+below / ниже / нижче / below zero
+beyond / за пределами / за межами / beyond the mountains
+nearby / неподалёку / неподалік / a cafe nearby
+upstairs / наверху, на верхнем этаже / нагорі, на верхньому поверсі / the bedroom is upstairs
+downstairs / внизу, на нижнем этаже / унизу, на нижньому поверсі / go downstairs
+forward / вперёд / уперед / take one step forward
+backwards / назад, задом наперёд / задом наперед / count backwards
+indoors / в помещении / у приміщенні / stay indoors today
+outdoors / на свежем воздухе / просто неба / eat outdoors
+underground parking / подземная парковка / підземна парковка / leave the car in underground parking
+
+# w-amount / Сколько и какой формы / Скільки і якої форми
+piece / кусок / шматок / a piece of bread
+pair / пара / пара / a pair of shoes
+couple / парочка / парочка / a couple of days
+dozen / дюжина / дюжина / a dozen eggs
+several / несколько / кілька / several times
+plenty / предостаточно / удосталь / plenty of food
+both / оба / обидва / both hands
+each / каждый (из них) / кожен (із них) / each student has a book
+every / каждый / кожен / every day
+whole / целый / цілий / the whole family
+quarter / четверть / чверть / a quarter of an hour
+percent / процент / відсоток / ten percent
+million / миллион / мільйон / a million people
+zero / ноль / нуль / below zero
+pile / куча / купа / a pile of clothes
+bunch / связка, букет / зв'язка, букет / a bunch of flowers
+triangle / треугольник / трикутник / draw a triangle
+rectangle / прямоугольник / прямокутник / a long rectangle
+shape / форма, фигура / форма, фігура / what shape is it?
+edge / край / край / the edge of the table
+
+== people
+
+# w-char2 / Какой он человек / Яка він людина
+ambitious / амбициозный / амбітний / an ambitious young woman
+patience / терпение / терпіння / have a little patience
+loyal / преданный / відданий / a loyal friend
+modest / скромный / скромний / he is very modest
+outgoing / общительный / товариський / she is friendly and outgoing
+talkative / разговорчивый / балакучий / a talkative neighbor
+creative / творческий / творчий / a creative person
+hardworking / трудолюбивый / працьовитий / a hardworking student
+organized / организованный / організований / she is very organized
+careless / небрежный / недбалий / a careless driver
+arrogant / высокомерный / зарозумілий / an arrogant boss
+mean / злой, вредный / злий, капосний / don't be mean to her
+sincere / искренний / щирий / a sincere smile
+wise / мудрый / мудрий / a wise old man
+childish / ребяческий / дитинний / that was childish
+mature / зрелый / зрілий / mature for her age
+confidence / уверенность / упевненість / speak with confidence
+sense of humor / чувство юмора / почуття гумору / a great sense of humor
+personality / личность, характер / особистість, вдача / a strong personality
+behavior / поведение / поведінка / bad behavior
+
+== home
+
+# w-mater / Из чего это сделано / З чого це зроблено
+wool / шерсть / вовна / a wool sweater
+cotton / хлопок / бавовна / a cotton shirt
+leather / кожа (материал) / шкіра (матеріал) / a leather jacket
+silk / шёлк / шовк / a silk dress
+rubber gloves / резиновые перчатки / гумові рукавички / wear rubber gloves
+wooden / деревянный / дерев'яний / a wooden table
+marble / мрамор / мармур / a marble floor
+cardboard / картон / картон / a cardboard box
+fabric / ткань / тканина / soft fabric
+ceramic / керамический / керамічний / a ceramic plate
+striped / полосатый / смугастий / a striped shirt
+checked / клетчатый / картатий / a checked blanket
+spotted / пятнистый / плямистий / a spotted dog
+plain / однотонный, простой / однотонний, простий / a plain white shirt
+fragile / хрупкий / крихкий / be careful it's fragile
+solid / прочный, твёрдый / міцний, твердий / a solid door
+shiny / блестящий, глянцевый / блискучий, глянцевий / shiny shoes
+transparent / прозрачный / прозорий / a transparent bag
+waterproof / непромокаемый / водонепроникний / a waterproof jacket
+stain / пятно / пляма / a coffee stain
+
+== food
+
+# w-meals / Готовые блюда / Готові страви
+sandwich / бутерброд, сэндвич / бутерброд, сендвіч / a cheese sandwich
+omelet / омлет / омлет / an omelet with mushrooms
+mashed potatoes / картофельное пюре / картопляне пюре / fish with mashed potatoes
+fried egg / яичница-глазунья / яєчня / a fried egg on toast
+dumplings / вареники, пельмени / вареники, пельмені / homemade dumplings
+borscht / борщ / борщ / a bowl of borscht
+pizza / пицца / піца / order a pizza
+burger / бургер / бургер / a burger without onion
+french fries / картошка фри / картопля фрі / a small french fries
+stew / рагу / рагу / a beef stew
+grilled fish / рыба на гриле / риба на грилі / grilled fish with lemon
+roast chicken / запечённая курица / запечена курка / roast chicken for dinner
+broth / бульон / бульйон / hot chicken broth
+cereal / хлопья / пластівці / cereal with milk
+porridge / каша / каша / a bowl of porridge
+pastry / выпечка / випічка / fresh pastry
+donut / пончик / пончик / a chocolate donut
+waffle / вафля / вафля / a waffle with honey
+pudding / пудинг / пудинг / rice pudding
+filling / начинка / начинка / a pie with apple filling
+
+== travel
+
+# w-birds / Птицы и насекомые / Птахи й комахи
+starling / скворец / шпак / the starling can copy sounds
+sparrow / воробей / горобець / a little sparrow
+crow / ворона / ворона / a black crow
+pigeon / голубь / голуб / feed the pigeons
+owl / сова / сова / the owl sleeps by day
+swan / лебедь / лебідь / a white swan
+stork / аист / лелека / a stork on the roof
+goose / гусь / гуска / an angry goose
+rooster / петух / півень / the rooster wakes us up
+hen / курица (птица) / курка (птах) / the hen has ten eggs
+penguin / пингвин / пінгвін / penguins can't fly
+nest / гнездо / гніздо / a nest in the tree
+wing / крыло / крило / a broken wing
+feather / перо / перо / as light as a feather
+beak / клюв / дзьоб / a red beak
+ant / муравей / мураха / an ant can carry a lot
+spider / паук / павук / a spider on the wall
+wasp / оса / оса / a wasp in the car
+ladybug / божья коровка / сонечко (жук) / a ladybug on my hand
+worm / червяк / черв'як / a worm in the apple
+
+== study
+
+# w-space / Космос / Космос
+astronaut / космонавт / космонавт / the astronaut waved to us
+galaxy / галактика / галактика / a distant galaxy
+universe / вселенная / всесвіт / the size of the universe
+spaceship / космический корабль / космічний корабель / land the spaceship
+orbit / орбита / орбіта / in orbit around the Earth
+gravity / гравитация / гравітація / there is no gravity here
+telescope / телескоп / телескоп / look through the telescope
+comet / комета / комета / a bright comet
+black hole / чёрная дыра / чорна діра / near a black hole
+alien / инопланетянин / інопланетянин / a friendly alien
+launch / запуск / запуск / the launch of the rocket
+landing / посадка, приземление / посадка, приземлення / a soft landing
+spacesuit / скафандр / скафандр / put on a spacesuit
+crew / экипаж / екіпаж / a crew of six
+mission / миссия / місія / a mission to Mars
+Mars / Марс / Марс / life on Mars
+surface / поверхность / поверхня / the surface of the moon
+eclipse / затмение / затемнення / watch the eclipse
+sunrise / рассвет, восход / світанок, схід сонця / a beautiful sunrise
+sunset / закат / захід сонця / watch the sunset
+
+== work
+
+# w-money2 / Деньги серьёзно / Гроші серйозно
+savings / сбережения / заощадження / spend my savings
+mortgage / ипотека / іпотека / pay the mortgage
+interest rate / процентная ставка / відсоткова ставка / a low interest rate
+bank account / банковский счёт / банківський рахунок / open a bank account
+transfer / переводить (деньги) / переказувати (гроші) / transfer money to a friend
+withdraw / снимать (деньги) / знімати (гроші) / withdraw some cash
+deposit / залог, вклад / застава, вклад / pay the deposit
+bankrupt / банкрот / банкрут / the company went bankrupt
+wealth / богатство / багатство / health is better than wealth
+shares / акции / акції / buy shares in a company
+investor / инвестор / інвестор / find an investor
+income tax / подоходный налог / прибутковий податок / pay income tax
+afford / позволить себе / дозволити собі / I can't afford it
+bargain / выгодная покупка / вигідна покупка / what a bargain
+wasteful / расточительный / марнотратний / a wasteful habit
+save up / накопить / назбирати / save up for a car
+pay back / вернуть долг / повернути борг / pay back the loan
+exchange rate / курс валют / курс валют (обмін) / a good exchange rate
+payment / платёж / платіж / a late payment
+free of charge / бесплатно / безплатно / delivery is free of charge
+
+== health
+
+# w-psy / Голова и настроение / Голова і настрій
+mood / настроение / настрій / in a good mood
+burnout / выгорание / вигорання / burnout at work
+panic / паника / паніка / don't panic
+anxiety / тревожность / тривожність / deal with anxiety
+depression / депрессия / депресія / help with depression
+psychologist / психолог / психолог / talk to a psychologist
+mental health / психическое здоровье / психічне здоров'я / take care of your mental health
+self-esteem / самооценка / самооцінка / low self-esteem
+boundaries / личные границы / особисті кордони / set healthy boundaries
+breath / дыхание, вдох / подих, вдих / take a deep breath
+focus / сосредоточиться / зосередитися / focus on one thing
+concentration / концентрация / концентрація / lose concentration
+nightmare / кошмар / кошмар / a terrible nightmare
+tears / слёзы / сльози / tears of joy
+joy / радость / радість / jump for joy
+anger / гнев / гнів / control your anger
+grief / горе / горе / share your grief
+comfort / утешать / утішати / comfort a friend
+overthink / слишком много думать / забагато думати / don't overthink it
+balance in life / баланс в жизни / баланс у житті / find balance in life
+
+== fun
+
+# w-music2 / Музыка подробнее / Музика докладніше
+instrument / инструмент (музыкальный) / інструмент (музичний) / play an instrument
+violin / скрипка / скрипка / a violin lesson
+flute / флейта / флейта / play the flute
+trumpet / труба (музыкальная) / труба (музична) / a loud trumpet
+drummer / барабанщик / барабанщик / the drummer is great
+lyrics / слова песни / слова пісні / I know the lyrics
+chorus / припев / приспів / sing the chorus
+melody / мелодия / мелодія / a simple melody
+rhythm / ритм / ритм / feel the rhythm
+beat / такт, бит / такт, біт / dance to the beat
+tune / мотив / мотив / a happy tune
+volume / громкость / гучність / turn down the volume
+playlist / плейлист / плейлист / my morning playlist
+album / альбом / альбом / their new album
+stage / сцена (в театре) / сцена (в театрі) / on the stage
+audience / публика / публіка / a big audience
+applause / аплодисменты / оплески / loud applause
+orchestra / оркестр / оркестр / a famous orchestra
+rehearsal / репетиция / репетиція / a rehearsal at six
+fan / фанат / фанат / a big fan of this band
+
+# w-film2 / Кино и книги / Кіно і книжки
+comedy / комедия / комедія / a romantic comedy
+drama / драма / драма / a family drama
+thriller / триллер / трилер / a scary thriller
+horror movie / фильм ужасов / фільм жахів / I hate horror movies
+detective story / детектив / детектив / read a detective story
+science fiction / научная фантастика / наукова фантастика / I love science fiction
+documentary / документальный фильм / документальний фільм / a documentary about whales
+main character / главный герой / головний герой / the main character dies
+villain / злодей / лиходій / a clever villain
+season / сезон / сезон / the last season
+episode / серия / серія / watch one more episode
+trailer / трейлер / трейлер / watch the trailer
+script / сценарий / сценарій / write a script
+film crew / съёмочная группа / знімальна група / the film crew is ready
+review / рецензия, отзыв / рецензія, відгук / a good review
+chapter / глава / розділ / read one chapter
+cover of a book / обложка / обкладинка / the cover of a book
+poem / стихотворение / вірш / learn a poem
+poet / поэт / поет / a famous poet
+bookstore / книжный магазин / книгарня / a cozy bookstore
+
+== level
+
+# w-verb6 / Глаголы для рассказа / Дієслова для розповіді
+appear / появляться / з'являтися / appear out of nowhere
+disappear / исчезать / зникати / disappear in the fog
+happen / происходить / траплятися / what happened?
+seem / казаться / здаватися / you seem tired
+become / становиться / ставати / become a doctor
+remain / оставаться / залишатися / remain calm
+continue / продолжать дальше / продовжувати далі / continue the story
+interrupt / перебивать / перебивати / don't interrupt me
+shine / светить, сиять / світити, сяяти / the sun is shining
+float / плыть, держаться на воде / пливти, триматися на воді / float on the water
+sink into / погружаться / занурюватися / sink into the armchair
+chase / гнаться / гнатися / chase the bus
+escape / сбежать / утекти / escape from prison
+reach / достигать, добираться / досягати, діставатися / reach the top
+pretend / притворяться / прикидатися / pretend to sleep
+stare / пристально смотреть / пильно дивитися / don't stare at people
+nod / кивать / кивати / nod your head
+sigh / вздыхать / зітхати / sigh with relief
+scream / кричать, визжать / верещати / scream with fear
+admit / признавать / визнавати / admit your mistake
+
+# w-verb7 / Глаголы для работы и споров / Дієслова для роботи й суперечок
+consider / рассматривать, обдумывать / розглядати, обмірковувати / consider all options
+influence / влиять / впливати / influence the result
+require / требовать / вимагати / it requires time
+provide / предоставлять / надавати / provide information
+increase / увеличивать / збільшувати / increase the price
+reduce / сокращать, снижать / скорочувати, знижувати / reduce the costs
+replace / заменять / замінювати / replace the battery
+prove / доказывать / доводити / prove your point
+convince / убеждать / переконувати / convince the boss
+deny / отрицать / заперечувати / deny everything
+warn / предупреждать / попереджати / warn your friends
+threaten / угрожать / погрожувати / don't threaten me
+blame / винить / звинувачувати / don't blame yourself
+apologize / извиняться / вибачатися / apologize for being late
+forgive / прощать / пробачати / forgive and forget
+postpone / переносить на потом / переносити на потім / postpone the meeting
+confirm / подтверждать / підтверджувати / confirm your email
+cancel / отменять / скасовувати / cancel the order
+arrange / организовать, договориться / влаштувати, домовитися / arrange a meeting
+succeed / добиться успеха / досягти успіху / succeed in business
+
+# w-adj4 / Точные прилагательные / Точні прикметники
+stunning / потрясающий, ошеломительный / приголомшливий / a stunning view
+cozy / уютный / затишний / a cozy little cafe
+crowded / переполненный людьми / переповнений людьми / a crowded bus
+peaceful / мирный, безмятежный / мирний, безтурботний / a peaceful village
+spacious / просторный / просторий / a spacious kitchen
+filthy / грязнющий / брудний-пребрудний / filthy boots
+fancy / шикарный / шикарний / a fancy restaurant
+dull / унылый, тусклый / нудний, тьмяний / a dull day
+awkward / неловкий / незручний, ніяковий / an awkward silence
+ridiculous / нелепый / безглуздий / a ridiculous idea
+harmful / вредный / шкідливий / harmful for children
+powerful / мощный / потужний / a powerful engine
+rare / редкий / рідкісний / a rare bird
+common / распространённый / поширений / a common mistake
+typical / типичный / типовий / a typical Monday
+various / различные / різноманітні / various reasons
+rapid / стремительный / стрімкий / rapid growth
+constant / постоянный, непрерывный / постійний, безперервний / constant noise
+previous / предыдущий / попередній / the previous page
+former / бывший / колишній / my former boss
+
+# w-phr4 / Глаголы с хвостиком / Дієслова з хвостиком
+get rid of / избавиться от / позбутися / get rid of old clothes
+keep up / не отставать / не відставати / I can't keep up with you
+catch up / догнать, наверстать / наздогнати, надолужити / catch up with the group
+check out / глянуть, заценить / глянути, зацінити / check out this song
+come across / наткнуться на / натрапити на / come across an old photo
+come up with / придумать / придумати / come up with an idea
+cut down on / сократить потребление / скоротити споживання / cut down on sugar
+drop off / подвезти и высадить / підвезти і висадити / drop off the kids at school
+get over / пережить, оправиться / пережити, оговтатися / get over a breakup
+get away with / выйти сухим из воды / вийти сухим із води / get away with a lie
+make sure / убедиться / переконатися / make sure the door is locked
+pass away / скончаться / відійти, померти / he passed away last year
+sort out / уладить, разобраться / залагодити, розібратися / sort out the problem
+take over / взять на себя, захватить / перебрати на себе, захопити / take over the company
+take up / начать заниматься (хобби) / почати займатися (хобі) / take up yoga
+think over / обдумать / обдумати / think over the offer
+turn out / оказаться / виявитися / it turned out great
+turn up / заявиться, прийти / заявитися, прийти / he turned up late
+back up / поддержать, подстраховать / підтримати, підстрахувати / back up your friend
+hurry up / поторопиться / поквапитися / hurry up we are late
+`;

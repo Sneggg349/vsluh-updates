@@ -1,0 +1,15 @@
+// Проверка уровня: по четыре вопроса на ступень, первый вариант верный
+export const LEVEL = `She ___ a doctor. / is / are / am
+I ___ like coffee. / don't / doesn't / not
+There ___ two cats in the garden. / are / is / be
+Where ___ you live? / do / does / are
+We ___ to the beach yesterday. / went / go / gone
+This bag is ___ than that one. / cheaper / cheap / more cheap
+How ___ milk do we need? / much / many / few
+I'm going ___ my friend tonight. / to see / see / saw
+I ___ here since May. / have lived / live / am living
+If I ___ rich, I would travel. / were / am / will be
+The house ___ a hundred years ago. / was built / built / is building
+He asked me where I ___. / lived / did live / do live`.split('\n').map((l) => { const [q, ...options] = l.split(' / '); return { q, options }; });
+// Ответы по порядку вопросов → ступень 0–3: дальше пускаем, если на ступени верны три из четырёх
+export function levelOf(right) { let n = 0; while (n < 3 && right.slice(n * 4, n * 4 + 4).filter(Boolean).length >= 3) n++; return n; }

@@ -1,0 +1,22 @@
+// Словарь по темам. Тексты в words/*.js: == группа / ru / uk (описанная продолжается строкой «== id»), # тема free? / ru / uk, слово / ru / uk / пример
+// id слова собирается из темы и образца, поэтому порядок строк менять можно, а сами слова нет: по ним хранится прогресс.
+import core from './words/1-core.js';
+import daily from './words/2-daily.js';
+import growth from './words/3-growth.js';
+import next from './words/4-next.js';
+import more from './words/5-more.js';
+import { expand } from './engine.js';
+export const GROUPS = [];
+export const SETS = [];
+let group;
+for (const raw of [core, daily, growth, next, more].join('\n').split('\n')) {
+  const line = raw.trim();
+  if (!line) continue;
+  const mark = /^(==|#) /.exec(line)?.[1] ?? '', f = line.slice(mark && mark.length + 1).split(' / ').map((x) => x.trim());
+  if (mark === '==') { if (!(group = GROUPS.find((g) => g.id === f[0]))) GROUPS.push(group = { id: f[0], ru: f[1], uk: f[2], units: [] }); }
+  else if (mark) {
+    const [id, free] = f[0].split(' '), set = { id, words: true, free: free === 'free', title: { ru: f[1], uk: f[2] }, phrases: [] };
+    SETS.push(set); group.units.push(set);
+  } else { const u = SETS.at(-1); u.phrases.push({ id: `${u.id}-${expand(f[0])[0].toLowerCase().replace(/[^a-z]+/g, '-')}`, unit: u.id, word: true, en: f[0], ru: f[1], uk: f[2], ex: f[3] }); }
+}
+export const WORDS = SETS.flatMap((u) => u.phrases);

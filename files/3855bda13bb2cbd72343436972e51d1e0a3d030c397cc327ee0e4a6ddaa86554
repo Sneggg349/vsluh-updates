@@ -1,0 +1,44 @@
+// База фраз. Тексты лежат в content/*.js, по строке на фразу:
+//   == раздел / ru / uk (уже описанный раздел продолжается строкой «== id»)
+//   # ситуация free? / название ru / uk / описание ru / uk
+//   ru / uk / английский / пояснение ru / uk
+//   @ собеседник ru / uk, затем четыре строки «> его реплика / задание ru / uk / английский»
+// [a|b] — допустимые варианты, первый показывается как образец, пустой значит «можно опустить».
+// {л|ла} в русском и украинском — мужской и женский род. Новые фразы добавляй в конец ситуации: по порядку хранится прогресс.
+import start from './content/1-start.js';
+import abroad from './content/2-abroad.js';
+import work from './content/3-work.js';
+import young from './content/4-young.js';
+import grown from './content/5-grown.js';
+import base from './content/6-base.js';
+import more from './content/7-more.js';
+import next from './content/8-next.js';
+import grammar from './content/9-more.js';
+
+export const SECTIONS = [];
+export const UNITS = [];
+let section;
+for (const raw of [start, abroad, work, young, grown, base, more, next, grammar].join('\n').split('\n')) {
+  const line = raw.trim();
+  if (!line) continue;
+  const mark = /^(==|#|@|>) /.exec(line)?.[1] ?? '';
+  const f = line.slice(mark && mark.length + 1).split(' / ').map((x) => x.trim());
+  const u = UNITS.at(-1);
+  if (mark === '==') { if (!(section = SECTIONS.find((s) => s.id === f[0]))) SECTIONS.push(section = { id: f[0], ru: f[1], uk: f[2], units: [] }); }
+  else if (mark === '#') {
+    const [id, free] = f[0].split(' ');
+    const unit = { id, free: free === 'free', title: { ru: f[1], uk: f[2] }, about: { ru: f[3], uk: f[4] }, phrases: [], dialog: null };
+    UNITS.push(unit); section.units.push(unit);
+  } else if (mark === '@') u.dialog = { with: { ru: f[0], uk: f[1] }, lines: [] };
+  else if (mark === '>') u.dialog.lines.push({ them: f[0], ru: f[1], uk: f[2], en: f[3] });
+  else u.phrases.push({ id: `${u.id}-${u.phrases.length}`, unit: u.id, ru: f[0], uk: f[1], en: f[2], ...(f[3] && { note: { ru: f[3], uk: f[4] } }) });
+}
+export const PHRASES = UNITS.flatMap((u) => u.phrases);
+export const byId = new Map(PHRASES.map((x) => [x.id, x]));
+
+export const TALKS = [
+  { id: 'smalltalk', title: { ru: 'Просто поболтать', uk: 'Просто побалакати' }, who: 'Mia, a friendly person the learner has just met at a conference', open: "Hi, I'm Mia! So, how is your day going?" },
+  { id: 'cafe', title: { ru: 'Заказ в кафе', uk: 'Замовлення в кафе' }, who: 'a waiter in a small London cafe', open: 'Good afternoon! What can I get for you?' },
+  { id: 'interview', title: { ru: 'Собеседование', uk: 'Співбесіда' }, who: 'Sarah, a kind but professional hiring manager', open: 'Hello, thanks for coming in today. Could you tell me a little about yourself?' },
+  { id: 'complaint', title: { ru: 'Проблема в отеле', uk: 'Проблема в готелі' }, who: 'a hotel receptionist dealing with a problem in the guest’s room', open: 'Reception, good evening. How can I help you?' },
+];
