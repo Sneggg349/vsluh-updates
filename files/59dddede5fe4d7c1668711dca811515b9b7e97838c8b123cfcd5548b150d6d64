@@ -1,0 +1,36 @@
+// Как прочитать английское слово буквами своего языка: из транскрипции [naɪs tə miːt juː] → «найс тэ миит ю».
+// Долгие звуки удвоены (ship «шип», sheep «шиип»), th оставлен латиницей: такого звука в русском и украинском нет.
+const V = 'ɑæʌəɔaeɜɪioʊu';
+const MAP = {
+  ru: { aɪ: 'ай', aʊ: 'ау', eɪ: 'эй', oʊ: 'оу', ɔɪ: 'ой', iː: 'ии', uː: 'уу', ɑː: 'а', ɔː: 'о', ɪ: 'и', i: 'и', u: 'у', ʊ: 'у', æ: 'э', e: 'э', ə: 'э', ʌ: 'а', ɔ: 'о', ɑ: 'а', a: 'а', o: 'о', ɡ: 'г' },
+  uk: { aɪ: 'ай', aʊ: 'ау', eɪ: 'ей', oʊ: 'оу', ɔɪ: 'ой', iː: 'іі', uː: 'уу', ɑː: 'а', ɔː: 'о', ɪ: 'и', i: 'і', u: 'у', ʊ: 'у', æ: 'е', e: 'е', ə: 'е', ʌ: 'а', ɔ: 'о', ɑ: 'а', a: 'а', o: 'о', ɡ: 'ґ' },
+};
+const CONS = { tʃ: 'ч', dʒ: 'дж', ʃ: 'ш', ʒ: 'ж', θ: 'th', ð: 'th', b: 'б', t: 'т', v: 'в', r: 'р', d: 'д', k: 'к', s: 'с', n: 'н', l: 'л', m: 'м', p: 'п', z: 'з', f: 'ф', h: 'х', w: 'у' };
+const J = { ru: { uː: 'ю', ʊ: 'ю', u: 'ю', ʌ: 'я', ɑː: 'я', ɔː: 'ё', e: 'йе', ɪ: 'йи', ə: 'йэ' }, uk: { uː: 'ю', ʊ: 'ю', u: 'ю', ʌ: 'я', ɑː: 'я', ɔː: 'йо', e: 'є', ɪ: 'ї', ə: 'є' } };
+// Короткие слова пишем в полной форме: в беглой речи from звучит [frəm], но читать новичку надо «фром»
+const FULL = { frəm: ['фром', 'фром'], frʌm: ['фром', 'фром'], tə: ['ту', 'ту'], tu: ['ту', 'ту'], tuː: ['ту', 'ту'], fər: ['фор', 'фор'], əv: ['ов', 'ов'], wəz: ['уоз', 'уоз'], wɑːz: ['уоз', 'уоз'], wər: ['уэр', 'уер'], kən: ['кэн', 'кен'], ənd: ['энд', 'енд'], ət: ['эт', 'ет'], əz: ['эз', 'ез'] };
+function word(s, lang) {
+  if (FULL[s]) return FULL[s][lang === 'uk' ? 1 : 0];
+  const map = MAP[lang]; let out = '', stress = false;
+  const vowel = (x) => { out += stress ? x[0] === 'й' ? `й${x[1]}\u0301${x.slice(2)}` : `${x[0]}\u0301${x.slice(1)}` : x; stress = false; };
+  for (let i = 0; i < s.length;) {
+    const c = s[i], two = s.slice(i, i + 2), hard = i > 0 && !V.includes(s[i - 1]) && !'ːˈˌ'.includes(s[i - 1]);
+    if (c === 'ˈ') { stress = true; i++; } else if (c === 'ˌ' || c === 'ː') i++;
+    else if (c === 'j') {
+      const n = [s.slice(i + 1, i + 3), s[i + 1]].find((x) => J[lang][x]);
+      if (n) { if (hard) out += 'ь'; vowel(J[lang][n]); i += 1 + n.length; } else { out += 'й'; i++; }
+    } else if (c === 'ɜ') { vowel(hard && s[i - 1] !== 'w' ? lang === 'uk' ? 'о' : 'ё' : lang === 'uk' ? 'е' : 'э'); if (hard && lang === 'uk' && s[i - 1] !== 'w') out = out.replace(/(о\u0301?)$/, 'ь$1'); i++; }
+    else if (c === 'ŋ') { out += /[kɡ]/.test(s[i + 1] ?? '') ? 'н' : lang === 'uk' ? 'нґ' : 'нг'; i++; }
+    // Беглый звук в конце: little «литл», button «батн»; в конце слова sofa «соуфа»
+    else if (c === 'ə' && hard && !stress && (s.slice(i + 1) === 'l' || (/[td]/.test(s[i - 1]) && s.slice(i + 1) === 'n'))) i++;
+    else if (c === 'ə' && i === s.length - 1 && i > 1) { vowel('а'); i++; }
+    // В начале слова этот же звук ближе к «а»: about «абаут»; в to- и com- читаем по написанию: today «тудэй», computer «компьютэр»
+    else if (c === 'ə' && !stress && i === 0) { vowel('а'); i++; }
+    else if (c === 'ə' && s.startsWith('təˈ') && i === 1) { vowel('у'); i++; }
+    else if (c === 'ə' && /^kə[mn]/.test(s) && i === 1) { vowel('о'); i++; }
+    else if (map[two]) { vowel(map[two]); i += 2; } else if (CONS[two]) { out += CONS[two]; i += 2; }
+    else if (V.includes(c)) { vowel(map[c]); i++; } else { out += CONS[c] ?? map[c] ?? c; i++; }
+  }
+  return out;
+}
+export const byLetters = (ipa, lang) => ipa.replace(/[[\]]/g, '').split(/\s+/).filter(Boolean).map((w) => (w === '|' ? ',' : word(w, lang))).join(' ').replace(/ ,/g, ',');
